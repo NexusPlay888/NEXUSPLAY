@@ -1,0 +1,43 @@
+﻿# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Build output and caches
+dist/
+build/
+.next/
+.cache/
+*.log
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary database and internal audit files
+*.restore-tmp
+backend/nexus-id-migration-audit.txt
+
+# Old source snapshots
+*.before-*
+*.tsbuildinfo

@@ -1,0 +1,13 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import './style.css';
+import './nexus-marketplace-enhancements.css';
+import './nexus-visual-polish.css';
+import './nexus-neutral-theme.css';
+import './nexus-experience-system.css';
+import './nexus-home-finish-v4.css';
+import './nexus-home-finish-v5.css';
+import './nexus-home-pixel-perfect-v6.css';
+import './nexus-home-finish-v7.css';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

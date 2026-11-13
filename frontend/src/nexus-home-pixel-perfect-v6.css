@@ -1,0 +1,372 @@
+/* NEXUSPLAY V6 - pixel-aligned games and showcase row. */
+html[data-nexus-theme] .app-redesign.page-shop .nexus-games-section {
+  margin: 0 0 10px !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-games-section .nexus-landing-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 0 2px 7px !important;
+  min-height: 17px !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-games-section .nexus-landing-section-heading h2 {
+  margin: 0 !important;
+  color: #edf6ff !important;
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.025em !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-games-section .nexus-landing-section-heading button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  color: #b7d9f2 !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-games-track {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  width: 100% !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 31px !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1.52 / 1 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(60, 151, 207, .42) !important;
+  border-radius: 10px !important;
+  background: #081725 !important;
+  color: #f2f8ff !important;
+  text-align: left !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .19), inset 0 1px rgba(255,255,255,.035) !important;
+  transform: none !important;
+  transition: border-color .16s ease, box-shadow .16s ease !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile > img {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  image-rendering: auto !important;
+  filter: none !important;
+  transform: none !important;
+  backface-visibility: hidden !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-card-shade {
+  position: absolute !important;
+  inset: auto 0 31px 0 !important;
+  z-index: 1 !important;
+  height: 10px !important;
+  background: linear-gradient(180deg, transparent, rgba(3, 10, 18, .24)) !important;
+  pointer-events: none !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-card-copy {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  width: 100% !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  box-sizing: border-box !important;
+  padding: 3px 25px 3px 9px !important;
+  background: linear-gradient(180deg, #0d1e2e, #081725) !important;
+  pointer-events: none !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-card-copy b {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #f4f8ff !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.01em !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-shadow: none !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-card-copy small {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #8faec7 !important;
+  font-size: 7px !important;
+  font-weight: 650 !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-card-action {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: auto !important;
+  right: 5px !important;
+  bottom: 6px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 17px !important;
+  height: 17px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #cceaff !important;
+  opacity: .86 !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile:hover {
+  border-color: rgba(45, 190, 255, .82) !important;
+  box-shadow: 0 7px 16px rgba(0,0,0,.24), 0 0 10px rgba(0,166,255,.12) !important;
+  transform: none !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile:focus-visible {
+  outline: 2px solid #2ac5ff !important;
+  outline-offset: 2px !important;
+}
+
+/* Reference proportions: compact Steam promotion beside a 3-column seller strip. */
+html[data-nexus-theme] .app-redesign.page-shop .nexus-showcase-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1fr) !important;
+  grid-auto-rows: clamp(84px, 9vw, 112px) !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 0 0 17px !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo,
+html[data-nexus-theme] .app-redesign.page-shop .nexus-seller-ranking {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(53, 143, 202, .4) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 15px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035) !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo {
+  display: flex !important;
+  align-items: center !important;
+  padding: 10px 14px !important;
+  background: linear-gradient(90deg, rgba(4,16,30,.92), rgba(7,31,61,.42)), url('/nexus-bg/steam.webp') center / cover no-repeat !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(72%, 270px) !important;
+  min-width: 0 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo h2 {
+  margin: 0 0 3px !important;
+  color: #f2f8ff !important;
+  font-size: clamp(15px, 1.75vw, 20px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.025em !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo p {
+  margin: 0 0 7px !important;
+  color: #62dcff !important;
+  font-size: clamp(9px, 1vw, 11px) !important;
+  font-weight: 650 !important;
+  line-height: 1.22 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 26px !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(72, 197, 255, .72) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(110deg, #12bdf1, #0877df) !important;
+  color: #fff !important;
+  font-size: 8px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  box-shadow: 0 4px 12px rgba(0,145,255,.24) !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-steam-promo > img {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 50% !important;
+  right: clamp(10px, 2vw, 20px) !important;
+  width: clamp(68px, 8vw, 91px) !important;
+  height: clamp(68px, 8vw, 91px) !important;
+  max-width: 31% !important;
+  object-fit: contain !important;
+  transform: translateY(-50%) !important;
+  border-radius: 50% !important;
+  filter: drop-shadow(0 0 9px rgba(0,154,255,.46)) !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-seller-ranking {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 8px 11px !important;
+  background: linear-gradient(145deg, #101f30, #091624) !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-height: 17px !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-heading > div {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-heading > div > small { display: none !important; }
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-heading h2 {
+  margin: 0 !important;
+  color: #f1f7ff !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-heading > svg {
+  order: -1 !important;
+  width: 17px !important;
+  height: 17px !important;
+  color: #39caff !important;
+  flex: 0 0 auto !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-item {
+  display: grid !important;
+  grid-template-columns: 16px 20px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 39px !important;
+  padding: 3px 4px !important;
+  border: 1px solid rgba(86, 147, 190, .18) !important;
+  border-radius: 8px !important;
+  background: rgba(6, 18, 30, .38) !important;
+  text-align: left !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-place {
+  display: grid !important;
+  place-items: center !important;
+  width: 16px !important;
+  height: 20px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-place svg { width: 14px !important; height: 14px !important; }
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-avatar {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-name {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-name b {
+  display: block !important;
+  overflow: hidden !important;
+  color: #eef7ff !important;
+  font-size: 8px !important;
+  font-weight: 850 !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-name small {
+  display: block !important;
+  overflow: hidden !important;
+  color: #91a9bf !important;
+  font-size: 7px !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-score {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  color: #f5ca68 !important;
+  font-size: 7px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-score svg { width: 8px !important; height: 8px !important; }
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-score small { display: none !important; }
+html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-empty {
+  margin: 0 !important;
+  color: #a6bdd2 !important;
+  font-size: 9px !important;
+  line-height: 1.35 !important;
+}
+
+@media (max-width: 840px) {
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-games-track { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-showcase-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; grid-auto-rows: 96px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-list { grid-template-columns: minmax(0,1fr) !important; gap: 2px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-item { min-height: 24px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-place { height: 18px !important; }
+}
+@media (max-width: 620px) {
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-games-track { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 8px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile { aspect-ratio: 1.52 / 1 !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-showcase-grid { grid-template-columns: minmax(0,1fr) !important; grid-auto-rows: 104px !important; gap: 9px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-seller-ranking { min-height: 104px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-list { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 4px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-item { grid-template-columns: 14px 18px minmax(0,1fr) !important; gap: 3px !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-score { display: none !important; }
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-ranking-avatar { width: 18px !important; height: 18px !important; min-width: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-nexus-theme] .app-redesign.page-shop .nexus-game-tile { transition: none !important; }
+}

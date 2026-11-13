@@ -1,0 +1,45 @@
+
+
+/* NEXUS Steam: compact, aligned desktop banner override */
+.nexus-steam-topup{
+  box-sizing:border-box!important;
+  width:min( calc(100% - 32px), 1160px )!important;
+  max-width:1160px!important;
+  margin:20px auto 26px!important;
+  padding:28px 30px!important;
+  grid-template-columns:minmax(0,1fr) 270px!important;
+  gap:24px!important;
+  align-items:stretch!important;
+  min-height:0!important;
+  border-radius:26px!important;
+}
+.nexus-steam-topup-main{min-width:0!important;justify-content:center!important}
+.nexus-steam-brand{gap:20px!important;margin:0 0 26px!important}
+.nexus-steam-logo{width:88px!important;height:88px!important;flex:0 0 88px!important}
+.nexus-steam-brand h2{font-size:clamp(32px,3vw,46px)!important;line-height:1.04!important}
+.nexus-steam-brand p{font-size:16px!important;margin-top:6px!important}
+.nexus-steam-fields{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;align-items:end!important}
+.nexus-steam-topup .admin-field label{font-size:13px!important;line-height:1.25!important;min-height:18px!important;margin-bottom:8px!important}
+.nexus-steam-topup input,.nexus-steam-topup select{height:54px!important;padding:0 16px!important;border-radius:15px!important;font-size:15px!important}
+.nexus-steam-actions{gap:18px!important;margin-top:18px!important;flex-wrap:nowrap!important;align-items:center!important}
+.nexus-steam-actions .admin-submit{min-width:0!important;width:auto!important;min-height:56px!important;padding:0 26px!important;border-radius:15px!important;font-size:16px!important;white-space:nowrap!important;background:linear-gradient(105deg,#08c5ec 0%,#168cf2 55%,#582cf4 100%)!important;box-shadow:0 10px 22px rgba(37,116,240,.25)!important}
+.nexus-steam-actions small{font-size:12px!important;line-height:1.45!important;max-width:440px!important}
+.nexus-steam-side{padding:24px!important;gap:14px!important;border-radius:22px!important;min-height:0!important}
+.nexus-steam-side>b{font-size:clamp(22px,2vw,27px)!important;white-space:normal!important}
+.nexus-steam-side p{font-size:16px!important;line-height:1.45!important}
+.nexus-steam-side small{padding:10px 16px!important;font-size:11px!important;margin-top:4px!important}
+@media(max-width:900px){
+ .nexus-steam-topup{width:calc(100% - 24px)!important;grid-template-columns:minmax(0,1fr) 230px!important;padding:22px!important;gap:18px!important}
+ .nexus-steam-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nexus-steam-actions{flex-wrap:wrap!important}
+ .nexus-steam-brand{margin-bottom:20px!important}
+ .nexus-steam-logo{width:76px!important;height:76px!important;flex-basis:76px!important}
+}
+@media(max-width:640px){
+ .nexus-steam-topup{width:calc(100% - 20px)!important;grid-template-columns:minmax(0,1fr)!important;padding:18px!important;margin:14px auto 20px!important}
+ .nexus-steam-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .nexus-steam-actions{align-items:stretch!important;flex-direction:column!important}
+ .nexus-steam-actions .admin-submit{width:100%!important;min-width:0!important}
+ .nexus-steam-side{min-height:0!important}
+ .nexus-steam-brand h2{font-size:32px!important}
+}

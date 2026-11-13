@@ -1,0 +1,505 @@
+/* NEXUSPLAY Home Finish V4 — dense categories, crisp game cards, restored Steam layout. */
+
+/* The hero uses a single static art frame; remove the decorative carousel dots. */
+.app-redesign.page-shop .nexus-hero-dots,
+.app-redesign.page-shop .market-hero-pagination,
+.app-redesign.page-shop .swiper-pagination {
+  display: none !important;
+}
+.app-redesign.page-shop .market-hero-main::before {
+  image-rendering: auto !important;
+  background-size: auto 158% !important;
+  background-position: right 42% !important;
+  filter: saturate(1.08) contrast(1.06) brightness(.99) !important;
+}
+
+/* Twelve real category shortcuts; cards remain simple links to the live catalogue filters. */
+.app-redesign.page-shop .nexus-category-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+.app-redesign.page-shop .nexus-category-tile {
+  position: relative !important;
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 78px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 12px 10px !important;
+  border: 1px solid rgba(75, 150, 204, .30) !important;
+  border-radius: 13px !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(24, 142, 210, .14), transparent 60%),
+    linear-gradient(145deg, #10253a 0%, #091827 100%) !important;
+  color: #edf7ff !important;
+  text-align: center !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 7px 18px rgba(0,0,0,.15) !important;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease !important;
+}
+.app-redesign.page-shop .nexus-category-tile svg {
+  width: 23px !important;
+  height: 23px !important;
+  color: #39c4ff !important;
+  stroke-width: 2 !important;
+  filter: none !important;
+}
+.app-redesign.page-shop .nexus-category-tile b {
+  display: block !important;
+  color: #f0f7ff !important;
+  font-size: 11px !important;
+  font-weight: 850 !important;
+  line-height: 1.2 !important;
+}
+.app-redesign.page-shop .nexus-category-tile small {
+  display: block !important;
+  color: #91abc3 !important;
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+}
+.app-redesign.page-shop .nexus-category-tile::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 11px !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-top: 1.5px solid rgba(174, 219, 248, .8) !important;
+  border-right: 1.5px solid rgba(174, 219, 248, .8) !important;
+  transform: translateY(-50%) rotate(45deg) !important;
+  opacity: .6 !important;
+}
+.app-redesign.page-shop .nexus-category-tile:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(41, 190, 255, .68) !important;
+  background: linear-gradient(145deg, #12304b, #0a1b2c) !important;
+  box-shadow: 0 10px 22px rgba(0,0,0,.2), 0 0 15px rgba(0,159,255,.09) !important;
+}
+.app-redesign.page-shop .nexus-category-tile:focus-visible {
+  outline: 2px solid #21baf7 !important;
+  outline-offset: 3px !important;
+}
+
+/* Game tiles: supplied original artwork, independent crisp title and subtitle. */
+.app-redesign.page-shop .nexus-games-track {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 11px !important;
+  overflow: visible !important;
+}
+.app-redesign.page-shop .nexus-game-tile {
+  position: relative !important;
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 1px solid rgba(73, 151, 206, .38) !important;
+  border-radius: 14px !important;
+  background: #071523 !important;
+  color: #f4f9ff !important;
+  text-align: left !important;
+  box-shadow: 0 8px 21px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04) !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+.app-redesign.page-shop .nexus-game-tile > img {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  flex: 0 0 auto !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  filter: none !important;
+  transform: none !important;
+  image-rendering: auto !important;
+}
+.app-redesign.page-shop .nexus-game-card-shade { display: none !important; }
+.app-redesign.page-shop .nexus-game-card-copy {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  display: flex !important;
+  min-height: 54px !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 9px 12px 10px !important;
+  background: linear-gradient(180deg, #0e2032, #091521) !important;
+  text-align: left !important;
+  pointer-events: none !important;
+}
+.app-redesign.page-shop .nexus-game-card-copy b {
+  display: block !important;
+  color: #f2f8ff !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.015em !important;
+  text-shadow: none !important;
+}
+.app-redesign.page-shop .nexus-game-card-copy small {
+  display: block !important;
+  color: #96aec4 !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
+.app-redesign.page-shop .nexus-game-card-action {
+  display: inline-flex !important;
+  opacity: 0 !important;
+  top: 9px !important;
+  right: 9px !important;
+  transform: translateY(-3px) !important;
+}
+.app-redesign.page-shop .nexus-game-tile:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(41, 190, 255, .76) !important;
+  box-shadow: 0 13px 26px rgba(0,0,0,.27), 0 0 16px rgba(0,154,255,.12) !important;
+}
+.app-redesign.page-shop .nexus-game-tile:hover > img { transform: scale(1.015) !important; }
+.app-redesign.page-shop .nexus-game-tile:hover .nexus-game-card-action,
+.app-redesign.page-shop .nexus-game-tile:focus-visible .nexus-game-card-action {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.app-redesign.page-shop .nexus-game-tile:focus-visible {
+  outline: 2px solid #20b9f6 !important;
+  outline-offset: 3px !important;
+}
+
+/* The Steam form had three children placed into a two-column grid without explicit placement.
+   Assign each region to its intended row/column and restore the dark blue Steam treatment. */
+.app-redesign.page-shop .nexus-steam-topup {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 285px) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 18px 22px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 26px !important;
+  padding: clamp(18px, 2.4vw, 28px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(47, 165, 235, .42) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 0% 45%, rgba(0, 165, 230, .14), transparent 42%),
+    radial-gradient(ellipse at 100% 0%, rgba(26, 104, 205, .17), transparent 38%),
+    linear-gradient(132deg, #071625 0%, #0a1d31 54%, #0b1c30 100%) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.23), inset 0 1px rgba(255,255,255,.035) !important;
+  color: #eaf5ff !important;
+}
+.app-redesign.page-shop .nexus-steam-topup::before {
+  content: '' !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: auto -8% -58% 34% !important;
+  width: 65% !important;
+  height: 125% !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse, rgba(0, 143, 231, .13), transparent 69%) !important;
+  pointer-events: none !important;
+}
+.app-redesign.page-shop .nexus-steam-topup::after { display: none !important; }
+.app-redesign.page-shop .nexus-steam-form-close {
+  position: relative !important;
+  z-index: 2 !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #75c9f3 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .12em !important;
+}
+.app-redesign.page-shop .nexus-steam-form-close button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(94, 164, 210, .28) !important;
+  border-radius: 999px !important;
+  background: rgba(7, 24, 39, .88) !important;
+  color: #c3ddf0 !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+}
+.app-redesign.page-shop .nexus-steam-topup-main {
+  position: relative !important;
+  z-index: 1 !important;
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  min-width: 0 !important;
+}
+.app-redesign.page-shop .nexus-steam-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 0 22px !important;
+}
+.app-redesign.page-shop .nexus-steam-logo {
+  display: grid !important;
+  place-items: center !important;
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px !important;
+  border: 1px solid rgba(46, 188, 255, .65) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 25%, #16406b, #071a31 73%) !important;
+  box-shadow: 0 0 0 4px rgba(24, 167, 231, .08), 0 8px 22px rgba(0, 132, 204, .17) !important;
+  overflow: hidden !important;
+}
+.app-redesign.page-shop .nexus-steam-logo > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.app-redesign.page-shop .nexus-steam-logo::before,
+.app-redesign.page-shop .nexus-steam-logo::after { display: none !important; content: none !important; }
+.app-redesign.page-shop .nexus-steam-brand small,
+.app-redesign.page-shop .nexus-steam-side > span {
+  color: #71b8df !important;
+  font-size: 9px !important;
+  letter-spacing: .13em !important;
+  font-weight: 850 !important;
+}
+.app-redesign.page-shop .nexus-steam-brand h2 {
+  margin: 3px 0 4px !important;
+  color: #edf7ff !important;
+  font-size: clamp(24px, 2.5vw, 31px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.045em !important;
+  font-weight: 900 !important;
+}
+.app-redesign.page-shop .nexus-steam-brand h2 span {
+  color: #42c4ff !important;
+  background: none !important;
+  -webkit-text-fill-color: #42c4ff !important;
+}
+.app-redesign.page-shop .nexus-steam-brand p {
+  margin: 0 !important;
+  color: #9bb5ca !important;
+  font-size: 12px !important;
+}
+.app-redesign.page-shop .nexus-steam-fields {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field {
+  display: flex !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 18px !important;
+  margin: 0 !important;
+  color: #bfd5e8 !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field label svg { color: #38bfff !important; flex: 0 0 auto !important; }
+.app-redesign.page-shop .nexus-steam-topup .admin-field input,
+.app-redesign.page-shop .nexus-steam-topup .admin-field select {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 45px !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(105, 166, 207, .28) !important;
+  border-radius: 11px !important;
+  background: rgba(3, 13, 24, .82) !important;
+  background-color: rgba(3, 13, 24, .82) !important;
+  color: #eaf5ff !important;
+  -webkit-text-fill-color: #eaf5ff !important;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.2) !important;
+  font-size: 12px !important;
+  color-scheme: dark !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field input::placeholder {
+  color: #728da5 !important;
+  -webkit-text-fill-color: #728da5 !important;
+  opacity: 1 !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field input:focus,
+.app-redesign.page-shop .nexus-steam-topup .admin-field select:focus {
+  outline: none !important;
+  border-color: #28b9f4 !important;
+  box-shadow: 0 0 0 3px rgba(25, 170, 235, .12) !important;
+}
+.app-redesign.page-shop .nexus-steam-topup .admin-field select:disabled { opacity: .65 !important; }
+.app-redesign.page-shop .nexus-steam-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 14px !important;
+}
+.app-redesign.page-shop .nexus-steam-actions .admin-submit {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 225px !important;
+  min-height: 45px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(46, 192, 255, .55) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(110deg, #08bce9, #1168cf) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 19px rgba(0, 129, 214, .18) !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+.app-redesign.page-shop .nexus-steam-actions .admin-submit:disabled { opacity: .48 !important; filter: none !important; box-shadow: none !important; }
+.app-redesign.page-shop .nexus-steam-actions small {
+  max-width: 510px !important;
+  color: #8faec5 !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+}
+.app-redesign.page-shop .nexus-steam-quote {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px 16px !important;
+  margin-top: 15px !important;
+  padding: 14px !important;
+  border: 1px solid rgba(92, 153, 197, .22) !important;
+  border-radius: 13px !important;
+  background: rgba(3, 14, 26, .78) !important;
+  box-shadow: none !important;
+}
+.app-redesign.page-shop .nexus-steam-quote > span { color: #8faec5 !important; font-size: 10px !important; }
+.app-redesign.page-shop .nexus-steam-quote > span b { color: #edf7ff !important; font-size: 13px !important; }
+.app-redesign.page-shop .nexus-steam-quote > span.nexus-steam-total { border-color: rgba(35, 186, 245, .25) !important; background: rgba(11, 64, 98, .38) !important; }
+.app-redesign.page-shop .nexus-steam-quote > span.nexus-steam-total b { color: #70e4bd !important; }
+.app-redesign.page-shop .nexus-steam-quote small { flex-basis: 100% !important; color: #89a7bd !important; font-size: 10px !important; line-height: 1.5 !important; }
+.app-redesign.page-shop .nexus-steam-quote .admin-toggle { margin-left: auto !important; }
+.app-redesign.page-shop .nexus-steam-side {
+  position: relative !important;
+  z-index: 1 !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 100% !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 13px !important;
+  padding: 22px !important;
+  border: 1px solid rgba(99, 171, 218, .24) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, rgba(15, 48, 75, .84), rgba(7, 22, 37, .96)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.035) !important;
+}
+.app-redesign.page-shop .nexus-steam-side > b {
+  color: #edf7ff !important;
+  font-size: clamp(20px, 2vw, 25px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.035em !important;
+  white-space: normal !important;
+}
+.app-redesign.page-shop .nexus-steam-side p {
+  color: #9db7cc !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+.app-redesign.page-shop .nexus-steam-side small {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-top: auto !important;
+  padding: 8px 11px !important;
+  border: 1px solid rgba(45, 174, 232, .2) !important;
+  border-radius: 999px !important;
+  background: rgba(7, 42, 67, .8) !important;
+  color: #71c9ec !important;
+  font-size: 9px !important;
+  letter-spacing: .13em !important;
+}
+.app-redesign.page-shop #steam-topup-form { scroll-margin-top: 102px !important; }
+
+/* Keep the Steam + seller showcase aligned like the supplied reference. */
+.app-redesign.page-shop .nexus-showcase-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+.app-redesign.page-shop .nexus-steam-promo,
+.app-redesign.page-shop .nexus-seller-ranking {
+  min-width: 0 !important;
+  min-height: 150px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(67, 157, 211, .38) !important;
+}
+.app-redesign.page-shop .nexus-steam-promo {
+  background: linear-gradient(90deg, rgba(4, 17, 31, .96), rgba(5, 26, 49, .45)), url('/nexus-bg/steam.webp') center / cover no-repeat !important;
+}
+.app-redesign.page-shop .nexus-steam-promo-copy h2 { color: #f0f8ff !important; }
+.app-redesign.page-shop .nexus-steam-promo-copy p { color: #9edfff !important; }
+.app-redesign.page-shop .nexus-steam-promo-copy button { background: linear-gradient(110deg, #08bce9, #126bd2) !important; border: 1px solid rgba(58,190,250,.45) !important; color: #fff !important; }
+.app-redesign.page-shop .nexus-steam-promo > img { filter: drop-shadow(0 0 15px rgba(24, 174, 245, .25)) !important; }
+
+@media (max-width: 1080px) {
+  .app-redesign.page-shop .nexus-category-tiles { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .app-redesign.page-shop .nexus-games-track { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .app-redesign.page-shop .nexus-steam-topup { grid-template-columns: minmax(0,1fr) 240px !important; }
+  .app-redesign.page-shop .nexus-steam-fields { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 760px) {
+  .app-redesign.page-shop .nexus-category-tiles { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  .app-redesign.page-shop .nexus-category-tile { min-height: 76px !important; padding: 10px 8px !important; }
+  .app-redesign.page-shop .nexus-games-track { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 9px !important; }
+  .app-redesign.page-shop .nexus-game-card-copy { min-height: 49px !important; padding: 8px 9px !important; }
+  .app-redesign.page-shop .nexus-game-card-copy b { font-size: 11px !important; }
+  .app-redesign.page-shop .nexus-game-card-copy small { font-size: 8px !important; }
+  .app-redesign.page-shop .nexus-steam-topup {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+  .app-redesign.page-shop .nexus-steam-form-close { grid-column: 1 !important; grid-row: 1 !important; }
+  .app-redesign.page-shop .nexus-steam-topup-main { grid-column: 1 !important; grid-row: 2 !important; }
+  .app-redesign.page-shop .nexus-steam-side { grid-column: 1 !important; grid-row: 3 !important; min-height: 0 !important; padding: 16px !important; }
+  .app-redesign.page-shop .nexus-steam-fields { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .app-redesign.page-shop .nexus-steam-actions { align-items: stretch !important; flex-direction: column !important; }
+  .app-redesign.page-shop .nexus-steam-actions .admin-submit { width: 100% !important; min-width: 0 !important; }
+  .app-redesign.page-shop .nexus-showcase-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (max-width: 440px) {
+  .app-redesign.page-shop .nexus-category-tiles { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .app-redesign.page-shop .nexus-games-track { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .app-redesign.page-shop .nexus-steam-fields { grid-template-columns: minmax(0,1fr) !important; }
+  .app-redesign.page-shop .nexus-steam-brand h2 { font-size: 23px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-redesign.page-shop .nexus-category-tile,
+  .app-redesign.page-shop .nexus-game-tile,
+  .app-redesign.page-shop .nexus-game-tile > img { transition: none !important; }
+}
