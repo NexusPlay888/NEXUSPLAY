@@ -2663,7 +2663,7 @@ export default function App() {
       </section>
     </div>}
 
-    {(!hasSession || needsRegistration) && (tab === 'profile' || tab === 'seller') && <div className="admin-card auth-card">
+    {(!hasSession || needsRegistration) && tab === 'profile' && <div className="admin-card auth-card">
       {authView === 'complete' ? <>
         <span className="auth-section-kicker">ПОДТВЕРЖДЕНО ЧЕРЕЗ {activeAuthProvider === 'google' ? 'GOOGLE' : activeAuthProvider === 'telegram' ? 'TELEGRAM' : 'ПРОВАЙДЕР'}</span>
         <h3>Создай свой NEXUS ID</h3>
@@ -2855,6 +2855,7 @@ export default function App() {
 
     {tab === 'seller' && <section className="panel-page">
       <div className="panel-heading"><span className="admin-badge">SELLER CENTER</span><h2>Кабинет продавца</h2><p>Создай магазин и размещай товары на NEXUS.</p></div>
+      {(!hasSession || needsRegistration) && <div className="admin-card nexus-seller-onboarding"><div className="nexus-seller-onboarding-icon"><Store size={26}/></div><div><h3>Открой свой магазин на NEXUSPLAY</h3><p className="muted">Войди или создай NEXUS ID, чтобы подать заявку продавца, оформить витрину и размещать игровые товары.</p><button type="button" className="admin-submit" onClick={() => { setTab('profile'); setPageMessage(''); }}>Перейти ко входу</button></div></div>}
       {currentUser?.seller?.status === 'approved' && <>
         <section className="admin-card nexus-seller-analytics">
           <div className="status-line"><div><small className="auth-section-kicker">SELLER INSIGHTS</small><h3>Статистика магазина</h3></div><select aria-label="Период статистики" value={sellerAnalyticsDays} onChange={e=>setSellerAnalyticsDays(Number(e.target.value) as 7|30|90)}><option value={7}>7 дней</option><option value={30}>30 дней</option><option value={90}>90 дней</option></select></div>
