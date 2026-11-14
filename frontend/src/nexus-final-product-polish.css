@@ -221,3 +221,67 @@ html[data-nexus-theme="light"] .app-redesign .bottom { background: rgba(255,255,
   .app-redesign .auth-card .auth-secondary-button,
   .app-redesign .auth-card .admin-submit { max-width: none; }
 }
+
+
+/* NEXUSPLAY visual refresh: compact account entry and balanced page rhythm. */
+.app-redesign {
+  --nx-page-width: 1180px;
+  --nx-card-radius: 20px;
+}
+.app-redesign :where(.cartpage,.panel-page) {
+  width: min(100%, var(--nx-page-width));
+  margin: 22px auto 30px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-card-radius);
+}
+.app-redesign :where(.cartpage > h2,.panel-page h2) {
+  margin: 7px 0 18px;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.app-redesign :where(.cartpage > small,.panel-page > small) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--nx-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.app-redesign .auth-card {
+  width: min(100% - 24px, 560px);
+  margin: 16px auto 18px;
+  padding: clamp(18px, 2.4vw, 25px);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(27,56,80,.09);
+}
+.app-redesign .auth-card > h3 { font-size: clamp(20px, 2vw, 24px); }
+.app-redesign :where(.cartpage > .muted,.panel-page > .muted,.nexus-chat-empty) {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.55;
+}
+.app-redesign :where(.cartpage .admin-toggle,.panel-page .admin-toggle) {
+  min-height: 40px;
+  border-radius: 12px;
+}
+.app-redesign :where(.nexus-cart-line,.nexus-checkout-card,.nexus-profile-editor-card) {
+  border-radius: 16px;
+}
+html[data-nexus-theme="light"] .app-redesign :where(.cartpage,.panel-page) {
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 18px 44px rgba(32,58,83,.075);
+}
+html[data-nexus-theme="light"] .app-redesign .auth-card {
+  background: linear-gradient(145deg,#fff 0%,#f6faff 100%);
+}
+@media (max-width: 760px) {
+  .app-redesign :where(.cartpage,.panel-page) {
+    margin: 12px auto 20px;
+    padding: 18px 15px;
+  }
+  .app-redesign .auth-card { width: 100%; margin: 10px auto 14px; }
+}
