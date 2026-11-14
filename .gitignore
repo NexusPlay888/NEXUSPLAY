@@ -41,3 +41,6 @@ backend/nexus-id-migration-audit.txt
 # Old source snapshots
 *.before-*
 *.tsbuildinfo
+
+# User-uploaded files
+backend/uploads/

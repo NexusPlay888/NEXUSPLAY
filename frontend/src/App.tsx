@@ -1188,6 +1188,12 @@ export default function App() {
     window.setTimeout(() => scrollToLandingSection('market-catalog'), 60);
   };
   useEffect(() => {
+    if (tab !== 'shop' || shopSection !== 'steam') {
+      setSteamPanelOpen(false);
+    }
+  }, [tab, shopSection]);
+
+  useEffect(() => {
     if (!steamPanelOpen) return;
     const frame = window.requestAnimationFrame(() => scrollToLandingSection('steam-topup-form'));
     return () => window.cancelAnimationFrame(frame);
@@ -2592,7 +2598,7 @@ export default function App() {
   return <main className={`app app-redesign page-${tab}`} data-shop-section={tab === 'shop' ? shopSection : undefined}>
     <header className="market-header">
       <div className="market-header-main">
-        <button className="market-brand" onClick={() => { setTab('shop'); setShopSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="NEXUSPLAY — на главную">
+        <button className="market-brand" onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="NEXUSPLAY — на главную">
           <span className="market-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 48 48" role="img" focusable="false">
               <defs>
@@ -2610,13 +2616,14 @@ export default function App() {
           <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
         </button>
         <nav className="market-top-nav" aria-label="Основная навигация">
-          <button className={tab === 'shop' && shopSection === 'home' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span>Главная</span></button>
-          <button className={tab === 'shop' && shopSection === 'market' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('market'); window.setTimeout(() => scrollToLandingSection('market-catalog'), 80); }}><span>Маркет</span></button>
-          <button className={tab === 'shop' && shopSection === 'steam' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('steam'); setSteamPanelOpen(true); window.setTimeout(() => scrollToLandingSection('steam-topup-form'), 100); }}><span>Пополнение Steam</span></button>
-          <button className={tab === 'shop' && shopSection === 'sellers' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('sellers'); window.setTimeout(() => scrollToLandingSection('seller-ranking'), 80); }}><span>Продавцы</span></button>
+          <button className={tab === 'shop' && shopSection === 'home' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span>Главная</span></button>
+          <button className={tab === 'shop' && shopSection === 'market' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('market'); setSteamPanelOpen(false); window.setTimeout(() => scrollToLandingSection('market-catalog'), 80); }}><span>Маркет</span></button>
+          <button className={tab === 'shop' && shopSection === 'steam' ? 'active' : ''} onClick={() => { setTab('shop'); setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); window.setTimeout(() => scrollToLandingSection('steam-topup-form'), 100); }}><span>Пополнение Steam</span></button>
+          <button className={tab === 'shop' && shopSection === 'sellers' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('sellers'); setSteamPanelOpen(false); window.setTimeout(() => scrollToLandingSection('seller-ranking'), 80); }}><span>Продавцы</span></button>
           <button className={tab === 'messages' ? 'active' : ''} onClick={() => setTab('messages')}><span>Поддержка</span></button>
         </nav>
         <div className="market-header-actions">
+          <button type="button" className="market-theme-toggle" onClick={() => setVisualTheme(resolvedTheme === 'dark' ? 'light' : 'dark')} aria-label={resolvedTheme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'} title={resolvedTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}>{resolvedTheme === 'dark' ? '☀' : '☾'}</button>
           <button type="button" className="market-header-search" onClick={() => { setTab('shop'); setShopSection('market'); window.setTimeout(() => { scrollToLandingSection('market-catalog'); document.getElementById('market-search-input')?.focus(); }, 100); }} aria-label="Поиск" title="Поиск"><Search size={18}/></button>
           <button type="button" className={`market-header-icon-button ${tab === 'favorites' ? 'active' : ''}`} onClick={() => setTab('favorites')} aria-label="Избранное" title="Избранное">
             <Heart size={18} />{favorites.length > 0 && <i>{favorites.length > 99 ? '99+' : favorites.length}</i>}
@@ -2741,7 +2748,7 @@ export default function App() {
             <p>Покупай игровые товары, пополняй Steam<br className="nexus-hero-desktop-break"/> и находи проверенных продавцов</p>
             <div className="market-hero-actions">
               <button className="market-primary-action" onClick={() => { setShopSection('market'); scrollToLandingSection('market-catalog'); }}>Перейти в маркет <ArrowRight size={16} /></button>
-              <button className="market-secondary-action" onClick={() => { setShopSection('steam'); setSteamPanelOpen(true); }}><ShoppingBag size={15}/> Пополнить Steam</button>
+              <button className="market-secondary-action" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}><ShoppingBag size={15}/> Пополнить Steam</button>
             </div>
           </div>
           <div className="market-hero-art" aria-hidden="true" />
@@ -2778,7 +2785,7 @@ export default function App() {
 
       <section className="nexus-showcase-grid">
         <article className="nexus-steam-promo" id="steam-topup-promo">
-          <div className="nexus-steam-promo-copy"><h2>Пополнение Steam</h2><p>Быстро, безопасно<br/>и по выгодному курсу</p><button type="button" onClick={() => { setShopSection('steam'); setSteamPanelOpen(true); }}>Пополнить баланс <ArrowRight size={15}/></button></div>
+          <div className="nexus-steam-promo-copy"><h2>Пополнение Steam</h2><p>Быстро, безопасно<br/>и по выгодному курсу</p><button type="button" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}>Пополнить баланс <ArrowRight size={15}/></button></div>
           <img src="/steam-logo-reference.png" alt="Steam" loading="lazy"/>
         </article>
         <section className="nexus-seller-ranking" id="seller-ranking" aria-label="Топ продавцов">
@@ -3460,7 +3467,7 @@ export default function App() {
       {[
         ['shop', Sparkles, 'Магазин'], ['orders', Gamepad2, 'Заказы'], ['messages', MessageCircle, 'Сообщения'],
         ['seller', Store, 'Продавцу'], ['profile', UserRound, 'Профиль'], ['cart', ShoppingCart, 'Корзина'],
-      ].map(([id, Icon, label]: any) => <button className={tab === id || (tab === 'public-profile' && id === 'messages') ? 'selected' : ''} onClick={() => { setTab(id); if (id === 'shop') setShopSection('home'); setPageMessage(''); }} key={id}><span className="nexus-nav-icon-wrap"><Icon size={19} />{id === 'messages' && productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>0 && <i className="nexus-nav-unread">{productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>99?'99+':productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)}</i>}</span><span>{label}</span></button>)}
+      ].map(([id, Icon, label]: any) => <button className={tab === id || (tab === 'public-profile' && id === 'messages') ? 'selected' : ''} onClick={() => { setTab(id); if (id === 'shop') { setShopSection('home'); setSteamPanelOpen(false); } setPageMessage(''); }} key={id}><span className="nexus-nav-icon-wrap"><Icon size={19} />{id === 'messages' && productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>0 && <i className="nexus-nav-unread">{productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>99?'99+':productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)}</i>}</span><span>{label}</span></button>)}
       {isAdmin && <button className={tab === 'admin' ? 'selected' : ''} onClick={() => { setTab('admin'); setPageMessage(''); }}><ShieldCheck size={19} /><span>Модерация</span></button>}
     </footer>
   </main>;

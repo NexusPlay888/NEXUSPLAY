@@ -46,7 +46,7 @@ registration_payload = {
     "registration_token": registration_token,
     "nickname": "Player_77",
     "public_nickname": "NewPublic7",
-    "password": "REDACTED",
+    "password": "SafeTestPassword123",
     "password_confirm": "SafeTestPassword123",
 }
 r = client.post("/api/auth/register/complete", json=registration_payload)

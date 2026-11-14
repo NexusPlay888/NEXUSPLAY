@@ -1,0 +1,55 @@
+/* NEXUSPLAY home reference layout — additive overrides only */
+.app-redesign.page-shop .nexus-benefits-strip,
+.app-redesign.page-shop .nexus-categories-section { display:none !important; }
+.app-redesign.page-shop { --home-gap:12px; }
+.app-redesign.page-shop > .market-hero-grid.nexus-landing-hero,
+.app-redesign.page-shop > .nexus-landing-section.nexus-games-section,
+.app-redesign.page-shop > .nexus-showcase-grid,
+.app-redesign.page-shop > .market-catalog { width:min(100% - 32px, 1440px) !important; max-width:1440px !important; margin-left:auto !important; margin-right:auto !important; }
+.app-redesign.page-shop > .market-hero-grid.nexus-landing-hero { margin-top:16px !important; margin-bottom:22px !important; }
+.app-redesign.page-shop .nexus-landing-hero .market-hero-main { min-height:216px !important; height:216px !important; border-radius:15px !important; overflow:hidden !important; }
+.app-redesign.page-shop .nexus-landing-hero .market-hero-content { padding:24px 30px !important; max-width:58% !important; }
+.app-redesign.page-shop .nexus-landing-hero .market-hero-content h1 { font-size:clamp(34px,4vw,54px) !important; letter-spacing:-1.8px !important; }
+.app-redesign.page-shop > .nexus-landing-section.nexus-games-section { margin-top:0 !important; margin-bottom:14px !important; }
+.app-redesign.page-shop .nexus-landing-section-heading { margin-bottom:10px !important; }
+.app-redesign.page-shop .nexus-landing-section-heading h2 { font-size:22px !important; font-weight:800 !important; letter-spacing:-.5px !important; }
+.app-redesign.page-shop .nexus-games-track { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:10px !important; overflow:visible !important; }
+.app-redesign.page-shop .nexus-game-tile { min-width:0 !important; height:170px !important; border-radius:12px !important; overflow:hidden !important; }
+.app-redesign.page-shop .nexus-game-tile > img { width:100% !important; height:112px !important; object-fit:cover !important; }
+.app-redesign.page-shop .nexus-game-card-copy { min-height:55px !important; padding:8px 10px !important; }
+.app-redesign.page-shop .nexus-showcase-grid { display:grid !important; grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr) !important; gap:12px !important; margin-top:0 !important; margin-bottom:20px !important; }
+.app-redesign.page-shop .nexus-steam-promo,
+.app-redesign.page-shop .nexus-seller-ranking { min-height:134px !important; height:134px !important; border-radius:14px !important; margin:0 !important; }
+.app-redesign.page-shop .nexus-steam-promo { overflow:hidden !important; }
+.app-redesign.page-shop .nexus-steam-promo-copy { padding:16px 18px !important; }
+.app-redesign.page-shop .nexus-steam-promo h2 { font-size:22px !important; }
+.app-redesign.page-shop .nexus-ranking-heading { padding:12px 16px 8px !important; }
+.app-redesign.page-shop .nexus-ranking-heading small { display:none !important; }
+.app-redesign.page-shop .nexus-ranking-heading h2 { font-size:20px !important; }
+.app-redesign.page-shop .nexus-ranking-list { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; padding:6px 12px 10px !important; }
+.app-redesign.page-shop .nexus-ranking-item { min-width:0 !important; padding:6px 8px !important; }
+.app-redesign.page-shop .nexus-ranking-item + .nexus-ranking-item { border-left:1px solid var(--line,rgba(100,160,200,.2)) !important; }
+.app-redesign.page-shop .market-header-actions { align-items:center !important; }
+.app-redesign.page-shop .market-theme-toggle { display:inline-flex !important; align-items:center !important; justify-content:center !important; width:38px !important; height:38px !important; margin-right:4px !important; border:1px solid var(--line,rgba(100,160,200,.28)) !important; border-radius:50% !important; background:var(--surface,rgba(12,30,48,.72)) !important; color:var(--text,#dff5ff) !important; font-size:18px !important; cursor:pointer !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-theme-toggle { background:#fff !important; color:#173753 !important; border-color:#c8dced !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-seller-ranking { background:#fff !important; border-color:#d7e8f5 !important; box-shadow:0 6px 18px rgba(25,70,110,.07) !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-ranking-heading h2,
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-ranking-name b { color:#173753 !important; }
+@media(max-width:900px){
+ .app-redesign.page-shop .nexus-games-track { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+ .app-redesign.page-shop .nexus-showcase-grid { grid-template-columns:1fr !important; }
+ .app-redesign.page-shop .nexus-steam-promo,.app-redesign.page-shop .nexus-seller-ranking { height:auto !important; min-height:130px !important; }
+}
+@media(max-width:600px){
+ .app-redesign.page-shop > .market-hero-grid.nexus-landing-hero,
+ .app-redesign.page-shop > .nexus-landing-section.nexus-games-section,
+ .app-redesign.page-shop > .nexus-showcase-grid,
+ .app-redesign.page-shop > .market-catalog { width:calc(100% - 24px) !important; }
+ .app-redesign.page-shop .nexus-landing-hero .market-hero-main { height:190px !important; min-height:190px !important; }
+ .app-redesign.page-shop .nexus-landing-hero .market-hero-content { max-width:78% !important; padding:18px !important; }
+ .app-redesign.page-shop .nexus-games-track { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+ .app-redesign.page-shop .nexus-game-tile { height:148px !important; }
+ .app-redesign.page-shop .nexus-game-tile > img { height:96px !important; }
+ .app-redesign.page-shop .nexus-ranking-list { grid-template-columns:1fr !important; }
+ .app-redesign.page-shop .nexus-ranking-item + .nexus-ranking-item { border-left:0 !important; border-top:1px solid var(--line,rgba(100,160,200,.2)) !important; }
+}

@@ -1,0 +1,146 @@
+﻿
+/* NEXUSPLAY — comfortable marketplace search field */
+.app-redesign .market-filter-row {
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
+.app-redesign .market-filter-row .market-search {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 420px !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  height: 54px !important;
+  padding: 0 16px !important;
+  gap: 12px !important;
+  border-radius: 14px !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+
+.app-redesign .market-filter-row .market-search > svg {
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  opacity: .85 !important;
+}
+
+.app-redesign .market-filter-row .market-search input {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 48px !important;
+  padding: 0 2px !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+
+.app-redesign .market-filter-row .market-search input::placeholder {
+  opacity: .78 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+.app-redesign .market-filter-row .market-search:focus-within {
+  border-color: #20a9ed !important;
+  box-shadow: 0 0 0 3px rgba(32, 169, 237, .14) !important;
+}
+
+@media (max-width: 700px) {
+  .app-redesign .market-filter-row .market-search {
+    flex-basis: 100% !important;
+    min-height: 50px !important;
+    height: 50px !important;
+  }
+
+  .app-redesign .market-filter-row .market-search input {
+    font-size: 14px !important;
+  }
+}
+
+
+/* Убираем боковые полосы у строки поиска */
+.app-redesign .market-filter-row .market-search {
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid #d5e2ed !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+  box-shadow: none !important;
+}
+
+.app-redesign .market-filter-row .market-search::before,
+.app-redesign .market-filter-row .market-search::after {
+  display: none !important;
+  content: none !important;
+}
+
+.app-redesign .market-filter-row .market-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin: 0 !important;
+}
+
+
+/* Удаляем только внутреннюю рамку самого input */
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input:focus,
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* Возвращаем внутреннюю рамку поля поиска */
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input {
+  border: 1px solid #d5e2ed !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(30, 70, 110, .05) !important;
+  padding: 0 10px !important;
+}
+
+
+/* Возвращаем точный удачный вариант строки поиска */
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input:focus,
+html[data-nexus-theme] .app-redesign .market-filter-row label.market-search > input#market-search-input:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+

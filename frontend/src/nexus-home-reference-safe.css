@@ -1,0 +1,80 @@
+/* NEXUSPLAY home reference refinement — visual-only; preserves all sections and actions. */
+.app-redesign.page-shop .nexus-benefits-strip {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:0 !important;
+  margin:8px 0 12px !important;
+  padding:9px 10px !important;
+  border:1px solid rgba(50,151,204,.34) !important;
+  border-radius:12px !important;
+  background:linear-gradient(115deg,rgba(10,30,48,.96),rgba(11,25,41,.94)) !important;
+}
+.app-redesign.page-shop .nexus-benefits-strip > div {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  min-width:0 !important;
+  padding:3px 9px !important;
+}
+.app-redesign.page-shop .nexus-benefits-strip > div + div { border-left:1px solid rgba(76,153,196,.28) !important; }
+.app-redesign.page-shop .nexus-benefits-strip svg,
+.app-redesign.page-shop .nexus-benefits-strip .nexus-percent-icon { color:#16c8f4 !important; flex:0 0 auto !important; }
+.app-redesign.page-shop .nexus-benefits-strip b { display:block !important; color:#eaf6ff !important; font-size:11px !important; line-height:1.25 !important; }
+.app-redesign.page-shop .nexus-benefits-strip small { display:block !important; margin-top:3px !important; color:#9db6ca !important; font-size:9px !important; }
+
+.app-redesign.page-shop .nexus-categories-section {
+  display:block !important;
+  margin:12px 0 14px !important;
+}
+.app-redesign.page-shop .nexus-categories-section .nexus-landing-section-heading {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  gap:12px !important; margin:0 0 8px !important;
+}
+.app-redesign.page-shop .nexus-category-tiles {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:9px !important;
+}
+.app-redesign.page-shop .nexus-category-tile {
+  min-width:0 !important; min-height:82px !important;
+  border:1px solid rgba(57,151,199,.34) !important;
+  border-radius:11px !important;
+  background:linear-gradient(145deg,#10283d,#0a1928) !important;
+  color:#eaf6ff !important;
+  box-shadow:0 5px 16px rgba(0,0,0,.12) !important;
+}
+.app-redesign.page-shop .nexus-category-tile svg { color:#18c5f1 !important; }
+.app-redesign.page-shop .nexus-category-tile small { color:#9db6ca !important; }
+
+/* Keep the existing landing composition, but standardize its visual rhythm. */
+.app-redesign.page-shop .nexus-landing-hero { margin-bottom:12px !important; }
+.app-redesign.page-shop .nexus-games-section { margin-top:12px !important; }
+.app-redesign.page-shop .nexus-showcase-grid { margin-top:12px !important; }
+
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-benefits-strip {
+  background:linear-gradient(115deg,#fff,#f0f7fc) !important;
+  border-color:#c8dfef !important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-benefits-strip b { color:#173753 !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-benefits-strip small { color:#607d96 !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-benefits-strip > div + div { border-left-color:#d3e4f0 !important; }
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-category-tile {
+  background:linear-gradient(145deg,#fff,#edf6fc) !important;
+  border-color:#c8dfef !important;
+  color:#173753 !important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-category-tile small { color:#607d96 !important; }
+
+@media(max-width:900px) {
+  .app-redesign.page-shop .nexus-benefits-strip { grid-template-columns:repeat(2,minmax(0,1fr)) !important; row-gap:8px !important; }
+  .app-redesign.page-shop .nexus-benefits-strip > div:nth-child(3) { border-left:0 !important; }
+  .app-redesign.page-shop .nexus-category-tiles { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media(max-width:560px) {
+  .app-redesign.page-shop .nexus-benefits-strip { padding:7px !important; }
+  .app-redesign.page-shop .nexus-benefits-strip > div { justify-content:flex-start !important; padding:5px !important; }
+  .app-redesign.page-shop .nexus-benefits-strip b { font-size:10px !important; }
+  .app-redesign.page-shop .nexus-benefits-strip small { font-size:8px !important; }
+}

@@ -192,6 +192,8 @@ def _new_google_account_id(db: Session) -> int:
 
 def _ensure_google_account(db: Session, claims: dict) -> tuple[MarketplaceUser, AuthIdentity]:
     subject = str(claims["sub"])
+    import hashlib
+    print("[AUTH-DIAG] Google subject fingerprint:", hashlib.sha256(subject.encode("utf-8")).hexdigest()[:12])
     identity = db.query(AuthIdentity).filter(
         AuthIdentity.provider == "google", AuthIdentity.provider_subject == subject
     ).first()

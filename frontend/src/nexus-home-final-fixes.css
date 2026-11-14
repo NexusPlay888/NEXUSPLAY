@@ -1,0 +1,9 @@
+/* NEXUSPLAY homepage fixes: reserve space for the fixed bottom navigation. */
+.app-redesign {
+  padding-bottom: max(180px, calc(160px + env(safe-area-inset-bottom))) !important;
+}
+
+/* Keep the homepage Steam promo compact; the full form belongs to the Steam section. */
+.app-redesign.page-shop[data-shop-section="home"] .nexus-steam-topup {
+  display: none !important;
+}
