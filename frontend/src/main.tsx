@@ -11,3 +11,22 @@ import './nexus-home-finish-v5.css';
 import './nexus-home-pixel-perfect-v6.css';
 import './nexus-home-finish-v7.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+
+import './nexus-home-reference-v2.css';
+import './nexus-unified-design.css';
+import './nexus-reference-geometry.css';
+
+import './nexus-reference-section.css';
+import './nexus-home-reference-safe.css';
+import './nexus-home-reference-layout.css';
+import './nexus-light-theme-repair.css';
+
+import './nexus-steam-light-final.css';
+
+import './nexus-home-final-fixes.css';
+
+import './nexus-header-buttons-fix.css';
+
+import './nexus-search-comfort-fix.css';
+
+import './nexus-game-images-fix.css';

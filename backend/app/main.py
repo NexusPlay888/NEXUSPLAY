@@ -396,7 +396,7 @@ app.add_middleware(
     allow_origins=settings.cors_origins,
     # NEXUS uses Bearer and Telegram headers, not cross-site cookies.
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "X-Telegram-Init-Data"],
     max_age=600,
 )

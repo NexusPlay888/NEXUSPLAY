@@ -11,7 +11,7 @@ from .config import settings
 class SteamSupplier:
     def __init__(self):
         self.base_url = settings.steam_supplier_base_url.strip().rstrip("/")
-        self.api_key = REDACTED()
+        self.api_key = settings.steam_supplier_api_key.strip()
 
     @property
     def configured(self) -> bool:
