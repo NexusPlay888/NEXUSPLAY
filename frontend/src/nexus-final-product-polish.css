@@ -507,3 +507,25 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
   .app-redesign .market-products-grid { gap: 9px; }
   .app-redesign .market-product-info { min-height: 235px; }
 }
+
+/* Final catalog layout override: give sparse catalogs readable product cards. */
+.app-redesign .market-products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 350px)) !important;
+  justify-content: start !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+}
+.app-redesign .market-products-grid > .market-product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+@media (max-width: 720px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 390px) {
+  .app-redesign .market-products-grid { gap: 9px !important; }
+}
