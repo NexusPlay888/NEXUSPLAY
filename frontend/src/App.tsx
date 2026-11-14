@@ -1244,6 +1244,12 @@ export default function App() {
   };
 
   const add = (product: Product) => {
+    if (!accountReady) {
+      setPageMessage('Чтобы добавлять товары в корзину, сначала войди или зарегистрируй NEXUS ID.');
+      setTab('profile');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const key = `${product.source}-${product.id}`;
     const available = productAvailableStock(product);
     const currentQuantity = cart[key] || 0;
