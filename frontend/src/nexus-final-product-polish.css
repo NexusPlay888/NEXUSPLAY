@@ -475,3 +475,35 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
   .app-redesign .market-product-footer { align-items: stretch; flex-direction: column; }
   .app-redesign .market-product-footer > button { width: 100%; }
 }
+
+/* Catalog: avoid tiny tiles when only a few real offers are available. */
+.app-redesign .market-products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 360px));
+  justify-content: start;
+  align-items: stretch;
+  gap: 20px;
+}
+.app-redesign .market-product-card {
+  width: 100%;
+  min-height: 100%;
+}
+.app-redesign .market-product-art {
+  aspect-ratio: 16 / 9;
+}
+.app-redesign .market-product-info {
+  min-height: 270px;
+}
+.app-redesign .market-product-info > p {
+  min-height: 3.1em;
+}
+@media (max-width: 760px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .app-redesign .market-product-info { min-height: 250px; }
+}
+@media (max-width: 420px) {
+  .app-redesign .market-products-grid { gap: 9px; }
+  .app-redesign .market-product-info { min-height: 235px; }
+}
