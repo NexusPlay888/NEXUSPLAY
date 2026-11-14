@@ -2657,7 +2657,7 @@ export default function App() {
       </section>
     </div>}
 
-    {(!hasSession || needsRegistration) && <div className="admin-card auth-card">
+    {(!hasSession || needsRegistration) && (tab === 'profile' || tab === 'seller') && <div className="admin-card auth-card">
       {authView === 'complete' ? <>
         <span className="auth-section-kicker">ПОДТВЕРЖДЕНО ЧЕРЕЗ {activeAuthProvider === 'google' ? 'GOOGLE' : activeAuthProvider === 'telegram' ? 'TELEGRAM' : 'ПРОВАЙДЕР'}</span>
         <h3>Создай свой NEXUS ID</h3>
