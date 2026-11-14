@@ -662,3 +662,57 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
   .app-redesign .market-product-info { padding: 10px; gap: 7px; }
   .app-redesign .market-product-footer { gap: 8px; }
 }
+
+
+/* Guest profile: a purposeful compact onboarding state instead of a lone empty notice. */
+.app-redesign.page-profile .profile-guest-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  width: min(100%, 820px);
+  margin: 12px auto 4px;
+  padding: 20px 22px;
+  border: 1px solid var(--nx-line);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f8fcff, #edf6fd);
+  color: #173451;
+}
+.app-redesign.page-profile .profile-guest-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #c8e2f6;
+  border-radius: 13px;
+  background: #e4f3ff;
+  color: #087fb9;
+}
+.app-redesign.page-profile .profile-guest-state b {
+  display: block;
+  margin: 1px 0 5px;
+  color: #173451;
+  font-size: 16px;
+  font-weight: 850;
+}
+.app-redesign.page-profile .profile-guest-state p {
+  margin: 0 0 12px;
+  color: #60758b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app-redesign.page-profile .profile-guest-state .admin-toggle {
+  min-height: 36px;
+  padding-inline: 14px;
+}
+@media (max-width: 520px) {
+  .app-redesign.page-profile .profile-guest-state {
+    gap: 11px;
+    padding: 15px;
+  }
+  .app-redesign.page-profile .profile-guest-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
