@@ -3215,7 +3215,7 @@ export default function App() {
           <div className="nexus-setting-group"><b>Фирменный акцент</b><p className="muted">Приглушённая бирюза применяется только к активным элементам и основным действиям. Основная цветовая гамма остаётся нейтральной.</p></div>
         </div>
         <div className="admin-card auth-methods-card">
-          <div className="auth-methods-heading"><div><span className="auth-section-kicker">БЕЗОПАСНОСТЬ</span><h3>Способы входа</h3></div><span className="auth-protection">ПРОФИЛЬ ЗАЩИЩЁН</span></div>
+          <div className="auth-methods-heading"><div><span className="auth-section-kicker">БЕЗОПАСНОСТЬ</span><h3>Способы входа</h3></div><span className="auth-protection">СПОСОБЫ ВХОДА</span></div>
           <p className="muted">Подключай дополнительные способы входа, чтобы безопасно возвращаться в свой аккаунт. Аккаунты не объединяются по совпадению email.</p>
           <div className="identity-list">
             {isGoogleConnected ? <div className="identity-row">
