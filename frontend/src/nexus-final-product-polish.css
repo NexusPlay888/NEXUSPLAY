@@ -1009,3 +1009,27 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
     width: 100%;
   }
 }
+
+
+/* Checkout header: keep the back action in its own row, never over the eyebrow. */
+.app-redesign.page-checkout .nexus-checkout-page > .product-back-button {
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+  vertical-align: top;
+}
+.app-redesign.page-checkout .nexus-checkout-page > small {
+  display: block;
+  clear: both;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.app-redesign.page-checkout .nexus-checkout-page > h2 {
+  clear: both;
+  margin-top: 0;
+}
