@@ -181,3 +181,43 @@ html[data-nexus-theme="light"] .app-redesign .bottom { background: rgba(255,255,
     scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important;
   }
 }
+
+
+/* Guest access is intentionally contextual: compact sign-in on account/seller pages,
+   while orders and conversations keep their own focused empty states. */
+.app-redesign .auth-card {
+  width: min(100%, 720px);
+  margin: 18px auto 22px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--nx-line-strong);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--nx-surface-raised), var(--nx-surface));
+  box-shadow: var(--nx-shadow);
+}
+.app-redesign .auth-card > h3 { margin: 0 0 8px; font-size: clamp(21px, 2.2vw, 27px); }
+.app-redesign .auth-card > .muted { max-width: 58ch; }
+.app-redesign .auth-card .auth-provider-button,
+.app-redesign .auth-card .auth-secondary-button,
+.app-redesign .auth-card .admin-submit { width: 100%; max-width: 420px; }
+.app-redesign .auth-card .auth-footnote { max-width: 58ch; font-size: 12px; }
+.app-redesign :where(.nexus-chat-empty,.cartpage > .muted,.panel-page > .muted) {
+  color: var(--nx-muted);
+}
+.app-redesign .nexus-chat-empty {
+  display: grid; justify-items: center; gap: 10px;
+  padding: clamp(24px, 4vw, 42px) 18px;
+  text-align: center; border: 1px dashed var(--nx-line-strong);
+  border-radius: 16px; background: var(--nx-surface);
+}
+.app-redesign .nexus-chat-empty svg { color: var(--nx-accent); }
+.app-redesign .cartpage > .muted,
+.app-redesign .panel-page > .muted {
+  padding: 18px 20px; border: 1px dashed var(--nx-line);
+  border-radius: 14px; background: var(--nx-surface-raised);
+}
+@media (max-width: 760px) {
+  .app-redesign .auth-card { margin: 12px auto 16px; padding: 18px; }
+  .app-redesign .auth-card .auth-provider-button,
+  .app-redesign .auth-card .auth-secondary-button,
+  .app-redesign .auth-card .admin-submit { max-width: none; }
+}
