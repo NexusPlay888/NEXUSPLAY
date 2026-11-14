@@ -44,3 +44,9 @@ backend/nexus-id-migration-audit.txt
 
 # User-uploaded files
 backend/uploads/
+
+# Local test runtime
+backend/test-runtime/
+
+# Local Python virtual environments
+backend/.venv*/
