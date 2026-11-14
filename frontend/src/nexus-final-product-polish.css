@@ -285,3 +285,79 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
   }
   .app-redesign .auth-card { width: 100%; margin: 10px auto 14px; }
 }
+
+
+/* Product page refinement: stronger hierarchy, readable price and balanced sections */
+.app-redesign .product-detail-main {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+}
+.app-redesign .product-detail-main h1 {
+  color: #173451;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin: 12px 0 18px;
+}
+.app-redesign .product-detail-price {
+  display: inline-flex;
+  align-items: baseline;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 16px;
+  padding: 10px 16px;
+  border: 1px solid #b9d9f2;
+  border-radius: 14px;
+  background: #eaf5ff;
+  color: #123d67 !important;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.app-redesign .product-detail-stock {
+  margin: 0 0 18px;
+  font-weight: 750;
+}
+.app-redesign .product-detail-description {
+  padding: clamp(18px, 2.5vw, 28px);
+  margin-top: 18px;
+}
+.app-redesign .product-detail-description p {
+  color: #435d78;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.app-redesign .product-detail-section-heading {
+  margin-bottom: 14px;
+}
+.app-redesign .product-detail-section-heading h2 {
+  color: #173451;
+  font-size: clamp(19px, 2vw, 24px);
+  letter-spacing: -.025em;
+}
+.app-redesign .product-detail-info-grid,
+.app-redesign .nexus-product-detail-facts {
+  gap: 10px;
+}
+.app-redesign .product-detail-info-item,
+.app-redesign .nexus-product-detail-facts > div {
+  border: 1px solid #d7e6f3;
+  border-radius: 12px;
+  background: #f7fbff;
+  padding: 13px 15px;
+}
+.app-redesign .product-detail-buy {
+  min-height: 48px;
+  font-weight: 800;
+}
+.app-redesign .product-detail-safe-note {
+  border-radius: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .app-redesign .product-detail-main { padding: 18px; }
+  .app-redesign .product-detail-price { font-size: 27px; }
+  .app-redesign .product-detail-description { padding: 17px; }
+}
