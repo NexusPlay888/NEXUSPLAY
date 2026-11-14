@@ -1282,7 +1282,7 @@ export default function App() {
     }
     add(product);
   };
-  const checkout = () => { if (!count) return; setNotice(''); setTab('checkout'); window.scrollTo({top:0,behavior:'smooth'}); };
+  const checkout = () => { if (!count) return; if (!accountReady) { setPageMessage('Для оформления заказа войди или зарегистрируй NEXUS ID.'); setTab('profile'); window.scrollTo({top:0,behavior:'smooth'}); return; } setNotice(''); setTab('checkout'); window.scrollTo({top:0,behavior:'smooth'}); };
   const refreshFollowing = async () => {
     if (!accountReady) return;
     try {
