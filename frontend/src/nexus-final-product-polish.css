@@ -1033,3 +1033,40 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
   clear: both;
   margin-top: 0;
 }
+
+
+/* Profile settings: make the accent explanation a compact note, not an empty panel. */
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #dce8f2;
+  border-radius: 12px;
+  background: #f7fafc;
+}
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > b {
+  flex: 0 0 auto;
+  color: #294760;
+  font-size: 12px;
+}
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > p {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.app-redesign.page-profile .auth-protection {
+  letter-spacing: .045em;
+}
+@media (max-width: 560px) {
+  .app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > p {
+    text-align: left;
+  }
+}
