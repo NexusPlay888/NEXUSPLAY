@@ -716,3 +716,112 @@ html[data-nexus-theme="light"] .app-redesign .auth-card {
     height: 38px;
   }
 }
+
+
+/* Seller guest onboarding: clear steps and value without a tall empty panel. */
+.app-redesign.page-seller .nexus-seller-welcome {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.app-redesign.page-seller .nexus-seller-onboarding {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #cfe2f2;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #f7fbff 0%, #edf6ff 58%, #e5f3ff 100%);
+}
+.app-redesign.page-seller .nexus-seller-onboarding-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #078ac8;
+  background: #dff2ff;
+}
+.app-redesign.page-seller .nexus-seller-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #078ac8;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.app-redesign.page-seller .nexus-seller-onboarding h3 {
+  margin: 0 0 7px;
+  color: #173451;
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.2;
+}
+.app-redesign.page-seller .nexus-seller-onboarding p {
+  max-width: 720px;
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+.app-redesign.page-seller .nexus-seller-onboarding .admin-submit {
+  width: auto;
+  min-width: 220px;
+  min-height: 42px;
+}
+.app-redesign.page-seller .nexus-seller-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-redesign.page-seller .nexus-seller-steps article,
+.app-redesign.page-seller .nexus-seller-benefits > div {
+  padding: 17px;
+  border: 1px solid #d7e5f0;
+  border-radius: 15px;
+  background: rgba(255,255,255,.82);
+}
+.app-redesign.page-seller .nexus-seller-steps article > span {
+  display: inline-grid;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 9px;
+  color: #078ac8;
+  background: #e5f4ff;
+  font-size: 11px;
+  font-weight: 850;
+}
+.app-redesign.page-seller .nexus-seller-steps b,
+.app-redesign.page-seller .nexus-seller-benefits b {
+  display: block;
+  margin-bottom: 5px;
+  color: #173451;
+  font-size: 14px;
+}
+.app-redesign.page-seller .nexus-seller-steps p,
+.app-redesign.page-seller .nexus-seller-benefits span {
+  display: block;
+  margin: 0;
+  color: #647b91;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.app-redesign.page-seller .nexus-seller-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .app-redesign.page-seller .nexus-seller-steps,
+  .app-redesign.page-seller .nexus-seller-benefits {
+    grid-template-columns: 1fr;
+  }
+  .app-redesign.page-seller .nexus-seller-onboarding {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .app-redesign.page-seller .nexus-seller-onboarding .admin-submit {
+    width: 100%;
+  }
+}
