@@ -1,0 +1,1072 @@
+/* NEXUSPLAY — final cross-page experience layer
+   Visual-only polish. Keeps application state, API calls and business rules untouched. */
+:root {
+  --nx-bg: #07111d;
+  --nx-surface: #0d1b2a;
+  --nx-surface-raised: #112338;
+  --nx-surface-soft: #152b40;
+  --nx-line: rgba(142, 180, 211, .16);
+  --nx-line-strong: rgba(64, 181, 238, .38);
+  --nx-ink: #edf6ff;
+  --nx-muted: #9aafc2;
+  --nx-accent: #24b8ef;
+  --nx-accent-2: #3279e8;
+  --nx-radius: 18px;
+  --nx-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+}
+html[data-nexus-theme="dark"] {
+  --nx-bg: #07111d; --nx-surface: #0d1b2a; --nx-surface-raised: #112338;
+  --nx-surface-soft: #152b40; --nx-line: rgba(142,180,211,.16);
+  --nx-line-strong: rgba(64,181,238,.38); --nx-ink: #edf6ff; --nx-muted: #9aafc2;
+  --nx-accent: #24b8ef; --nx-accent-2: #3279e8;
+}
+html[data-nexus-theme="light"] {
+  --nx-bg: #f1f5f9; --nx-surface: #fff; --nx-surface-raised: #f8fbfd;
+  --nx-surface-soft: #edf4f9; --nx-line: rgba(43,75,103,.13);
+  --nx-line-strong: rgba(13,126,190,.3); --nx-ink: #172b3e; --nx-muted: #63798d;
+  --nx-accent: #087fb9; --nx-accent-2: #285fc0;
+}
+html, body { background-color: var(--nx-bg); }
+body { color: var(--nx-ink); }
+.app-redesign {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-bottom: max(124px, calc(108px + env(safe-area-inset-bottom)));
+  color: var(--nx-ink);
+}
+.app-redesign :where(h1,h2,h3,h4,p,small,label) { text-wrap: pretty; }
+.app-redesign :where(h1,h2) { letter-spacing: -.035em; }
+.app-redesign :where(p) { line-height: 1.65; }
+.app-redesign :where(button,a,input,textarea,select) { -webkit-tap-highlight-color: transparent; }
+.app-redesign :where(button,a,input,textarea,select):focus-visible {
+  outline: 2px solid var(--nx-accent) !important; outline-offset: 3px !important;
+}
+.app-redesign :where(button:disabled) { cursor: not-allowed; opacity: .56; }
+.app-redesign :where(button:not(:disabled)) { transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.app-redesign :where(button:not(:disabled):active) { transform: translateY(1px) scale(.99); }
+
+/* Consistent page surfaces and headings across all functional destinations. */
+.app-redesign :where(.cartpage,.panel-page,.public-store-page,.product-detail-page,.nexus-public-profile-page) {
+  color: var(--nx-ink);
+}
+.app-redesign :where(.cartpage,.panel-page) {
+  max-width: 1160px; margin: 18px auto 30px; padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--nx-line); border-radius: 22px;
+  background: linear-gradient(145deg, var(--nx-surface), var(--nx-bg));
+  box-shadow: var(--nx-shadow);
+}
+.app-redesign :where(.cartpage > small,.panel-page > small,.auth-section-kicker,.market-section-kicker) {
+  color: var(--nx-accent); font-weight: 800; letter-spacing: .14em;
+}
+.app-redesign :where(.cartpage h2,.panel-page h2,.profile-page-heading h2,.status-line h2) {
+  color: var(--nx-ink); font-size: clamp(23px, 2.7vw, 32px); font-weight: 850; line-height: 1.15;
+}
+.app-redesign :where(.muted,.cartpage p,.panel-page p) { color: var(--nx-muted); }
+.app-redesign :where(.status-line,.profile-page-heading) { gap: 16px; flex-wrap: wrap; }
+
+/* Shared surfaces: product info, settings, cards, chat panels and forms. */
+.app-redesign :where(.admin-card,.admin-product,.nexus-checkout-card,.nexus-profile-editor-card,
+.nexus-level-card,.nexus-following-card,.nexus-appearance-card,.auth-methods-card,
+.nexus-public-profile-preview,.nexus-currency-seller-fields,.seller-status-card,
+.seller-shop-settings-card,.product-detail-main,.product-detail-description,
+.product-detail-seller-info,.public-store-description,.public-store-reviews,
+.nexus-chat-inbox,.nexus-chat-thread,.nexus-chat-preview,.nexus-chat-bubble,
+.nexus-notification,.nexus-setting-group,.nexus-following-list button) {
+  color: var(--nx-ink); background: var(--nx-surface-raised);
+  border: 1px solid var(--nx-line); border-radius: var(--nx-radius);
+  box-shadow: 0 10px 28px rgba(0,0,0,.09);
+}
+.app-redesign :where(.admin-card,.nexus-checkout-card,.nexus-profile-editor-card,.nexus-level-card,
+.nexus-appearance-card,.auth-methods-card,.nexus-public-profile-preview) { padding: clamp(15px, 2vw, 22px); }
+.app-redesign :where(.admin-card h3,.admin-product b,.nexus-setting-group b,.identity-details b,
+.product-detail-section-heading h2,.product-detail-info-item b) { color: var(--nx-ink); }
+.app-redesign :where(.admin-field label,.seller-edit-modal .admin-field > label) { color: var(--nx-muted); font-weight: 700; }
+.app-redesign :where(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+  max-width: 100%; color: var(--nx-ink); background: var(--nx-bg);
+  border: 1px solid var(--nx-line); border-radius: 11px;
+}
+.app-redesign :where(input,textarea,select)::placeholder { color: var(--nx-muted); opacity: .72; }
+.app-redesign :where(input,textarea,select):focus { border-color: var(--nx-accent); }
+.app-redesign :where(.admin-submit,.primary,.seller-edit-save,.product-detail-buy) {
+  min-height: 44px; border-radius: 12px; font-weight: 800;
+  background: linear-gradient(115deg, var(--nx-accent-2), #087fae);
+  box-shadow: 0 8px 20px rgba(16,126,190,.18);
+}
+.app-redesign :where(.admin-toggle,.auth-secondary-button,.seller-edit-secondary-button,.seller-edit-cancel,.product-back-button) {
+  min-height: 38px; border: 1px solid var(--nx-line); border-radius: 11px;
+  background: var(--nx-surface-soft); color: var(--nx-ink);
+}
+.app-redesign :where(.cartline,.identity-row,.nexus-checkout-row,.nexus-checkout-total) { border-color: var(--nx-line); }
+.app-redesign :where(.notice) { border-radius: 13px; line-height: 1.6; }
+
+/* Navigation, headers and utility controls. */
+.app-redesign .market-header {
+  border-color: var(--nx-line); border-radius: 0 0 20px 20px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.1);
+}
+.app-redesign .market-top-nav button,
+.app-redesign .market-header-actions button,
+.app-redesign .market-profile-button { min-height: 40px; }
+.app-redesign .market-top-nav button.active,
+.app-redesign .bottom button.selected { box-shadow: inset 0 0 0 1px var(--nx-line-strong); }
+.app-redesign .bottom {
+  width: min(1160px, calc(100% - 28px)); justify-content: space-around; gap: 6px;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  border: 1px solid var(--nx-line-strong); border-bottom: 0; border-radius: 18px 18px 0 0;
+  background: color-mix(in srgb, var(--nx-surface) 96%, transparent);
+  box-shadow: 0 -12px 38px rgba(0,0,0,.22);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.app-redesign .bottom button { min-width: 76px; border-radius: 12px; }
+.app-redesign .bottom button.selected { color: var(--nx-ink); }
+.app-redesign .bottom button.selected svg { color: var(--nx-accent); }
+
+/* Catalog and product cards: readable, aligned, predictable hover states. */
+.app-redesign :where(.market-catalog,.market-filter-panel) { border-color: var(--nx-line); border-radius: 18px; }
+.app-redesign :where(.market-product-card,.market-product,.nexus-offer-card,.nexus-ranking-item) {
+  border-color: var(--nx-line); border-radius: 15px; overflow: hidden;
+}
+.app-redesign :where(.market-product-card,.market-product,.nexus-offer-card) { box-shadow: 0 10px 26px rgba(0,0,0,.1); }
+.app-redesign :where(.market-product-card,.market-product,.nexus-offer-card):hover {
+  border-color: var(--nx-line-strong); transform: translateY(-2px);
+}
+.app-redesign :where(.market-search,.search,.market-filter-button,.market-auto-filter) { border-radius: 12px; }
+.app-redesign :where(.market-cats button,.cats button) { min-height: 38px; border-radius: 999px; }
+.app-redesign :where(.market-product-footer button,.market-product-card button) { border-radius: 10px; }
+
+/* Chat and transaction content needs comfortable reading width. */
+.app-redesign :where(.nexus-messages-page,.nexus-chat-inbox,.nexus-chat-thread) { min-width: 0; }
+.app-redesign :where(.nexus-chat-messages,.nexus-chat-thread) { overflow-wrap: anywhere; }
+.app-redesign :where(.nexus-chat-bubble p,.nexus-public-profile-page p) { line-height: 1.7; }
+.app-redesign :where(table) { width: 100%; border-collapse: collapse; }
+.app-redesign :where(th,td) { padding: 11px 12px; border-bottom: 1px solid var(--nx-line); text-align: left; }
+
+/* Dialogs stay legible and visually consistent with their parent page. */
+.app-redesign :where(.seller-edit-modal,[role="dialog"]) {
+  color: var(--nx-ink); border: 1px solid var(--nx-line-strong); border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+.app-redesign :where(.seller-edit-modal-header,.seller-edit-modal-footer) { border-color: var(--nx-line); }
+
+/* Light theme: neutral surfaces and clear contrast. */
+html[data-nexus-theme="light"] .app-redesign :where(.cartpage,.panel-page) {
+  background: linear-gradient(145deg,#fff,#f7fafc); box-shadow: 0 14px 34px rgba(27,56,80,.07);
+}
+html[data-nexus-theme="light"] .app-redesign :where(.admin-card,.admin-product,.nexus-checkout-card,
+.nexus-profile-editor-card,.nexus-level-card,.nexus-following-card,.nexus-appearance-card,
+.auth-methods-card,.nexus-public-profile-preview,.nexus-chat-inbox,.nexus-chat-thread,
+.nexus-chat-preview,.nexus-chat-bubble,.nexus-notification,.nexus-setting-group) {
+  color: var(--nx-ink); background: #fff; box-shadow: 0 8px 22px rgba(27,56,80,.055);
+}
+html[data-nexus-theme="light"] .app-redesign :where(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+  color: var(--nx-ink); background: #fff;
+}
+html[data-nexus-theme="light"] .app-redesign .bottom { background: rgba(255,255,255,.96); }
+
+/* Responsive: keep every tab usable on touch screens and narrow viewports. */
+@media (max-width: 760px) {
+  .app-redesign { width: min(100% - 22px, 100%); padding-bottom: max(116px, calc(104px + env(safe-area-inset-bottom))); }
+  .app-redesign :where(.cartpage,.panel-page) { margin: 12px auto 22px; padding: 16px; border-radius: 17px; }
+  .app-redesign .bottom { width: calc(100% - 12px); padding: 7px 4px calc(7px + env(safe-area-inset-bottom)); }
+  .app-redesign .bottom button { min-width: 0; flex: 1 1 0; flex-direction: column; gap: 4px; padding: 6px 2px; font-size: 9px; }
+  .app-redesign :where(.status-line,.profile-page-heading) { align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  .app-redesign { width: calc(100% - 16px); }
+  .app-redesign .bottom button { font-size: 8px; }
+  .app-redesign .market-header-actions { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-redesign *, .app-redesign *::before, .app-redesign *::after {
+    scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important;
+  }
+}
+
+
+/* Guest access is intentionally contextual: compact sign-in on account/seller pages,
+   while orders and conversations keep their own focused empty states. */
+.app-redesign .auth-card {
+  width: min(100%, 720px);
+  margin: 18px auto 22px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--nx-line-strong);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--nx-surface-raised), var(--nx-surface));
+  box-shadow: var(--nx-shadow);
+}
+.app-redesign .auth-card > h3 { margin: 0 0 8px; font-size: clamp(21px, 2.2vw, 27px); }
+.app-redesign .auth-card > .muted { max-width: 58ch; }
+.app-redesign .auth-card .auth-provider-button,
+.app-redesign .auth-card .auth-secondary-button,
+.app-redesign .auth-card .admin-submit { width: 100%; max-width: 420px; }
+.app-redesign .auth-card .auth-footnote { max-width: 58ch; font-size: 12px; }
+.app-redesign :where(.nexus-chat-empty,.cartpage > .muted,.panel-page > .muted) {
+  color: var(--nx-muted);
+}
+.app-redesign .nexus-chat-empty {
+  display: grid; justify-items: center; gap: 10px;
+  padding: clamp(24px, 4vw, 42px) 18px;
+  text-align: center; border: 1px dashed var(--nx-line-strong);
+  border-radius: 16px; background: var(--nx-surface);
+}
+.app-redesign .nexus-chat-empty svg { color: var(--nx-accent); }
+.app-redesign .cartpage > .muted,
+.app-redesign .panel-page > .muted {
+  padding: 18px 20px; border: 1px dashed var(--nx-line);
+  border-radius: 14px; background: var(--nx-surface-raised);
+}
+@media (max-width: 760px) {
+  .app-redesign .auth-card { margin: 12px auto 16px; padding: 18px; }
+  .app-redesign .auth-card .auth-provider-button,
+  .app-redesign .auth-card .auth-secondary-button,
+  .app-redesign .auth-card .admin-submit { max-width: none; }
+}
+
+
+/* NEXUSPLAY visual refresh: compact account entry and balanced page rhythm. */
+.app-redesign {
+  --nx-page-width: 1180px;
+  --nx-card-radius: 20px;
+}
+.app-redesign :where(.cartpage,.panel-page) {
+  width: min(100%, var(--nx-page-width));
+  margin: 22px auto 30px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-card-radius);
+}
+.app-redesign :where(.cartpage > h2,.panel-page h2) {
+  margin: 7px 0 18px;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.app-redesign :where(.cartpage > small,.panel-page > small) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--nx-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.app-redesign .auth-card {
+  width: min(100% - 24px, 560px);
+  margin: 16px auto 18px;
+  padding: clamp(18px, 2.4vw, 25px);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(27,56,80,.09);
+}
+.app-redesign .auth-card > h3 { font-size: clamp(20px, 2vw, 24px); }
+.app-redesign :where(.cartpage > .muted,.panel-page > .muted,.nexus-chat-empty) {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.55;
+}
+.app-redesign :where(.cartpage .admin-toggle,.panel-page .admin-toggle) {
+  min-height: 40px;
+  border-radius: 12px;
+}
+.app-redesign :where(.nexus-cart-line,.nexus-checkout-card,.nexus-profile-editor-card) {
+  border-radius: 16px;
+}
+html[data-nexus-theme="light"] .app-redesign :where(.cartpage,.panel-page) {
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 18px 44px rgba(32,58,83,.075);
+}
+html[data-nexus-theme="light"] .app-redesign .auth-card {
+  background: linear-gradient(145deg,#fff 0%,#f6faff 100%);
+}
+@media (max-width: 760px) {
+  .app-redesign :where(.cartpage,.panel-page) {
+    margin: 12px auto 20px;
+    padding: 18px 15px;
+  }
+  .app-redesign .auth-card { width: 100%; margin: 10px auto 14px; }
+}
+
+
+/* Product page refinement: stronger hierarchy, readable price and balanced sections */
+.app-redesign .product-detail-main {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+}
+.app-redesign .product-detail-main h1 {
+  color: #173451;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin: 12px 0 18px;
+}
+.app-redesign .product-detail-price {
+  display: inline-flex;
+  align-items: baseline;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 16px;
+  padding: 10px 16px;
+  border: 1px solid #b9d9f2;
+  border-radius: 14px;
+  background: #eaf5ff;
+  color: #123d67 !important;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.app-redesign .product-detail-stock {
+  margin: 0 0 18px;
+  font-weight: 750;
+}
+.app-redesign .product-detail-description {
+  padding: clamp(18px, 2.5vw, 28px);
+  margin-top: 18px;
+}
+.app-redesign .product-detail-description p {
+  color: #435d78;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.app-redesign .product-detail-section-heading {
+  margin-bottom: 14px;
+}
+.app-redesign .product-detail-section-heading h2 {
+  color: #173451;
+  font-size: clamp(19px, 2vw, 24px);
+  letter-spacing: -.025em;
+}
+.app-redesign .product-detail-info-grid,
+.app-redesign .nexus-product-detail-facts {
+  gap: 10px;
+}
+.app-redesign .product-detail-info-item,
+.app-redesign .nexus-product-detail-facts > div {
+  border: 1px solid #d7e6f3;
+  border-radius: 12px;
+  background: #f7fbff;
+  padding: 13px 15px;
+}
+.app-redesign .product-detail-buy {
+  min-height: 48px;
+  font-weight: 800;
+}
+.app-redesign .product-detail-safe-note {
+  border-radius: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .app-redesign .product-detail-main { padding: 18px; }
+  .app-redesign .product-detail-price { font-size: 27px; }
+  .app-redesign .product-detail-description { padding: 17px; }
+}
+
+
+/* Market catalog refinement: consistent product tiles and responsive rhythm */
+.app-redesign .market-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.app-redesign .market-product-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d5e4f1;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff 0%, #f5f9fd 100%);
+  box-shadow: 0 8px 24px rgba(31, 66, 99, .07);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.app-redesign .market-product-card:hover,
+.app-redesign .market-product-card:focus-within {
+  transform: translateY(-3px);
+  border-color: #9cc9ed;
+  box-shadow: 0 14px 30px rgba(31, 86, 132, .13);
+}
+.app-redesign .market-product-art {
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e7f1fa;
+}
+.app-redesign .market-product-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.app-redesign .market-product-card:hover .market-product-art > img {
+  transform: scale(1.035);
+}
+.app-redesign .market-product-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  min-width: 0;
+}
+.app-redesign .market-product-info h3 {
+  margin: 0;
+  color: #173451;
+  font-size: 16px;
+  line-height: 1.35;
+  min-height: 2.7em;
+  overflow-wrap: anywhere;
+}
+.app-redesign .market-product-info > p {
+  color: #60758b;
+  font-size: 12px;
+  line-height: 1.55;
+  min-height: 3.1em;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.app-redesign .market-product-seller {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.app-redesign .market-stock-label {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.app-redesign .market-product-footer {
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #dfebf5;
+}
+.app-redesign .market-product-footer > div b {
+  display: block;
+  color: #153d63;
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.app-redesign .market-product-footer > button {
+  min-height: 40px;
+  border-radius: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.app-redesign .market-empty-state {
+  grid-column: 1 / -1;
+  width: 100%;
+  border: 1px dashed #b9d2e7;
+  border-radius: 18px;
+  background: rgba(255,255,255,.72);
+  padding: 34px 22px;
+}
+@media (max-width: 620px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .app-redesign .market-product-info { padding: 11px; gap: 8px; }
+  .app-redesign .market-product-info h3 { font-size: 14px; min-height: 2.7em; }
+  .app-redesign .market-product-info > p { font-size: 11px; }
+  .app-redesign .market-product-footer { align-items: stretch; flex-direction: column; }
+  .app-redesign .market-product-footer > button { width: 100%; }
+}
+
+/* Catalog: avoid tiny tiles when only a few real offers are available. */
+.app-redesign .market-products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 360px));
+  justify-content: start;
+  align-items: stretch;
+  gap: 20px;
+}
+.app-redesign .market-product-card {
+  width: 100%;
+  min-height: 100%;
+}
+.app-redesign .market-product-art {
+  aspect-ratio: 16 / 9;
+}
+.app-redesign .market-product-info {
+  min-height: 270px;
+}
+.app-redesign .market-product-info > p {
+  min-height: 3.1em;
+}
+@media (max-width: 760px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .app-redesign .market-product-info { min-height: 250px; }
+}
+@media (max-width: 420px) {
+  .app-redesign .market-products-grid { gap: 9px; }
+  .app-redesign .market-product-info { min-height: 235px; }
+}
+
+/* Final catalog layout override: give sparse catalogs readable product cards. */
+.app-redesign .market-products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+  justify-content: stretch !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+}
+.app-redesign .market-products-grid > .market-product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+@media (max-width: 720px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 390px) {
+  .app-redesign .market-products-grid { gap: 9px !important; }
+}
+
+
+/* Compact guest/account experience and shared page rhythm. */
+.app-redesign :where(.cartpage,.panel-page) {
+  margin-block: 16px 24px;
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: 18px;
+}
+.app-redesign :where(.cartpage h2,.panel-page h2,.profile-page-heading h2) {
+  margin-top: 4px;
+  margin-bottom: 12px;
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.16;
+}
+.app-redesign .auth-card {
+  width: min(100% - 24px, 480px);
+  margin: 12px auto 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+}
+.app-redesign .auth-card > h3 {
+  margin-bottom: 6px;
+  font-size: 21px;
+}
+.app-redesign .auth-card :where(p,.muted,.auth-footnote) {
+  margin-block: 6px 10px;
+  line-height: 1.5;
+}
+.app-redesign .auth-card :where(button,.auth-provider-button,.auth-secondary-button,.admin-submit) {
+  min-height: 42px;
+}
+.app-redesign :where(.nexus-chat-empty,.market-empty-state,.cartpage > .muted,.panel-page > .muted) {
+  min-height: 0;
+  padding: 22px 18px;
+  border-radius: 14px;
+}
+.app-redesign :where(.admin-card,.nexus-checkout-card,.nexus-profile-editor-card,.nexus-chat-inbox,.nexus-chat-thread) {
+  border-radius: 16px;
+}
+@media (max-width: 760px) {
+  .app-redesign :where(.cartpage,.panel-page) {
+    margin-block: 10px 18px;
+    padding: 16px 14px;
+  }
+  .app-redesign .auth-card {
+    width: 100%;
+    margin-block: 10px 14px;
+    padding: 16px;
+  }
+}
+
+
+/* Profile guest state: keep sign-in useful without dominating the page. */
+.app-redesign.page-profile .auth-card {
+  width: min(100% - 24px, 420px);
+  margin: 10px auto 12px;
+  padding: 15px 18px;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(27,56,80,.07);
+}
+.app-redesign.page-profile .auth-card > h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+.app-redesign.page-profile .auth-card :where(p,.muted,.auth-footnote) {
+  font-size: 12px;
+  line-height: 1.42;
+  margin-block: 5px 8px;
+}
+.app-redesign.page-profile .auth-card :where(button,.auth-provider-button,.auth-secondary-button,.admin-submit) {
+  min-height: 38px;
+}
+.app-redesign.page-profile .profile-page-heading {
+  margin-bottom: 10px;
+}
+.app-redesign.page-profile :where(.admin-card,.profile-page-card,.nexus-profile-card) {
+  box-shadow: 0 10px 28px rgba(27,56,80,.055);
+}
+@media (max-width: 760px) {
+  .app-redesign.page-profile .auth-card {
+    width: 100%;
+    padding: 14px;
+    margin-block: 8px 10px;
+  }
+}
+
+
+/* Sparse marketplace grids: keep cards grouped instead of stretching across empty space. */
+.app-redesign .market-products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 340px)) !important;
+  justify-content: start !important;
+  align-content: start !important;
+  justify-items: stretch !important;
+  column-gap: 18px !important;
+  row-gap: 18px !important;
+}
+.app-redesign .market-products-grid > .market-product-card {
+  width: 100% !important;
+  max-width: 340px;
+}
+@media (max-width: 720px) {
+  .app-redesign .market-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .app-redesign .market-products-grid > .market-product-card { max-width: none; }
+}
+@media (max-width: 390px) {
+  .app-redesign .market-products-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Final card density pass: keep sparse listings open, but remove artificial card height. */
+.app-redesign .market-product-info {
+  min-height: 0 !important;
+  padding: 13px 14px;
+  gap: 8px;
+}
+.app-redesign .market-product-info h3 {
+  min-height: 0;
+  line-height: 1.3;
+}
+.app-redesign .market-product-info > p {
+  min-height: 0;
+  -webkit-line-clamp: 2;
+  margin: 0;
+}
+.app-redesign .market-stock-label { margin-top: 4px; }
+.app-redesign .market-product-footer { margin-top: 2px; padding-top: 9px; }
+.app-redesign .market-product-art { aspect-ratio: 16 / 9; }
+@media (max-width: 620px) {
+  .app-redesign .market-product-info { padding: 10px; gap: 7px; }
+  .app-redesign .market-product-footer { gap: 8px; }
+}
+
+
+/* Guest profile: a purposeful compact onboarding state instead of a lone empty notice. */
+.app-redesign.page-profile .profile-guest-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  width: min(100%, 820px);
+  margin: 12px auto 4px;
+  padding: 20px 22px;
+  border: 1px solid var(--nx-line);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f8fcff, #edf6fd);
+  color: #173451;
+}
+.app-redesign.page-profile .profile-guest-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #c8e2f6;
+  border-radius: 13px;
+  background: #e4f3ff;
+  color: #087fb9;
+}
+.app-redesign.page-profile .profile-guest-state b {
+  display: block;
+  margin: 1px 0 5px;
+  color: #173451;
+  font-size: 16px;
+  font-weight: 850;
+}
+.app-redesign.page-profile .profile-guest-state p {
+  margin: 0 0 12px;
+  color: #60758b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app-redesign.page-profile .profile-guest-state .admin-toggle {
+  min-height: 36px;
+  padding-inline: 14px;
+}
+@media (max-width: 520px) {
+  .app-redesign.page-profile .profile-guest-state {
+    gap: 11px;
+    padding: 15px;
+  }
+  .app-redesign.page-profile .profile-guest-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+/* Seller guest onboarding: clear steps and value without a tall empty panel. */
+.app-redesign.page-seller .nexus-seller-welcome {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.app-redesign.page-seller .nexus-seller-onboarding {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #cfe2f2;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #f7fbff 0%, #edf6ff 58%, #e5f3ff 100%);
+}
+.app-redesign.page-seller .nexus-seller-onboarding-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #078ac8;
+  background: #dff2ff;
+}
+.app-redesign.page-seller .nexus-seller-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #078ac8;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.app-redesign.page-seller .nexus-seller-onboarding h3 {
+  margin: 0 0 7px;
+  color: #173451;
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.2;
+}
+.app-redesign.page-seller .nexus-seller-onboarding p {
+  max-width: 720px;
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+.app-redesign.page-seller .nexus-seller-onboarding .admin-submit {
+  width: auto;
+  min-width: 220px;
+  min-height: 42px;
+}
+.app-redesign.page-seller .nexus-seller-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-redesign.page-seller .nexus-seller-steps article,
+.app-redesign.page-seller .nexus-seller-benefits > div {
+  padding: 17px;
+  border: 1px solid #d7e5f0;
+  border-radius: 15px;
+  background: rgba(255,255,255,.82);
+}
+.app-redesign.page-seller .nexus-seller-steps article > span {
+  display: inline-grid;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 9px;
+  color: #078ac8;
+  background: #e5f4ff;
+  font-size: 11px;
+  font-weight: 850;
+}
+.app-redesign.page-seller .nexus-seller-steps b,
+.app-redesign.page-seller .nexus-seller-benefits b {
+  display: block;
+  margin-bottom: 5px;
+  color: #173451;
+  font-size: 14px;
+}
+.app-redesign.page-seller .nexus-seller-steps p,
+.app-redesign.page-seller .nexus-seller-benefits span {
+  display: block;
+  margin: 0;
+  color: #647b91;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.app-redesign.page-seller .nexus-seller-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .app-redesign.page-seller .nexus-seller-steps,
+  .app-redesign.page-seller .nexus-seller-benefits {
+    grid-template-columns: 1fr;
+  }
+  .app-redesign.page-seller .nexus-seller-onboarding {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .app-redesign.page-seller .nexus-seller-onboarding .admin-submit {
+    width: 100%;
+  }
+}
+
+
+/* Cart and checkout: clearer purchase flow, balanced spacing and responsive controls. */
+.app-redesign.page-cart .cartpage,
+.app-redesign.page-checkout .cartpage {
+  width: min(100% - 32px, 1120px);
+  margin: 20px auto 32px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #d7e5f1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(244,249,254,.96));
+  box-shadow: 0 14px 38px rgba(31,65,94,.07);
+}
+.app-redesign.page-cart .cartpage > h2,
+.app-redesign.page-checkout .cartpage > h2 {
+  color: #173451;
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 5px 0 20px;
+}
+.app-redesign.page-cart .nexus-cart-lines {
+  display: grid;
+  gap: 12px;
+}
+.app-redesign.page-cart .nexus-cart-line {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #dce8f2;
+  border-radius: 16px;
+  background: #fff;
+}
+.app-redesign.page-cart .nexus-cart-product-art {
+  width: 88px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf5fb;
+}
+.app-redesign.page-cart .nexus-cart-product-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app-redesign.page-cart .nexus-cart-product-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.app-redesign.page-cart .nexus-cart-product-copy b {
+  color: #173451;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.app-redesign.page-cart .nexus-cart-product-copy small {
+  color: #71869a;
+  line-height: 1.45;
+}
+.app-redesign.page-cart .nexus-cart-line-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.app-redesign.page-cart .nexus-cart-line-end > strong {
+  min-width: 90px;
+  color: #173451;
+  text-align: right;
+  white-space: nowrap;
+}
+.app-redesign.page-cart .nexus-cart-total,
+.app-redesign.page-checkout .nexus-checkout-total {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid #cfe2f2;
+  border-radius: 15px;
+  background: #edf6fd;
+}
+.app-redesign.page-cart .nexus-cart-total > b,
+.app-redesign.page-checkout .nexus-checkout-total > b {
+  color: #087fb9;
+  font-size: clamp(20px, 2.5vw, 27px);
+}
+.app-redesign.page-cart .nexus-cart-promo {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dce8f2;
+  border-radius: 15px;
+  background: #fff;
+}
+.app-redesign.page-cart .nexus-cart-promo > div {
+  display: flex;
+  gap: 10px;
+  margin-top: 9px;
+}
+.app-redesign.page-cart .nexus-cart-promo input {
+  flex: 1;
+  min-width: 0;
+}
+.app-redesign.page-cart .cartpage > .primary,
+.app-redesign.page-checkout .cartpage > .primary {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.app-redesign.page-checkout .nexus-checkout-card {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #d8e6f1;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31,65,94,.045);
+}
+.app-redesign.page-checkout .nexus-checkout-heading {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5edf4;
+}
+.app-redesign.page-checkout .nexus-checkout-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+.app-redesign.page-checkout .nexus-checkout-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app-redesign.page-checkout .nexus-checkout-row b {
+  white-space: nowrap;
+}
+.app-redesign.page-checkout .nexus-checkout-unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 16px 0;
+  padding: 17px;
+  border: 1px solid #ead9b6;
+  border-radius: 15px;
+  background: #fffaf0;
+  color: #785b28;
+}
+.app-redesign.page-checkout .nexus-checkout-unavailable p {
+  margin: 5px 0 0;
+  line-height: 1.55;
+}
+.app-redesign.page-cart .cartpage > .muted {
+  margin-top: 12px;
+  padding: 28px 20px;
+  border: 1px dashed #bfd5e7;
+  border-radius: 16px;
+  background: #f7fbff;
+  color: #647b91;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .app-redesign.page-cart .cartpage,
+  .app-redesign.page-checkout .cartpage {
+    width: calc(100% - 20px);
+    margin: 12px auto 22px;
+    padding: 16px 13px;
+  }
+  .app-redesign.page-cart .nexus-cart-line {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 11px;
+  }
+  .app-redesign.page-cart .nexus-cart-product-art {
+    width: 64px;
+    height: 64px;
+  }
+  .app-redesign.page-cart .nexus-cart-line-end {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #edf2f7;
+  }
+  .app-redesign.page-cart .nexus-cart-promo > div {
+    flex-direction: column;
+  }
+  .app-redesign.page-cart .nexus-cart-promo button,
+  .app-redesign.page-cart .cartpage > .primary,
+  .app-redesign.page-checkout .cartpage > .primary {
+    width: 100%;
+  }
+}
+
+
+/* Checkout header: keep the back action in its own row, never over the eyebrow. */
+.app-redesign.page-checkout .nexus-checkout-page > .product-back-button {
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+  vertical-align: top;
+}
+.app-redesign.page-checkout .nexus-checkout-page > small {
+  display: block;
+  clear: both;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.app-redesign.page-checkout .nexus-checkout-page > h2 {
+  clear: both;
+  margin-top: 0;
+}
+
+
+/* Profile settings: make the accent explanation a compact note, not an empty panel. */
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #dce8f2;
+  border-radius: 12px;
+  background: #f7fafc;
+}
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > b {
+  flex: 0 0 auto;
+  color: #294760;
+  font-size: 12px;
+}
+.app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > p {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.app-redesign.page-profile .auth-protection {
+  letter-spacing: .045em;
+}
+@media (max-width: 560px) {
+  .app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .app-redesign.page-profile .nexus-appearance-card .nexus-setting-group:last-child > p {
+    text-align: left;
+  }
+}

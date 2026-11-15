@@ -476,6 +476,7 @@ export default function App() {
   const [profileSaving, setProfileSaving] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginNickname, setLoginNickname] = useState('');
+  const [loginMethod, setLoginMethod] = useState<'email' | 'nickname'>('email');
   const [loginPassword, setLoginPassword] = useState('');
   const [twoFactorChallenge, setTwoFactorChallenge] = useState('');
   const [twoFactorCode, setTwoFactorCode] = useState('');
@@ -1244,6 +1245,12 @@ export default function App() {
   };
 
   const add = (product: Product) => {
+    if (!accountReady) {
+      setPageMessage('Чтобы добавлять товары в корзину, сначала войди или зарегистрируй NEXUS ID.');
+      setTab('profile');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const key = `${product.source}-${product.id}`;
     const available = productAvailableStock(product);
     const currentQuantity = cart[key] || 0;
@@ -1276,7 +1283,7 @@ export default function App() {
     }
     add(product);
   };
-  const checkout = () => { if (!count) return; setNotice(''); setTab('checkout'); window.scrollTo({top:0,behavior:'smooth'}); };
+  const checkout = () => { if (!count) return; if (!accountReady) { setPageMessage('Для оформления заказа войди или зарегистрируй NEXUS ID.'); setTab('profile'); window.scrollTo({top:0,behavior:'smooth'}); return; } setNotice(''); setTab('checkout'); window.scrollTo({top:0,behavior:'smooth'}); };
   const refreshFollowing = async () => {
     if (!accountReady) return;
     try {
@@ -2431,7 +2438,7 @@ export default function App() {
   const submitPasswordLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setAuthBusy(true); setPageMessage('');
     try {
-      const result = await apiRequest('/api/auth/password/login', '', {method:'POST', body:JSON.stringify({email:loginEmail.trim(), nickname:loginNickname.trim(), password:loginPassword})});
+      const result = await apiRequest('/api/auth/password/login', '', {method:'POST', body:JSON.stringify({email:loginMethod === 'email' ? loginEmail.trim() : null, nickname:loginMethod === 'nickname' ? loginNickname.trim() : null, password:loginPassword})});
       if (result.requires_2fa) { setTwoFactorChallenge(result.challenge_id); setTwoFactorCode(''); setAuthView('verify2fa'); setPageMessage('Код отправлен на привязанную почту. Он действует 5 минут.'); return; }
       localStorage.setItem('nexus_access_token', result.access_token);
       setAuthToken(result.access_token); setNeedsRegistration(false); window.location.reload();
@@ -2657,7 +2664,7 @@ export default function App() {
       </section>
     </div>}
 
-    {(!hasSession || needsRegistration) && <div className="admin-card auth-card">
+    {(!hasSession || needsRegistration) && tab === 'profile' && <div className="admin-card auth-card">
       {authView === 'complete' ? <>
         <span className="auth-section-kicker">ПОДТВЕРЖДЕНО ЧЕРЕЗ {activeAuthProvider === 'google' ? 'GOOGLE' : activeAuthProvider === 'telegram' ? 'TELEGRAM' : 'ПРОВАЙДЕР'}</span>
         <h3>Создай свой NEXUS ID</h3>
@@ -2672,9 +2679,17 @@ export default function App() {
       </> : authView === 'login' ? <>
         <h3>Войти по NEXUS ID</h3><p className="muted">Укажи подтверждённую почту, привязанную к аккаунту, никнейм и пароль.</p>
         <form className="auth-form" onSubmit={submitPasswordLogin}>
-          <div className="admin-field"><label>Почта, привязанная к аккаунту</label><input type="email" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} autoComplete="email" placeholder="name@example.com" required /></div>
-          <div className="admin-field"><label>Никнейм</label><input value={loginNickname} onChange={e=>setLoginNickname(e.target.value)} autoComplete="username" placeholder="Твой никнейм" required /></div>
-          <div className="admin-field"><label>Пароль</label><input type="password" value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} autoComplete="current-password" placeholder="Твой пароль" required /></div>
+          <div className="admin-field">
+  <div className="auth-login-methods">
+    <button type="button" className={loginMethod === 'email' ? 'auth-login-method active' : 'auth-login-method'} onClick={() => setLoginMethod('email')}>По почте</button>
+    <button type="button" className={loginMethod === 'nickname' ? 'auth-login-method active' : 'auth-login-method'} onClick={() => setLoginMethod('nickname')}>По нику</button>
+  </div>
+  <label>{loginMethod === 'email' ? 'Подтверждённая почта' : 'Никнейм NEXUS ID'}</label>
+  {loginMethod === 'email'
+    ? <input type="email" name="account_email" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} autoComplete="off" placeholder="name@example.com" required />
+    : <input type="text" name="nickname" value={loginNickname} onChange={e=>setLoginNickname(e.target.value)} autoComplete="username" placeholder="Твой никнейм" required />}
+</div>
+<div className="admin-field"><label>Пароль</label><input type="password" name="password" value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} autoComplete="current-password" placeholder="Твой пароль" required /></div>
           <button className="admin-submit" disabled={authBusy}>{authBusy ? 'Входим...' : 'Войти'}</button>
         </form>
         <div className="auth-recovery-links">
@@ -2732,7 +2747,7 @@ export default function App() {
         {authConfig.google_client_id ? <><button className="auth-provider-button google-provider-button" disabled={authBusy || !googleReady} onClick={startGooglePrompt}><span className="google-letter">G</span><span>Продолжить с Google</span></button>{googleFallback && <div className="google-auth-frame google-fallback-frame"><div ref={googleButtonRef} /></div>}</> : <p className="muted">Вход Google пока не настроен владельцем сайта.</p>}
         {authConfig.telegram_login_enabled && <button className="auth-provider-button telegram-provider-button" disabled={authBusy} onClick={()=>void startTelegramLogin('login')}><span className="telegram-letter">➤</span><span>Продолжить через Telegram</span></button>}
         <div className="auth-divider"><span>Уже есть NEXUS ID?</span></div>
-        <button className="auth-secondary-button" onClick={()=>{setAuthView('login');setPageMessage('');}}>Войти по никнейму и паролю</button>
+        <button className="auth-secondary-button" onClick={()=>{setAuthView('login');setPageMessage('');}}>Войти по почте или никнейму</button>
         <p className="auth-footnote">Новый пользователь? Сначала подтверди Google или Telegram — после этого мы создадим твой NEXUS ID.</p>
       </>}
       {pageMessage && <p className="notice auth-notice">{pageMessage}</p>}
@@ -2849,6 +2864,11 @@ export default function App() {
 
     {tab === 'seller' && <section className="panel-page">
       <div className="panel-heading"><span className="admin-badge">SELLER CENTER</span><h2>Кабинет продавца</h2><p>Создай магазин и размещай товары на NEXUS.</p></div>
+      {(!hasSession || needsRegistration) && <div className="nexus-seller-welcome">
+        <div className="admin-card nexus-seller-onboarding"><div className="nexus-seller-onboarding-icon"><Store size={26}/></div><div><span className="nexus-seller-eyebrow">СТАРТ ПРОДАЖ НА NEXUSPLAY</span><h3>Открой свой магазин и найди покупателей</h3><p className="muted">Создай NEXUS ID, отправь заявку и после одобрения публикуй игровые товары в собственной витрине.</p><button type="button" className="admin-submit" onClick={() => { setTab('profile'); setPageMessage(''); }}>Войти или создать NEXUS ID</button></div></div>
+        <div className="nexus-seller-steps"><article><span>01</span><b>Создай аккаунт</b><p>Войди через NEXUS ID — он нужен для управления магазином.</p></article><article><span>02</span><b>Подай заявку</b><p>Укажи название и описание своего магазина для проверки.</p></article><article><span>03</span><b>Оформи витрину</b><p>После одобрения добавляй товары и настраивай страницу магазина.</p></article></div>
+        <div className="nexus-seller-benefits"><div><b>Своя витрина</b><span>Отдельная страница магазина</span></div><div><b>Управление товарами</b><span>Публикация и контроль предложений</span></div><div><b>Статистика</b><span>Просмотры и продажи в кабинете</span></div></div>
+      </div>}
       {currentUser?.seller?.status === 'approved' && <>
         <section className="admin-card nexus-seller-analytics">
           <div className="status-line"><div><small className="auth-section-kicker">SELLER INSIGHTS</small><h3>Статистика магазина</h3></div><select aria-label="Период статистики" value={sellerAnalyticsDays} onChange={e=>setSellerAnalyticsDays(Number(e.target.value) as 7|30|90)}><option value={7}>7 дней</option><option value={30}>30 дней</option><option value={90}>90 дней</option></select></div>
@@ -3121,7 +3141,7 @@ export default function App() {
 
     {tab === 'checkout' && <section className="cartpage nexus-checkout-page"><button type="button" className="product-back-button" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться в корзину</button><small>ПОСЛЕДНИЙ ШАГ ПЕРЕД ПОКУПКОЙ</small><h2>Оформление заказа</h2><div className="nexus-checkout-card"><div className="nexus-checkout-heading"><div><b>Состав заказа</b><small>{count} {count === 1 ? 'товар' : count < 5 ? 'товара' : 'товаров'}</small></div><ShieldCheck size={22}/></div>{cartItems.map(p=><div className="nexus-checkout-row" key={`${p.source}-${p.id}`}><span>{p.title} × {cart[`${p.source}-${p.id}`]}</span><b>{money(p.price_minor * (cart[`${p.source}-${p.id}`] || 0),p.currency)}</b></div>)}<div className="nexus-checkout-total"><span>К оплате</span><b>{Object.entries(totalsByCurrency).map(([currency,amount])=>money(amount,currency)).join(' + ')}</b></div></div><div className="nexus-checkout-unavailable"><ShieldCheck size={20}/><div><b>Безопасная оплата пока не подключена</b><p>Мы готовим интеграцию с ЮKassa. Заказ не будет создан, деньги не списываются, а цифровые товары не выдаются до подтверждения платежа сервером.</p></div></div><button type="button" className="primary" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться и изменить корзину</button>{pageMessage && <p className="notice">{pageMessage}</p>}</section>}
 
-    {tab === 'orders' && <section className="cartpage"><small>ИСТОРИЯ SAFE DEAL</small><div className="status-line"><h2>Мои сделки и заказы</h2><button className="admin-toggle" onClick={() => void refreshDeals()}><RefreshCw size={14}/> Обновить</button></div>
+    {tab === 'orders' && <section className="cartpage"><small>ИСТОРИЯ SAFE DEAL</small><div className="status-line"><h2>Мои сделки</h2><button className="admin-toggle" onClick={() => void refreshDeals()}><RefreshCw size={14}/> Обновить</button></div>
       {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="admin-products">{myDeals.map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
         <div className="status-line"><div><small>СДЕЛКА #{deal.id}</small><h3>{money(deal.amount_minor, deal.currency)}</h3></div><span className={`status-pill status-${deal.status}`}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</span></div>
         <p className="muted">{deal.buyer_telegram_id === currentUser?.telegram_id ? 'Ты покупатель' : 'Ты продавец'} · {deal.product_title ? `Товар: ${deal.product_title} · ` : ''}{new Date(deal.created_at).toLocaleString('ru-RU')}</p>
@@ -3141,7 +3161,7 @@ export default function App() {
     </section>}
     {tab === 'favorites' && <section className="cartpage"><small>ТВОИ СОХРАНЁННЫЕ ТОВАРЫ</small><h2>Избранное</h2>{favorites.length === 0 ? <p className="muted">Пока ничего не сохранено. Нажми на сердечко в карточке товара.</p> : <div className="market-products-grid">{favorites.map(p=><article className="market-product-card nexus-clickable-product" role="link" tabIndex={0} key={`${p.source}-${p.id}`} onClick={()=>openProductDetail(p)}><div className="market-product-art">{p.image_url ? <img src={imageSrc(p.image_url)} alt={p.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">ИЗБРАННОЕ</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{p.source === 'store' ? (officialStoreProfile.shop_name || 'NEXUS Store') : (p.seller_shop_name || 'Продавец NEXUS')}</span></div><h3>{p.title}</h3><p>{p.description || 'Описание предложения пока не добавлено.'}</p><small className={`market-stock-label ${productAvailableStock(p) <= 0 ? 'out' : ''}`}>{productAvailableStock(p) > 0 ? `В наличии: ${productAvailableStock(p)} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(p.price_minor,p.currency)}</b></div>{!isAccountTopup(p) && <button type="button" disabled={productAvailableStock(p) <= 0 && !(cart[`${p.source}-${p.id}`] || 0)} className={(cart[`${p.source}-${p.id}`] || 0) > 0 ? 'in-cart' : ''} onClick={e=>{e.stopPropagation();toggleCartProduct(p);}}>{(cart[`${p.source}-${p.id}`] || 0) > 0 ? '✓ В корзине' : productAvailableStock(p) <= 0 ? 'Нет в наличии' : 'В корзину'}</button>}</div><div className="market-favorite-actions"><button type="button" onClick={e=>{e.stopPropagation();void toggleFavorite(p);}}>Убрать из избранного</button><button type="button" onClick={e=>{e.stopPropagation();openProductDetail(p);}}>Подробнее <ChevronRight size={14}/></button></div></div></article>)}</div>}</section>}
     {tab === 'notifications' && <section className="cartpage"><div className="status-line"><div><small>NEXUS UPDATES</small><h2>Уведомления</h2></div>{notifications.some(n=>!n.read_at) && <button type="button" className="admin-toggle" onClick={()=>void markAllNotificationsRead()}>Прочитать всё</button>}</div>{notifications.length === 0 ? <p className="muted">Пока нет уведомлений.</p> : <div className="admin-products">{notifications.map(n=><article className={`admin-card nexus-notification ${n.read_at ? '' : 'unread'}`} key={n.id}><div className="status-line"><b>{n.title}</b><small>{new Date(n.created_at).toLocaleString('ru-RU')}</small></div><p>{notificationBodyText(n.body)}</p>{!n.read_at && <button className="admin-toggle" onClick={() => void markNotificationRead(n.id)}>Отметить прочитанным</button>}</article>)}</div>}</section>}
-    {tab === 'profile' && <section className="cartpage profile-page"><small>АККАУНТ</small><div className="profile-page-heading"><h2>Профиль</h2><button type="button" className="admin-toggle" onClick={()=>{const editor=document.getElementById('nexus-profile-bio');editor?.scrollIntoView({behavior:'smooth',block:'center'});editor?.focus();}}>Редактировать профиль</button></div>{currentUser ? <>
+    {tab === 'profile' && <section className="cartpage profile-page"><small>АККАУНТ</small><div className="profile-page-heading"><h2>Профиль</h2>{currentUser && <button type="button" className="admin-toggle" onClick={()=>{const editor=document.getElementById('nexus-profile-bio');editor?.scrollIntoView({behavior:'smooth',block:'center'});editor?.focus();}}>Редактировать профиль</button>}</div>{currentUser ? <>
         <div className="profile-summary">
           <div className="profile-avatar">{currentUser.avatar_url ? <img src={imageSrc(currentUser.avatar_url)} alt="Фото профиля"/> : (currentUser.public_nickname || currentUser.first_name || 'N').trim().charAt(0).toUpperCase()}</div>
           <div><b>{currentUser.public_nickname || 'Публичный ник не задан'}</b><span>NEXUS ID · @{currentUser.username || 'не указан'}</span><small className="muted">ID аккаунта: {currentUser.account_id}</small><div className="profile-avatar-actions"><label className="admin-toggle seller-file-button">{avatarSaving ? 'Загрузка…' : currentUser.avatar_url ? 'Заменить фото профиля' : 'Загрузить фото профиля'}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={avatarSaving} onChange={e => { void uploadAvatar(e.target.files?.[0]); e.currentTarget.value=''; }}/></label>{currentUser.avatar_url && <button type="button" className="review-reject" disabled={avatarSaving} onClick={() => void removeAvatar()}>Удалить</button>}</div></div>
@@ -3204,7 +3224,7 @@ export default function App() {
           <div className="nexus-setting-group"><b>Фирменный акцент</b><p className="muted">Приглушённая бирюза применяется только к активным элементам и основным действиям. Основная цветовая гамма остаётся нейтральной.</p></div>
         </div>
         <div className="admin-card auth-methods-card">
-          <div className="auth-methods-heading"><div><span className="auth-section-kicker">БЕЗОПАСНОСТЬ</span><h3>Способы входа</h3></div><span className="auth-protection">ПРОФИЛЬ ЗАЩИЩЁН</span></div>
+          <div className="auth-methods-heading"><div><span className="auth-section-kicker">БЕЗОПАСНОСТЬ</span><h3>Способы входа</h3></div><span className="auth-protection">СПОСОБЫ ВХОДА</span></div>
           <p className="muted">Подключай дополнительные способы входа, чтобы безопасно возвращаться в свой аккаунт. Аккаунты не объединяются по совпадению email.</p>
           <div className="identity-list">
             {isGoogleConnected ? <div className="identity-row">
@@ -3226,7 +3246,7 @@ export default function App() {
           <div className="profile-actions"><button className="admin-submit" disabled={authBusy || !twoFactorCurrentPassword} onClick={()=>void updateEmailTwoFactor(!email2faEnabled)}>{email2faEnabled ? 'Отключить email 2FA' : 'Включить email 2FA'}</button></div>
           {pageMessage && <p className="notice profile-notice">{pageMessage}</p>}
           <div className="profile-actions"><button className="admin-toggle" onClick={() => { localStorage.removeItem('nexus_access_token'); setAuthToken(''); setCurrentUser(null); setAuthIdentities([]); setNeedsRegistration(false); setNeedsPublicNickname(false); setAuthView('signin'); setGoogleFallback(false); window.location.reload(); }}>Выйти из аккаунта</button></div>
-        </div></> : <p className="muted">Войди через Google или Telegram, чтобы открыть профиль.</p>}</section>}
+        </div></> : <div className="profile-guest-state"><div className="profile-guest-icon"><UserRound size={22}/></div><div><b>Твой профиль NEXUSPLAY</b><p>Войди, чтобы управлять аккаунтом, сохранять избранное, отслеживать заказы и настраивать публичную страницу.</p><button type="button" className="admin-toggle" onClick={()=>document.querySelector('.auth-card')?.scrollIntoView({behavior:'smooth',block:'center'})}>Перейти ко входу</button></div></div>}</section>}
 
     {tab === 'admin' && isAdmin && <section className="panel-page">
       <div className="panel-heading"><span className="admin-badge">ADMIN PANEL</span><h2>Управление маркетплейсом</h2><p>Заявки продавцов, модерация товаров и управление каталогом.</p><button type="button" className="admin-toggle" onClick={() => void reloadAdminMarketplace()} disabled={adminQueueRefreshing}>{adminQueueRefreshing ? 'Обновляем…' : 'Обновить очередь'}</button></div>

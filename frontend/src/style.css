@@ -1368,3 +1368,9 @@ html[data-nexus-theme] .nexus-accent-row .nexus-accent {
   outline-offset: 2px !important;
   box-shadow: 0 0 0 3px rgba(255,255,255,.92), 0 5px 16px rgba(20,20,30,.2) !important;
 }
+
+/* Login method switch */
+.auth-login-methods{display:flex;gap:6px;width:fit-content;padding:4px;margin-bottom:3px;border:1px solid #493653;border-radius:12px;background:#100d18}
+.auth-login-method{min-height:32px;padding:0 15px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aaa0b8;font:700 11px Manrope,sans-serif}
+.auth-login-method:hover{color:#fff;background:#281a35}
+.auth-login-method.active{color:#fff;border-color:#a855f7;background:linear-gradient(110deg,#7136bd,#a83e9d);box-shadow:0 3px 12px #a855f733}
