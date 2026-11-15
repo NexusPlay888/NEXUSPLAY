@@ -1,0 +1,45 @@
+/* NEXUSPLAY — consistent page alignment and shared content width */
+.app-redesign{
+  box-sizing:border-box!important;
+  width:min(1320px,calc(100% - 40px))!important;
+  max-width:1320px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.app-redesign>*{box-sizing:border-box!important;min-width:0!important}
+.app-redesign.page-shop>.market-header,
+.app-redesign.page-shop>.nexus-landing-hero,
+.app-redesign.page-shop>.nexus-benefits-strip,
+.app-redesign.page-shop>.nexus-landing-section,
+.app-redesign.page-shop>.nexus-showcase-grid,
+.app-redesign.page-shop>.market-catalog,
+.app-redesign.page-shop>.nexus-steam-topup{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.app-redesign.page-shop>.market-header{padding-left:14px!important;padding-right:14px!important}
+.app-redesign.page-shop>.market-catalog{
+  padding:18px!important;
+  min-width:0!important;
+}
+.app-redesign.page-shop .market-catalog-heading,
+.app-redesign.page-shop .market-filter-panel{width:100%!important;max-width:none!important}
+.app-redesign.page-shop .market-products-grid{
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+  justify-content:stretch!important;
+}
+.app-redesign.page-shop .nexus-games-track{width:100%!important;max-width:none!important}
+.app-redesign.page-shop .nexus-showcase-grid{width:100%!important;max-width:none!important}
+@media(max-width:700px){
+ .app-redesign{width:calc(100% - 24px)!important}
+ .app-redesign.page-shop>.market-catalog{padding:12px!important}
+ .app-redesign.page-shop>.market-header{padding-left:10px!important;padding-right:10px!important}
+}
+@media(max-width:420px){
+ .app-redesign{width:calc(100% - 16px)!important}
+ .app-redesign.page-shop>.market-catalog{padding:9px!important}
+}

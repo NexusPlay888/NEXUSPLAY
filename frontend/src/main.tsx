@@ -25,6 +25,7 @@ import './nexus-game-images-fix.css';
 import './nexus-final-product-polish.css';
 
 import './nexus-catalog-reference-match.css';
+import './nexus-layout-alignment.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>
