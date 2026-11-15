@@ -95,3 +95,11 @@
 @media(max-width:700px){
   .app-redesign.page-shop > .nexus-landing-section.nexus-games-section .nexus-games-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Rounded corners for the full-width benefits strip. */
+html[data-nexus-theme] .app-redesign.page-shop .nexus-benefits-strip{
+  border-radius:18px!important;
+  overflow:hidden!important;
+  clip-path:inset(0 round 18px)!important;
+}
