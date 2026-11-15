@@ -167,7 +167,7 @@ type PublicSellerProfile = {
   shop_image_url: string; status: string; rating: number | null; review_count: number; follower_count?: number;
   xp?: number; level?: number; level_color?: string; pinned_level?: number | null; pinned_level_color?: string | null;
   rank?: number | null; rank_award?: string | null; completed_sales?: number; verified_shop?: boolean;
-  reviews: Array<{id:number; deal_id:number; rating:number; comment:string; buyer_label:string; buyer_avatar_url?:string; created_at:string}>;
+  reviews: Array<{id:number; deal_id:number; rating:number; comment:string; buyer_label:string; buyer_avatar_url?:string; verified_purchase?:boolean; created_at:string}>;
 };
 type PublicMemberProfile = {
   account_id: string; nickname: string; display_name: string; public_nickname?: string | null; bio?: string; avatar_url: string; role_label?: 'АДМИН' | 'МОДЕРАТОР' | null; rewards?: Array<{key:string;source:string;granted_at:string}>;

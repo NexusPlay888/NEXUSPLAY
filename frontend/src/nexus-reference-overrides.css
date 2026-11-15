@@ -39,3 +39,239 @@
 @media(max-width:1100px){.product-detail-layout.has-inline-chat{grid-template-columns:minmax(220px,.8fr) minmax(300px,1fr)!important}.app-redesign.page-shop .market-products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.product-detail-layout{grid-template-columns:minmax(220px,.8fr) minmax(300px,1fr)!important}.nexus-product-chat-panel{grid-column:1/-1;min-height:300px;max-height:460px}}
 @media(max-width:700px){.app-redesign.page-shop .market-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.product-detail-layout{grid-template-columns:1fr!important;padding:12px!important}.product-detail-media{max-height:300px!important}.nexus-product-chat-panel{grid-column:auto;min-height:360px}.nexus-product-chat-compose{grid-template-columns:1fr}.nexus-product-chat-compose button{min-height:40px}}
 @media(max-width:390px){.app-redesign.page-shop .market-products-grid{grid-template-columns:1fr!important}}
+
+/* NEXUS STEAM — final unified logo and theme surfaces */
+.app-redesign.page-shop .nexus-steam-logo {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.app-redesign.page-shop .nexus-steam-logo::before,
+.app-redesign.page-shop .nexus-steam-logo::after {
+  content: none !important;
+  display: none !important;
+}
+.app-redesign.page-shop .nexus-steam-logo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+}
+.app-redesign.page-shop .nexus-steam-topup-main {
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .nexus-steam-topup {
+  background: linear-gradient(135deg,#f5faff 0%,#edf6fc 52%,#f8fbff 100%) !important;
+  color: #183653 !important;
+}
+html[data-nexus-theme="dark"] .app-redesign.page-shop .nexus-steam-topup {
+  background:
+    radial-gradient(ellipse at 5% 50%,rgba(0,178,238,.12),transparent 40%),
+    radial-gradient(ellipse at 95% 0%,rgba(16,107,222,.16),transparent 39%),
+    linear-gradient(135deg,#071625 0%,#0a2035 58%,#091a2d 100%) !important;
+  color: #eef7ff !important;
+}
+
+/* STEAM FINAL FIX — override conflicting legacy theme rules */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-topup {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: #0b1d30 !important;
+  border: 1px solid rgba(74,157,218,.28) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.16) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-topup::before,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-topup::after {
+  pointer-events: none !important;
+  opacity: 0 !important;
+  display: none !important;
+  content: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-topup-main {
+  min-width: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo::before,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html[data-nexus-theme="dark"] body .app-redesign.page-shop .nexus-steam-topup {
+  background:
+    radial-gradient(ellipse at 8% 20%, rgba(0,170,235,.10), transparent 38%),
+    linear-gradient(135deg,#091a2b 0%,#0d2439 55%,#0a1b2d 100%) !important;
+  color: #edf6ff !important;
+}
+
+html[data-nexus-theme="light"] body .app-redesign.page-shop .nexus-steam-topup {
+  background: linear-gradient(135deg,#f3f9fd 0%,#eaf4fa 55%,#f7fbfe 100%) !important;
+  color: #183653 !important;
+  border-color: #c8ddeb !important;
+}
+
+
+/* REMOVE BLACK DIVIDER ABOVE STEAM FORM */
+html[data-nexus-theme] body .app-redesign.page-shop #steam-topup-form .nexus-steam-form-close {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  background-image: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop #steam-topup-form .nexus-steam-form-close::before,
+html[data-nexus-theme] body .app-redesign.page-shop #steam-topup-form .nexus-steam-form-close::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* MATCH OUTER HEADER FRAME TO INNER BORDER */
+html[data-nexus-theme] body .app-redesign .market-header {
+  border-color: #c8ddeb !important;
+}
+
+
+/* FINAL OUTER HEADER FRAME COLOR */
+html[data-nexus-theme="light"] body .app-redesign header.market-header {
+  border: 1px solid #c8ddeb !important;
+  outline: 0 !important;
+  box-shadow: 0 8px 24px rgba(34, 94, 140, .08) !important;
+}
+
+
+/* HEADER — one uniform border color on all four sides */
+html[data-nexus-theme] body .app-redesign .market-header {
+  border: 1px solid #c8ddeb !important;
+  border-top: 1px solid #c8ddeb !important;
+  border-right: 1px solid #c8ddeb !important;
+  border-bottom: 1px solid #c8ddeb !important;
+  border-left: 1px solid #c8ddeb !important;
+}
+
+
+/* HEADER — remove side tint and force one solid border */
+html[data-nexus-theme] body .app-redesign .market-header {
+  border: 1px solid #c8ddeb !important;
+  border-color: #c8ddeb !important;
+  border-image: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* HEADER: one uniform frame color on every side */
+html body #root .app-redesign .market-header {
+  border: 1px solid #c9dced !important;
+  border-top: 1px solid #c9dced !important;
+  border-right: 1px solid #c9dced !important;
+  border-bottom: 1px solid #c9dced !important;
+  border-left: 1px solid #c9dced !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+
+/* HEADER: single outer frame, no nested frames */
+html body #root .app-redesign > header.market-header {
+  border: 1px solid #c9dced !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+
+html body #root .app-redesign > header.market-header > .market-header-main,
+html body #root .app-redesign > header.market-header > .market-header-meta {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+
+/* HEADER: dark theme border */
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header {
+  border: 1px solid #29445b !important;
+  border-color: #29445b !important;
+}
+
+/* HEADER: complete dark theme surface */
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header,
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header > .market-header-main,
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header > .market-header-meta {
+  background: #0b1b2a !important;
+  color: #edf6ff !important;
+}
+
+/* Header navigation in dark theme */
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header .market-header-main a,
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header .market-header-meta a {
+  color: #83dce2 !important;
+}
+
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header .market-header-main a:hover,
+html[data-nexus-theme="dark"] body #root .app-redesign > header.market-header .market-header-meta a:hover {
+  color: #ffffff !important;
+}
