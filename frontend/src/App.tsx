@@ -1421,6 +1421,9 @@ export default function App() {
 
   const openProductDetail = async (product: Product) => {
     setDetailImageFailed(false);
+    setActiveConversationId(null);
+    setProductChatMessages([]);
+    setProductChatDraft('');
     setSelectedProduct(product);
     setPageMessage('');
     setTab('product');
