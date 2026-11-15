@@ -26,20 +26,35 @@
 }
 .app-redesign.page-shop .market-catalog-heading,
 .app-redesign.page-shop .market-filter-panel{width:100%!important;max-width:none!important}
+
+/* Match the reference marketplace: four equal product cards on desktop.
+   This rule is loaded after the catalog skin so it wins over its auto-fit grid. */
 .app-redesign.page-shop .market-products-grid{
+  display:grid!important;
   width:100%!important;
   max-width:none!important;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
   justify-content:stretch!important;
+  gap:16px!important;
+}
+.app-redesign.page-shop .market-products-grid>.market-product-card{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:100%!important;
 }
 .app-redesign.page-shop .nexus-games-track{width:100%!important;max-width:none!important}
 .app-redesign.page-shop .nexus-showcase-grid{width:100%!important;max-width:none!important}
+
 @media(max-width:700px){
  .app-redesign{width:calc(100% - 24px)!important}
  .app-redesign.page-shop>.market-catalog{padding:12px!important}
  .app-redesign.page-shop>.market-header{padding-left:10px!important;padding-right:10px!important}
+ .app-redesign.page-shop .market-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 }
 @media(max-width:420px){
  .app-redesign{width:calc(100% - 16px)!important}
  .app-redesign.page-shop>.market-catalog{padding:9px!important}
+ .app-redesign.page-shop .market-products-grid{grid-template-columns:1fr!important}
 }
