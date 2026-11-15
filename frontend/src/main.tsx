@@ -24,6 +24,8 @@ import './nexus-search-comfort-fix.css';
 import './nexus-game-images-fix.css';
 import './nexus-final-product-polish.css';
 
+import './nexus-catalog-reference-match.css';
+
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>
 );
