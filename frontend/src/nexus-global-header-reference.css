@@ -1,0 +1,150 @@
+/* NEXUSPLAY — shared reference header across every tab */
+.app-redesign .market-header {
+  box-sizing: border-box !important;
+  width: min(90%, 1290px) !important;
+  margin: 16px auto 18px !important;
+  padding: 8px 14px !important;
+  border: 1px solid #d4e2ee !important;
+  border-top: 1px solid #d4e2ee !important;
+  border-radius: 20px !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 8px 24px rgba(37,76,112,.07) !important;
+  backdrop-filter: blur(18px) !important;
+}
+.app-redesign .market-header-main {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 46px !important;
+}
+.app-redesign .market-top-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 4px !important;
+  border: 1px solid #d5e2ed !important;
+  border-radius: 999px !important;
+  background: #e8f0f6 !important;
+  box-shadow: inset 0 1px 2px rgba(28,65,99,.04) !important;
+}
+.app-redesign .market-top-nav button {
+  min-height: 36px !important;
+  padding: 0 15px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #365675 !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease !important;
+}
+.app-redesign .market-top-nav button:hover {
+  background: rgba(255,255,255,.75) !important;
+  color: #163d60 !important;
+}
+.app-redesign .market-top-nav button.active {
+  border-color: #c6d9e9 !important;
+  background: #fff !important;
+  color: #173d60 !important;
+  box-shadow: 0 2px 7px rgba(31,73,111,.10) !important;
+}
+.app-redesign .market-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+  flex-wrap: nowrap !important;
+}
+.app-redesign .market-header-actions .market-theme-toggle,
+.app-redesign .market-header-actions .market-header-search,
+.app-redesign .market-header-actions .market-header-icon-button {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid #d5e2ed !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #416487 !important;
+  box-shadow: 0 2px 7px rgba(31,73,111,.07) !important;
+}
+.app-redesign .market-header-actions .market-cart-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  min-width: 92px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 13px !important;
+  border: 1px solid #d5e2ed !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #294d70 !important;
+  box-shadow: 0 2px 7px rgba(31,73,111,.07) !important;
+  white-space: nowrap !important;
+}
+.app-redesign .market-header-actions .market-cart-button span {
+  display: inline !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+.app-redesign .market-header-actions .market-profile-button {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border: 1px solid #d5e2ed !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.app-redesign .market-header-actions button:hover,
+.app-redesign .market-header-actions .market-profile-button:hover {
+  border-color: #9fc6e4 !important;
+  color: #087fbd !important;
+}
+html[data-nexus-theme="dark"] .app-redesign .market-header {
+  border-color: #263d54 !important;
+  background: rgba(12,25,42,.96) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.24) !important;
+}
+html[data-nexus-theme="dark"] .app-redesign .market-top-nav {
+  border-color: #2b435c !important;
+  background: #172b41 !important;
+}
+html[data-nexus-theme="dark"] .app-redesign .market-top-nav button { color: #b7c9dc !important; }
+html[data-nexus-theme="dark"] .app-redesign .market-top-nav button.active {
+  border-color: #355777 !important;
+  background: #243e59 !important;
+  color: #f1f7ff !important;
+}
+html[data-nexus-theme="dark"] .app-redesign .market-header-actions .market-theme-toggle,
+html[data-nexus-theme="dark"] .app-redesign .market-header-actions .market-header-search,
+html[data-nexus-theme="dark"] .app-redesign .market-header-actions .market-header-icon-button,
+html[data-nexus-theme="dark"] .app-redesign .market-header-actions .market-cart-button {
+  border-color: #2b435c !important;
+  background: #172b41 !important;
+  color: #d9e8f8 !important;
+}
+@media (max-width: 1050px) {
+  .app-redesign .market-header { width: calc(100% - 28px) !important; }
+  .app-redesign .market-header-main { gap: 9px !important; }
+  .app-redesign .market-top-nav button { padding: 0 9px !important; }
+}
+@media (max-width: 760px) {
+  .app-redesign .market-header { width: calc(100% - 20px) !important; margin: 10px auto 14px !important; padding: 7px 9px !important; border-radius: 16px !important; }
+  .app-redesign .market-header-main { flex-wrap: wrap !important; }
+  .app-redesign .market-top-nav { order: 3 !important; width: 100% !important; overflow-x: auto !important; justify-content: flex-start !important; }
+  .app-redesign .market-top-nav button { flex: 0 0 auto !important; }
+  .app-redesign .market-header-actions { margin-left: auto !important; }
+  .app-redesign .market-header-actions .market-theme-toggle,
+  .app-redesign .market-header-actions .market-header-search,
+  .app-redesign .market-header-actions .market-header-icon-button { width: 34px !important; min-width: 34px !important; height: 34px !important; min-height: 34px !important; }
+  .app-redesign .market-header-actions .market-cart-button { min-width: 40px !important; width: 40px !important; padding: 0 !important; }
+  .app-redesign .market-header-actions .market-cart-button span { display: none !important; }
+}
