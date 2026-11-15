@@ -58,3 +58,40 @@
  .app-redesign.page-shop>.market-catalog{padding:9px!important}
  .app-redesign.page-shop .market-products-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Align the popular-games row exactly with the Steam and seller panels below. */
+.app-redesign.page-shop > .nexus-landing-section.nexus-games-section{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+.app-redesign.page-shop > .nexus-landing-section.nexus-games-section .nexus-games-track{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.app-redesign.page-shop .nexus-games-track>.nexus-game-tile{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:1050px){
+  .app-redesign.page-shop > .nexus-landing-section.nexus-games-section .nexus-games-track{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  .app-redesign.page-shop > .nexus-landing-section.nexus-games-section .nexus-games-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
