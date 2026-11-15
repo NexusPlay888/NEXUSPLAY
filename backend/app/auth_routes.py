@@ -60,8 +60,8 @@ class RegistrationIn(BaseModel):
 
 
 class PasswordLoginIn(BaseModel):
-    email: str = Field(min_length=5, max_length=320)
-    nickname: str = Field(min_length=3, max_length=24)
+    email: str | None = Field(default=None, min_length=5, max_length=320)
+    nickname: str | None = Field(default=None, min_length=3, max_length=24)
     password: str = Field(min_length=1, max_length=128)
 
 
@@ -71,13 +71,13 @@ class EmailTwoFactorVerifyIn(BaseModel):
 
 
 class EmailNicknameRecoveryRequestIn(BaseModel):
-    email: str = Field(min_length=5, max_length=320)
+    email: str | None = Field(default=None, min_length=5, max_length=320)
     mode: str = Field(default="password", pattern=r"^(nickname|password)$")
 
 
 class EmailNicknameRecoveryVerifyIn(BaseModel):
     challenge_id: str = Field(min_length=32, max_length=64)
-    email: str = Field(min_length=5, max_length=320)
+    email: str | None = Field(default=None, min_length=5, max_length=320)
     code: str = Field(pattern=r"^[0-9]{6}$")
     mode: str = Field(default="password", pattern=r"^(nickname|password)$")
 
@@ -88,11 +88,11 @@ class EmailTwoFactorSettingIn(BaseModel):
 
 
 class PasswordResetOptionsIn(BaseModel):
-    nickname: str = Field(min_length=3, max_length=24)
+    nickname: str | None = Field(default=None, min_length=3, max_length=24)
 
 
 class GooglePasswordResetIn(GoogleCredentialIn):
-    nickname: str = Field(min_length=3, max_length=24)
+    nickname: str | None = Field(default=None, min_length=3, max_length=24)
 
 
 class PasswordResetConfirmIn(BaseModel):
@@ -572,45 +572,66 @@ def complete_registration(payload: RegistrationIn, db: Session = Depends(get_db)
 
 @router.post("/password/login")
 def password_login(payload: PasswordLoginIn, request: Request, db: Session = Depends(get_db)):
-    nickname = payload.nickname.strip()
-    email = payload.email.strip().lower()
-    if "@" not in email or "." not in email.rsplit("@", 1)[-1] or any(ch.isspace() for ch in email):
-        raise HTTPException(status_code=422, detail="Укажи корректный адрес электронной почты.")
-    normalized = _normalise_nickname(nickname)
-    key = _rate_limit_key(normalized, request, "password_login")
-    _check_rate_limit(db, key)
-    credential = db.query(NexusCredential).filter(NexusCredential.nickname_normalized == normalized).first()
+    email = (payload.email or "").strip().lower()
+    nickname = (payload.nickname or "").strip()
+    if bool(email) == bool(nickname):
+        raise HTTPException(status_code=422, detail="Укажи только почту или только никнейм.")
+    if email:
+        if "@" not in email or "." not in email.rsplit("@", 1)[-1] or any(ch.isspace() for ch in email):
+            raise HTTPException(status_code=422, detail="Укажи корректный адрес электронной почты.")
+        identifier = email
+        key = _rate_limit_key(identifier, request, "password_login")
+        _check_rate_limit(db, key)
+        identities = db.query(AuthIdentity).filter(
+            AuthIdentity.email.isnot(None),
+            AuthIdentity.email_verified.is_(True),
+        ).all()
+        matches = [row for row in identities if row.email and hmac.compare_digest(row.email.strip().lower(), email)]
+        account_ids = {row.account_id for row in matches}
+        if len(account_ids) != 1:
+            _record_failed_attempt(db, key)
+            raise HTTPException(status_code=401, detail="Не удалось выполнить вход. Проверь почту и пароль.")
+        account_id = next(iter(account_ids))
+        email_identity = next(row for row in matches if row.account_id == account_id)
+        credential = db.query(NexusCredential).filter(NexusCredential.account_id == account_id).first()
+    else:
+        normalized = _normalise_nickname(nickname)
+        key = _rate_limit_key(normalized, request, "password_login")
+        _check_rate_limit(db, key)
+        credential = db.query(NexusCredential).filter(NexusCredential.nickname_normalized == normalized).first()
+        email_identity = None
     if credential is None or not _verify_password(payload.password, credential.password_hash):
         _record_failed_attempt(db, key)
-        raise HTTPException(status_code=401, detail="Неверный никнейм или пароль.")
+        raise HTTPException(status_code=401, detail="Неверный почтовый адрес или никнейм либо пароль.")
     account = db.get(MarketplaceUser, credential.account_id)
     if account is None:
-        raise HTTPException(status_code=401, detail="Неверный никнейм или пароль.")
-    _check_user_is_not_blocked(db, account.telegram_id)
-    linked_emails = [row.email.strip().lower() for row in db.query(AuthIdentity).filter(
-        AuthIdentity.account_id == account.telegram_id,
-        AuthIdentity.email.isnot(None),
-        AuthIdentity.email_verified.is_(True),
-    ).all() if row.email]
-    if not linked_emails:
-        raise HTTPException(status_code=403, detail="К этому NEXUS ID пока не привязана подтверждённая почта. Сначала привяжи Google с подтверждённым email в профиле.")
-    if not any(hmac.compare_digest(email, linked_email) for linked_email in linked_emails):
         _record_failed_attempt(db, key)
-        raise HTTPException(status_code=401, detail="Почта не совпадает с подтверждённой почтой этого NEXUS ID.")
+        raise HTTPException(status_code=401, detail="Не удалось выполнить вход. Проверь данные.")
+    _check_user_is_not_blocked(db, account.telegram_id)
+    if email_identity is None:
+        email_identity = db.query(AuthIdentity).filter(
+            AuthIdentity.account_id == account.telegram_id,
+            AuthIdentity.email.isnot(None),
+            AuthIdentity.email_verified.is_(True),
+        ).first()
+        if email_identity is None:
+            raise HTTPException(status_code=403, detail="К этому NEXUS ID не привязана подтверждённая почта.")
     rate_row = db.get(AuthRateLimit, key)
     if rate_row:
         db.delete(rate_row)
     if credential.email_2fa_enabled:
-        email_identity = db.query(AuthIdentity).filter(
-            AuthIdentity.account_id == account.telegram_id, AuthIdentity.email.isnot(None), AuthIdentity.email_verified.is_(True)
-        ).first()
         if not email_identity:
             db.commit()
-            raise HTTPException(status_code=409, detail="Для email 2FA нет привязанного подтверждённого адреса. Отключи 2FA через подтверждённую сессию или обратись в поддержку.")
+            raise HTTPException(status_code=409, detail="Для email 2FA нет подтверждённой почты.")
         challenge_id = secrets.token_urlsafe(32)
         code = f"{secrets.randbelow(1_000_000):06d}"
         now = datetime.now(timezone.utc)
-        db.add(EmailTwoFactorChallenge(id=challenge_id, account_id=account.telegram_id, code_hash=_otp_digest(challenge_id, code), expires_at=now + timedelta(minutes=5)))
+        db.add(EmailTwoFactorChallenge(
+            id=challenge_id,
+            account_id=account.telegram_id,
+            code_hash=_otp_digest(challenge_id, code),
+            expires_at=now + timedelta(minutes=5),
+        ))
         db.commit()
         _send_email_otp(email_identity.email, code)
         return {"requires_2fa": True, "challenge_id": challenge_id, "message": "Код отправлен на привязанную почту. Он действует 5 минут."}
@@ -621,7 +642,6 @@ def password_login(payload: PasswordLoginIn, request: Request, db: Session = Dep
         "expires_in": settings.auth_session_ttl_seconds,
         "user": {"account_id": account.telegram_id, "nickname": credential.nickname},
     }
-
 
 @router.post("/password/login/verify-email")
 def password_login_verify_email(payload: EmailTwoFactorVerifyIn, request: Request, db: Session = Depends(get_db)):

@@ -476,6 +476,7 @@ export default function App() {
   const [profileSaving, setProfileSaving] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginNickname, setLoginNickname] = useState('');
+  const [loginMethod, setLoginMethod] = useState<'email' | 'nickname'>('email');
   const [loginPassword, setLoginPassword] = useState('');
   const [twoFactorChallenge, setTwoFactorChallenge] = useState('');
   const [twoFactorCode, setTwoFactorCode] = useState('');
@@ -2437,7 +2438,7 @@ export default function App() {
   const submitPasswordLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setAuthBusy(true); setPageMessage('');
     try {
-      const result = await apiRequest('/api/auth/password/login', '', {method:'POST', body:JSON.stringify({email:loginEmail.trim(), nickname:loginNickname.trim(), password:loginPassword})});
+      const result = await apiRequest('/api/auth/password/login', '', {method:'POST', body:JSON.stringify({email:loginMethod === 'email' ? loginEmail.trim() : null, nickname:loginMethod === 'nickname' ? loginNickname.trim() : null, password:loginPassword})});
       if (result.requires_2fa) { setTwoFactorChallenge(result.challenge_id); setTwoFactorCode(''); setAuthView('verify2fa'); setPageMessage('Код отправлен на привязанную почту. Он действует 5 минут.'); return; }
       localStorage.setItem('nexus_access_token', result.access_token);
       setAuthToken(result.access_token); setNeedsRegistration(false); window.location.reload();
@@ -2678,9 +2679,17 @@ export default function App() {
       </> : authView === 'login' ? <>
         <h3>Войти по NEXUS ID</h3><p className="muted">Укажи подтверждённую почту, привязанную к аккаунту, никнейм и пароль.</p>
         <form className="auth-form" onSubmit={submitPasswordLogin}>
-          <div className="admin-field"><label>Почта, привязанная к аккаунту</label><input type="email" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} autoComplete="email" placeholder="name@example.com" required /></div>
-          <div className="admin-field"><label>Никнейм</label><input value={loginNickname} onChange={e=>setLoginNickname(e.target.value)} autoComplete="username" placeholder="Твой никнейм" required /></div>
-          <div className="admin-field"><label>Пароль</label><input type="password" value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} autoComplete="current-password" placeholder="Твой пароль" required /></div>
+          <div className="admin-field">
+  <div className="auth-login-methods">
+    <button type="button" className={loginMethod === 'email' ? 'auth-login-method active' : 'auth-login-method'} onClick={() => setLoginMethod('email')}>По почте</button>
+    <button type="button" className={loginMethod === 'nickname' ? 'auth-login-method active' : 'auth-login-method'} onClick={() => setLoginMethod('nickname')}>По нику</button>
+  </div>
+  <label>{loginMethod === 'email' ? 'Подтверждённая почта' : 'Никнейм NEXUS ID'}</label>
+  {loginMethod === 'email'
+    ? <input type="email" name="account_email" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} autoComplete="off" placeholder="name@example.com" required />
+    : <input type="text" name="nickname" value={loginNickname} onChange={e=>setLoginNickname(e.target.value)} autoComplete="username" placeholder="Твой никнейм" required />}
+</div>
+<div className="admin-field"><label>Пароль</label><input type="password" name="password" value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} autoComplete="current-password" placeholder="Твой пароль" required /></div>
           <button className="admin-submit" disabled={authBusy}>{authBusy ? 'Входим...' : 'Войти'}</button>
         </form>
         <div className="auth-recovery-links">
@@ -2738,7 +2747,7 @@ export default function App() {
         {authConfig.google_client_id ? <><button className="auth-provider-button google-provider-button" disabled={authBusy || !googleReady} onClick={startGooglePrompt}><span className="google-letter">G</span><span>Продолжить с Google</span></button>{googleFallback && <div className="google-auth-frame google-fallback-frame"><div ref={googleButtonRef} /></div>}</> : <p className="muted">Вход Google пока не настроен владельцем сайта.</p>}
         {authConfig.telegram_login_enabled && <button className="auth-provider-button telegram-provider-button" disabled={authBusy} onClick={()=>void startTelegramLogin('login')}><span className="telegram-letter">➤</span><span>Продолжить через Telegram</span></button>}
         <div className="auth-divider"><span>Уже есть NEXUS ID?</span></div>
-        <button className="auth-secondary-button" onClick={()=>{setAuthView('login');setPageMessage('');}}>Войти по никнейму и паролю</button>
+        <button className="auth-secondary-button" onClick={()=>{setAuthView('login');setPageMessage('');}}>Войти по почте или никнейму</button>
         <p className="auth-footnote">Новый пользователь? Сначала подтверди Google или Telegram — после этого мы создадим твой NEXUS ID.</p>
       </>}
       {pageMessage && <p className="notice auth-notice">{pageMessage}</p>}
