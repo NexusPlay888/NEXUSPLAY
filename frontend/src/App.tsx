@@ -2985,7 +2985,7 @@ export default function App() {
 
     {tab === 'product' && selectedProduct && <section className="product-detail-page">
       <button className="product-back-button" onClick={goBackToPreviousPage}><ArrowLeft size={16}/> Назад</button>
-      <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''}`}>
+      <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''} ${activeConversationId && selectedProduct.source === 'marketplace' ? 'has-inline-chat' : ''}`}>
         {selectedProduct.image_url && !detailImageFailed && <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
           <img
             src={imageSrc(selectedProduct.image_url)}
