@@ -799,10 +799,11 @@ def _marketplace_product_payload(product: MarketplaceProduct, db: Session | None
     rating = None
     review_count = 0
     if db is not None:
-        aggregate = db.query(func.avg(MarketplaceReview.rating), func.count(MarketplaceReview.id)).join(
-            SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
-        ).filter(MarketplaceReview.seller_telegram_id == product.seller.telegram_id,
-                 SafeDeal.status == "completed").first()
+        # Public seller rating follows every published marketplace review. The
+        # completed-deal condition is retained separately for verified-purchase badges.
+        aggregate = db.query(func.avg(MarketplaceReview.rating), func.count(MarketplaceReview.id)).filter(
+            MarketplaceReview.seller_telegram_id == product.seller.telegram_id
+        ).first()
         if aggregate:
             rating = round(float(aggregate[0]), 2) if aggregate[0] is not None else None
             review_count = int(aggregate[1] or 0)
@@ -3095,9 +3096,17 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
         SafeDeal.seller_telegram_id.in_(ids), SafeDeal.status == "completed"
     ).group_by(SafeDeal.seller_telegram_id).all()
     sales_map = {int(account_id): int(count or 0) for account_id, count in sales_rows}
+    review_rows = db.query(
+        MarketplaceReview.seller_telegram_id,
+        func.avg(MarketplaceReview.rating),
+        func.count(MarketplaceReview.id),
+    ).filter(MarketplaceReview.seller_telegram_id.in_(ids)).group_by(MarketplaceReview.seller_telegram_id).all()
+    review_map = {int(uid): {"rating": round(float(avg), 2) if avg is not None else None, "review_count": int(count or 0)}
+                  for uid, avg, count in review_rows}
     ranked = sorted(sellers, key=lambda seller: (
         -xp_map.get(seller.telegram_id, 0),
         -sales_map.get(seller.telegram_id, 0),
+        -review_map.get(seller.telegram_id, {}).get("rating", 0) or 0,
         seller.shop_name.casefold(),
     ))
     return [{
@@ -3107,6 +3116,8 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
         "shop_image_url": seller.shop_image_url or "",
         "xp": xp_map.get(seller.telegram_id, 0),
         "completed_sales": sales_map.get(seller.telegram_id, 0),
+        "rating": review_map.get(seller.telegram_id, {}).get("rating"),
+        "review_count": review_map.get(seller.telegram_id, {}).get("review_count", 0),
         "rank": index,
         "award": "crown_gold" if index == 1 else "trophy_silver" if index == 2 else "trophy_bronze" if index == 3 else None,
     } for index, seller in enumerate(ranked, start=1)]
@@ -3114,21 +3125,26 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
 
 def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
     seller_telegram_id = seller.telegram_id
+    # Count and display the same review collection everywhere. A review can be
+    # visible even when its linked deal is legacy, missing, or not marked completed.
     aggregate = db.query(
         func.avg(MarketplaceReview.rating),
+        func.count(MarketplaceReview.id),
+    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id).first()
+    verified_aggregate = db.query(
         func.count(MarketplaceReview.id),
         func.count(func.distinct(MarketplaceReview.buyer_telegram_id)),
     ).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
         MarketplaceReview.seller_telegram_id == seller_telegram_id,
         SafeDeal.status == "completed",
     ).first()
-    rows = db.query(MarketplaceReview).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
+    rows = db.query(MarketplaceReview, SafeDeal.status).outerjoin(
+        SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
+    ).filter(
         MarketplaceReview.seller_telegram_id == seller_telegram_id,
-        SafeDeal.status == "completed",
     ).order_by(MarketplaceReview.id.desc()).limit(100).all()
     reviews = []
-    for review in rows:
-        buyer_credential = db.get(NexusCredential, review.buyer_telegram_id)
+    for review, deal_status in rows:
         buyer_user = db.get(MarketplaceUser, review.buyer_telegram_id)
         buyer_label = _public_member_name(db, review.buyer_telegram_id)
         reviews.append({
@@ -3136,6 +3152,7 @@ def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
             "comment": review.comment, "buyer_label": buyer_label,
             "buyer_avatar_url": buyer_user.avatar_url if buyer_user else "",
             "created_at": review.created_at,
+            "verified_purchase": deal_status == "completed",
         })
     rank_rows = _seller_ranking_rows(db)
     rank_row = next((item for item in rank_rows if item["telegram_id"] == seller_telegram_id), None)
@@ -3144,7 +3161,7 @@ def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
     level, _, _ = _experience_level(xp)
     pinned_level = experience_profile.pinned_level if experience_profile else None
     avg_rating = float(aggregate[0]) if aggregate and aggregate[0] is not None else None
-    unique_reviewers = int(aggregate[2] or 0) if aggregate else 0
+    unique_reviewers = int(verified_aggregate[1] or 0) if verified_aggregate else 0
     return {
         "id": seller.id, "telegram_id": seller.telegram_id,
         "shop_name": seller.shop_name, "description": seller.description or "",
@@ -3188,23 +3205,25 @@ def public_seller_profile(seller_telegram_id: int, db: Session = Depends(get_db)
 
 @app.get("/api/sellers/{seller_telegram_id}/reviews")
 def seller_reviews(seller_telegram_id: int, db: Session = Depends(get_db)):
-    rows = db.query(MarketplaceReview).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
-        MarketplaceReview.seller_telegram_id == seller_telegram_id,
-        SafeDeal.status == "completed",
-    ).order_by(MarketplaceReview.id.desc()).limit(100).all()
-    aggregate = db.query(func.count(MarketplaceReview.id), func.avg(MarketplaceReview.rating)).join(
+    rows = db.query(MarketplaceReview, SafeDeal.status).outerjoin(
         SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
-    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id, SafeDeal.status == "completed").first()
+    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id).order_by(
+        MarketplaceReview.id.desc()
+    ).limit(100).all()
+    aggregate = db.query(func.count(MarketplaceReview.id), func.avg(MarketplaceReview.rating)).filter(
+        MarketplaceReview.seller_telegram_id == seller_telegram_id
+    ).first()
     total = int(aggregate[0] or 0) if aggregate else 0
     reviews = []
-    for review in rows:
+    for review, deal_status in rows:
         buyer_credential = db.get(NexusCredential, review.buyer_telegram_id)
         buyer_user = db.get(MarketplaceUser, review.buyer_telegram_id)
         buyer_label = _public_member_name(db, review.buyer_telegram_id)
         reviews.append({"id": review.id, "deal_id": review.deal_id, "rating": review.rating,
                         "comment": review.comment, "buyer_label": buyer_label,
                         "buyer_avatar_url": buyer_user.avatar_url if buyer_user else "",
-                        "created_at": review.created_at})
+                        "created_at": review.created_at,
+                        "verified_purchase": deal_status == "completed"})
     return {"seller_telegram_id": seller_telegram_id, "count": total,
             "average_rating": round(float(aggregate[1]), 2) if aggregate and aggregate[1] is not None else None,
             "reviews": reviews}
