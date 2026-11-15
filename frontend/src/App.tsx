@@ -1038,14 +1038,12 @@ export default function App() {
       try {
         const data:any = await apiRequest('/api/sellers/ranking', '');
         const items = Array.isArray(data?.items) ? data.items : [];
-        const normalized = items.map((shop:any) => ({ ...shop, rating: typeof shop.rating === 'number' ? shop.rating : null, review_count: Number(shop.review_count) || 0 }));
-        if (!cancelled) setSellerRanking(normalized);
-      } catch {
-            return { ...shop, rating: null, review_count: 0 };
-          }
+        const normalized = items.map((shop:any) => ({
+          ...shop,
+          rating: typeof shop.rating === 'number' ? shop.rating : null,
+          review_count: Number(shop.review_count) || 0,
         }));
-        const rest = items.slice(3).map((shop:any) => ({ ...shop, rating: null, review_count: 0 }));
-        if (!cancelled) setSellerRanking([...ratedTop, ...rest]);
+        if (!cancelled) setSellerRanking(normalized);
       } catch {
         if (!cancelled) setSellerRanking([]);
       }
