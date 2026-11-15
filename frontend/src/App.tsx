@@ -138,7 +138,7 @@ type ExperienceView = {
   level_badges?: Array<{level:number;color:string;title:string;icon:string}>;
   completed_purchases: number; completed_sales: number; reviews_written: number;
   achievements: Array<{id:string;title:string;description:string}>;
-  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string}>;
+  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string; verified_purchase?:boolean}>;
 };
 type SellerAnalyticsView = {
   period_days:number; products_count:number; active_products_count:number; completed_sales:number;
@@ -1038,11 +1038,9 @@ export default function App() {
       try {
         const data:any = await apiRequest('/api/sellers/ranking', '');
         const items = Array.isArray(data?.items) ? data.items : [];
-        const ratedTop = await Promise.all(items.slice(0, 3).map(async (shop:any) => {
-          try {
-            const reviews:any = await apiRequest(`/api/sellers/${encodeURIComponent(shop.telegram_id)}/reviews`, '');
-            return { ...shop, rating: typeof reviews?.average_rating === 'number' ? reviews.average_rating : null, review_count: Number(reviews?.count) || 0 };
-          } catch {
+        const normalized = items.map((shop:any) => ({ ...shop, rating: typeof shop.rating === 'number' ? shop.rating : null, review_count: Number(shop.review_count) || 0 }));
+        if (!cancelled) setSellerRanking(normalized);
+      } catch {
             return { ...shop, rating: null, review_count: 0 };
           }
         }));
@@ -2982,7 +2980,7 @@ export default function App() {
           {marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).length ? <div className="market-products-grid">{marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).map(item => {const product={...item,source:'marketplace' as const};return <article className="market-product-card nexus-clickable-product" key={item.id} role="link" tabIndex={0} onClick={() => openProductDetail(product)}><div className="market-product-art">{item.image_url ? <img src={imageSrc(item.image_url)} alt={item.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">{item.category==='gaming'?'ИГРОВОЕ':item.category==='services'?'УСЛУГИ':'ЦИФРОВОЕ'}</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{selectedSellerProfile.shop_name}</span></div><h3>{item.title}</h3><p>{item.description || 'Описание пока не добавлено.'}</p><small className={`market-stock-label ${(item.stock_quantity ?? 0) <= 0 ? 'out' : ''}`}>{(item.stock_quantity ?? 0) > 0 ? `В наличии: ${item.stock_quantity} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(item.price_minor,item.currency)}</b></div>{!isAccountTopup(product) && <button type="button" disabled={(item.stock_quantity ?? 0)<=0 && !(cart[`marketplace-${item.id}`] || 0)} className={(cart[`marketplace-${item.id}`] || 0)>0?'in-cart':''} onClick={e=>{e.stopPropagation();toggleCartProduct(product);}}>{(cart[`marketplace-${item.id}`] || 0)>0?'✓ В корзине':(item.stock_quantity ?? 0)<=0?'Нет в наличии':'В корзину'}</button>}</div><button type="button" className="product-card-open-hint" onClick={e=>{e.stopPropagation();openProductDetail(product);}}>Подробнее <ChevronRight size={14}/></button></div></article>})}</div> : <p className="muted">У этого магазина пока нет опубликованных товаров.</p>}
         </section>
         <section className="admin-card public-store-reviews"><div className="public-store-section-heading"><div><small>ОТЗЫВЫ ПОКУПАТЕЛЕЙ</small><h2>Рейтинг и отзывы</h2></div><span>{selectedSellerProfile.review_count} всего</span></div>
-          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>Покупка подтверждена · сделка #{review.deal_id}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
+          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>{review.verified_purchase ? 'Покупка подтверждена · сделка #' + review.deal_id : 'Отзыв покупателя'}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
         </section>
       </> : <div className="admin-card"><p className="muted">Не удалось загрузить магазин.</p></div>}
       {pageMessage && <p className="notice">{pageMessage}</p>}
