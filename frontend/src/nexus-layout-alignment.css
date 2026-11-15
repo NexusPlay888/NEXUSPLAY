@@ -103,3 +103,12 @@ html[data-nexus-theme] .app-redesign.page-shop .nexus-benefits-strip{
   overflow:hidden!important;
   clip-path:inset(0 round 18px)!important;
 }
+
+
+/* Strong, clearly visible rounding on the complete benefits bar. */
+html[data-nexus-theme] .app-redesign.page-shop .nexus-benefits-strip{
+  border-radius:24px!important;
+  overflow:clip!important;
+  -webkit-mask-image:-webkit-radial-gradient(white,black)!important;
+  clip-path:inset(0 round 24px)!important;
+}
