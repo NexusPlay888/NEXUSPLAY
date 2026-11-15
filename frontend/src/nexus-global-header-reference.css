@@ -1,4 +1,4 @@
-/* NEXUSPLAY — shared reference header across every tab */
+/* NEXUSPLAY â shared reference header across every tab */
 .app-redesign .market-header {
   box-sizing: border-box !important;
   width: min(90%, 1290px) !important;
@@ -147,4 +147,40 @@ html[data-nexus-theme="dark"] .app-redesign .market-header-actions .market-cart-
   .app-redesign .market-header-actions .market-header-icon-button { width: 34px !important; min-width: 34px !important; height: 34px !important; min-height: 34px !important; }
   .app-redesign .market-header-actions .market-cart-button { min-width: 40px !important; width: 40px !important; padding: 0 !important; }
   .app-redesign .market-header-actions .market-cart-button span { display: none !important; }
+}
+
+/* Match the homepage header geometry on every route, including profile,
+   messages, orders, seller, cart and moderation. Keep page content untouched. */
+.app-redesign[class*="page-"] > .market-header {
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  box-sizing: border-box !important;
+  width: min(calc(100vw - 70px), 1440px) !important;
+  max-width: none !important;
+  margin: 6px 0 14px !important;
+  padding: 8px 14px !important;
+  border-top: 1px solid #d4e2ee !important;
+  border-radius: 20px !important;
+}
+.app-redesign[class*="page-"] > .market-header .market-header-main {
+  min-height: 46px !important;
+  gap: 16px !important;
+}
+.app-redesign[class*="page-"] > .market-header .market-brand {
+  flex: 0 0 auto !important;
+}
+.app-redesign[class*="page-"] > .market-header .market-top-nav {
+  flex: 0 1 auto !important;
+  margin-inline: auto !important;
+}
+.app-redesign[class*="page-"] > .market-header .market-header-actions {
+  flex: 0 0 auto !important;
+}
+@media (max-width: 760px) {
+  .app-redesign[class*="page-"] > .market-header {
+    width: calc(100vw - 20px) !important;
+    margin-top: 10px !important;
+    padding: 7px 9px !important;
+  }
 }
