@@ -1473,7 +1473,6 @@ export default function App() {
     try {
       const conversation = await apiRequest(`/api/marketplace/products/${selectedProduct.id}/conversation`, initData, { method: 'POST' });
       setActiveConversationId(conversation.id);
-      setTab('messages');
       setPageMessage('');
       const [messages, conversations] = await Promise.all([
         apiRequest(`/api/conversations/${conversation.id}/messages`, initData),
@@ -3048,6 +3047,14 @@ export default function App() {
           </div>}
           <div className="product-detail-safe-note"><ShieldCheck size={17}/><span>Перед покупкой уточни детали у продавца. Переписка сохраняется в твоём аккаунте NEXUS.</span></div>
         </div>
+        {selectedProduct.source === 'marketplace' && activeConversationId && <aside className="nexus-product-chat-panel">
+          <div className="nexus-product-chat-heading"><div><small>NEXUS MESSENGER</small><b>Чат с продавцом</b><span>{productConversations.find(c => c.id === activeConversationId)?.other_party_label || selectedProduct.seller_shop_name || 'Магазин'}</span></div><button type="button" onClick={() => setActiveConversationId(null)} aria-label="Закрыть чат"><X size={16}/></button></div>
+          <div className="nexus-product-chat-messages">
+            {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.length === 0 ? <div className="nexus-chat-empty"><MessageCircle size={24}/><b>Начни диалог</b><span>Уточни наличие, сроки или детали товара.</span></div> : productChatMessages.map(message => <div className={`nexus-chat-message-row ${message.is_mine ? 'mine' : 'theirs'}`} key={message.id}><div className={`nexus-chat-bubble ${message.is_mine ? 'mine' : 'theirs'}`}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div></div>)}
+          </div>
+          <form className="nexus-product-chat-compose" onSubmit={sendProductChatMessage}><textarea value={productChatDraft} onChange={e => setProductChatDraft(e.target.value)} maxLength={4000} rows={2} placeholder="Сообщение продавцу…"/><button type="submit" disabled={productChatSending || !productChatDraft.trim()}><Send size={15}/>{productChatSending ? 'Отправка…' : 'Отправить'}</button></form>
+          <button className="nexus-product-chat-open-full" type="button" onClick={() => setTab('messages')}>Открыть все переписки <ArrowRight size={14}/></button>
+        </aside>}
       </div>
       {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
       {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
