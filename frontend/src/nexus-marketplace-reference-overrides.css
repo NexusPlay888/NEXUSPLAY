@@ -369,3 +369,6 @@ html[data-nexus-theme] body.app-redesign .product-card-open-hint {
 
 .nexus-deal-delivery-actions {display:inline-flex!important;gap:5px!important;align-items:center!important}
 .nexus-deal-delivery-data>div {flex-wrap:wrap!important}
+
+.nexus-deal-dates {display:flex!important;flex-wrap:wrap!important;gap:6px 14px!important;color:#8ea4bf!important;font-size:8px!important}
+.nexus-deal-dates span {padding:4px 7px!important;border:1px solid rgba(112,152,197,.16)!important;border-radius:5px!important;background:#0a1422!important}
