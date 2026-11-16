@@ -610,3 +610,21 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-rail .nexus-t
     font-size: 12px !important;
   }
 }
+
+
+/* Hide all built-in HTML5 player chrome over the trailer footage. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-frame {
+  pointer-events: none !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls-enclosure,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls-panel,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls-overlay-play-button,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls-start-playback-button,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-native-video::-webkit-media-controls-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
