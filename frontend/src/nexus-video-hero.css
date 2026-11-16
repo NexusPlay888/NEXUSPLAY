@@ -1,0 +1,612 @@
+/* NEXUSPLAY — full-bleed game-trailer hero */
+html body .app-redesign.page-shop .nexus-trailer-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: min(calc(100% - 32px), 1440px) !important;
+  max-width: 1440px !important;
+  margin: 16px auto 22px !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+
+.app-redesign.page-shop .nexus-trailer-rail-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-redesign.page-shop .nexus-trailer-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 2px 8px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.app-redesign.page-shop .nexus-trailer-rail::-webkit-scrollbar { display: none; }
+
+.app-redesign.page-shop .nexus-trailer-rail-arrow {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 180, 215, .24);
+  background: rgba(12, 25, 40, .88);
+  color: #dceeff;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.app-redesign.page-shop .nexus-trailer-rail-arrow:hover {
+  border-color: #24b9f4;
+  background: rgba(12, 71, 105, .9);
+  transform: translateY(-1px);
+}
+
+.app-redesign.page-shop .nexus-trailer-game {
+  position: relative;
+  display: block;
+  flex: 0 0 104px;
+  width: 104px;
+  height: 66px;
+  min-width: 104px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(143, 176, 204, .22);
+  border-radius: 11px;
+  background: #0b1724;
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.app-redesign.page-shop .nexus-trailer-game img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .77;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.app-redesign.page-shop .nexus-trailer-game:hover img,
+.app-redesign.page-shop .nexus-trailer-game.is-active img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.app-redesign.page-shop .nexus-trailer-game-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3, 9, 16, .88), rgba(3, 9, 16, .02) 72%);
+}
+.app-redesign.page-shop .nexus-trailer-game-name {
+  position: absolute;
+  left: 8px;
+  right: 6px;
+  bottom: 7px;
+  z-index: 1;
+  color: #f5faff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .04em;
+  line-height: 1;
+  text-align: left;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
+}
+.app-redesign.page-shop .nexus-trailer-game.is-active {
+  border-color: #1dbbf1;
+  box-shadow: 0 0 0 2px rgba(29, 187, 241, .2), 0 7px 18px rgba(0, 114, 185, .18);
+  transform: translateY(-1px);
+}
+
+html body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  height: clamp(310px, 31vw, 440px) !important;
+  min-height: 310px !important;
+  padding: clamp(24px, 4vw, 52px) !important;
+  border: 1px solid rgba(137, 185, 224, .22) !important;
+  border-radius: 17px !important;
+  background: #07111c !important;
+  background-image: none !important;
+  color: #f6fbff !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.06) !important;
+}
+html body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage::before,
+html body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-redesign.page-shop .nexus-trailer-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  container-type: size;
+}
+.app-redesign.page-shop .nexus-trailer-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 10, 19, .93) 0%, rgba(3, 10, 19, .79) 31%, rgba(3, 10, 19, .34) 63%, rgba(3, 10, 19, .10) 100%),
+    linear-gradient(0deg, rgba(2, 8, 15, .82) 0%, rgba(2, 8, 15, .12) 58%, rgba(2, 8, 15, .05) 100%);
+}
+.app-redesign.page-shop .nexus-trailer-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@supports (width: 1cqw) and (height: 1cqh) {
+  .app-redesign.page-shop .nexus-trailer-frame {
+    width: max(100cqw, 177.78cqh);
+    height: max(56.25cqw, 100cqh);
+  }
+}
+
+.app-redesign.page-shop .nexus-trailer-copy {
+  position: relative;
+  z-index: 2;
+  width: min(620px, 64%);
+  max-width: 620px;
+  margin: 0;
+  color: #f6fbff;
+}
+.app-redesign.page-shop .nexus-trailer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #d5e8f7;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.app-redesign.page-shop .nexus-trailer-kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #21c3f2;
+  box-shadow: 0 0 12px rgba(33,195,242,.9);
+}
+.app-redesign.page-shop .nexus-trailer-copy h1 {
+  margin: 0 0 9px !important;
+  color: #fff !important;
+  font-size: clamp(34px, 4.6vw, 58px) !important;
+  font-weight: 900 !important;
+  line-height: .98 !important;
+  letter-spacing: -.045em !important;
+  text-shadow: 0 3px 20px rgba(0,0,0,.38);
+}
+.app-redesign.page-shop .nexus-trailer-copy p {
+  max-width: 480px;
+  margin: 0 !important;
+  color: rgba(237, 246, 255, .88) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.5);
+}
+.app-redesign.page-shop .nexus-trailer-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+  margin: 20px 0 0 !important;
+}
+.app-redesign.page-shop .nexus-trailer-actions .market-primary-action,
+.app-redesign.page-shop .nexus-trailer-actions .market-secondary-action {
+  min-height: 40px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  padding: 0 17px !important;
+}
+.app-redesign.page-shop .nexus-trailer-actions .market-primary-action {
+  color: #fff !important;
+  border: 1px solid #18baf1 !important;
+  background: linear-gradient(110deg, #0dbbe9, #0870df) !important;
+  box-shadow: 0 8px 24px rgba(0, 142, 240, .25) !important;
+}
+.app-redesign.page-shop .nexus-trailer-actions .market-secondary-action {
+  color: #f3f8fc !important;
+  border: 1px solid rgba(220, 239, 255, .46) !important;
+  background: rgba(5, 17, 29, .62) !important;
+  backdrop-filter: blur(8px);
+}
+.app-redesign.page-shop .nexus-trailer-status {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 20px;
+  padding: 7px 10px;
+  border: 1px solid rgba(223, 240, 255, .24);
+  border-radius: 999px;
+  background: rgba(2, 11, 20, .46);
+  color: rgba(244, 250, 255, .84);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  backdrop-filter: blur(10px);
+}
+.app-redesign.page-shop .nexus-trailer-counter {
+  position: absolute;
+  z-index: 2;
+  right: 21px;
+  bottom: 20px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+.app-redesign.page-shop .nexus-trailer-counter span {
+  color: rgba(235, 245, 255, .58);
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  html body .app-redesign.page-shop .nexus-trailer-hero {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto 16px !important;
+    gap: 7px !important;
+  }
+  .app-redesign.page-shop .nexus-trailer-rail-wrap { gap: 5px; }
+  .app-redesign.page-shop .nexus-trailer-rail-arrow { flex-basis: 25px; width: 25px; height: 25px; }
+  .app-redesign.page-shop .nexus-trailer-game {
+    flex-basis: 88px;
+    width: 88px;
+    min-width: 88px;
+    height: 58px;
+    border-radius: 9px;
+  }
+  html body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+    min-height: 285px !important;
+    height: clamp(285px, 76vw, 360px) !important;
+    padding: 22px 18px 24px !important;
+    border-radius: 13px !important;
+  }
+  .app-redesign.page-shop .nexus-trailer-copy { width: 88%; max-width: 520px; }
+  .app-redesign.page-shop .nexus-trailer-copy h1 { font-size: clamp(30px, 8vw, 43px) !important; }
+  .app-redesign.page-shop .nexus-trailer-copy p { font-size: 12px !important; max-width: 330px; }
+  .app-redesign.page-shop .nexus-trailer-actions { margin-top: 14px !important; gap: 7px !important; }
+  .app-redesign.page-shop .nexus-trailer-actions .market-primary-action,
+  .app-redesign.page-shop .nexus-trailer-actions .market-secondary-action {
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 10px !important;
+  }
+  .app-redesign.page-shop .nexus-trailer-status { top: 12px; right: 12px; font-size: 8px; padding: 6px 8px; }
+  .app-redesign.page-shop .nexus-trailer-counter { right: 13px; bottom: 12px; font-size: 10px; }
+}
+@media (max-width: 420px) {
+  .app-redesign.page-shop .nexus-trailer-rail-arrow { display: none; }
+  html body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+    min-height: 270px !important;
+    height: 270px !important;
+    padding: 18px 15px 20px !important;
+  }
+  .app-redesign.page-shop .nexus-trailer-copy { width: 94%; }
+  .app-redesign.page-shop .nexus-trailer-copy h1 { font-size: 29px !important; }
+  .app-redesign.page-shop .nexus-trailer-copy p { max-width: 285px; font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-redesign.page-shop .nexus-trailer-game,
+  .app-redesign.page-shop .nexus-trailer-game img,
+  .app-redesign.page-shop .nexus-trailer-rail-arrow { transition: none !important; }
+}
+
+
+/* Final trailer-hero overrides: imported last from main.tsx so global theme layers cannot overwrite it. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero.nexus-landing-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: min(calc(100% - 32px), 1440px) !important;
+  max-width: 1440px !important;
+  margin: 16px auto 22px !important;
+  padding: 0 !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(350px, 30vw, 440px) !important;
+  min-height: 350px !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(137, 185, 224, .28) !important;
+  border-radius: 18px !important;
+  background: #07111c !important;
+  background-image: none !important;
+  color: #fff !important;
+  text-align: left !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.06) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-video {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-video::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(90deg, rgba(3, 10, 19, .94) 0%, rgba(3, 10, 19, .82) 34%, rgba(3, 10, 19, .42) 63%, rgba(3, 10, 19, .12) 100%),
+    linear-gradient(0deg, rgba(2, 8, 15, .78) 0%, rgba(2, 8, 15, .10) 60%, rgba(2, 8, 15, .12) 100%) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-frame {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: max(100%, 177.78vh) !important;
+  height: max(100%, 100vh) !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  border: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: clamp(24px, 4vw, 58px) !important;
+  right: auto !important;
+  bottom: clamp(34px, 4vw, 52px) !important;
+  top: auto !important;
+  display: block !important;
+  width: min(560px, 54%) !important;
+  max-width: 560px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  text-align: left !important;
+  transform: none !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 14px !important;
+  color: #e7f5ff !important;
+  font-size: 11px !important;
+  font-weight: 850 !important;
+  letter-spacing: .12em !important;
+  text-align: left !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.65) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy h1 {
+  display: block !important;
+  margin: 0 0 12px !important;
+  color: #fff !important;
+  font-size: clamp(30px, 2.8vw, 42px) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  text-align: left !important;
+  text-shadow: 0 3px 24px rgba(0,0,0,.62) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy p {
+  display: block !important;
+  max-width: 510px !important;
+  margin: 0 !important;
+  color: #f0f7ff !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.8) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin: 22px 0 0 !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions .market-primary-action {
+  min-height: 42px !important;
+  padding: 0 19px !important;
+  border: 1px solid #12b8f0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg, #0dbbe9, #0870df) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 8px 24px rgba(0,142,240,.34) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions .market-secondary-action {
+  min-height: 42px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(235,246,255,.72) !important;
+  border-radius: 999px !important;
+  background: rgba(4,18,32,.78) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-status {
+  z-index: 4 !important;
+  top: 20px !important;
+  right: 22px !important;
+  color: #fff !important;
+  background: rgba(3,12,22,.68) !important;
+  border-color: rgba(255,255,255,.32) !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.7) !important;
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-counter {
+  z-index: 4 !important;
+  right: 24px !important;
+  bottom: 22px !important;
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8) !important;
+}
+
+@media (max-width: 760px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto 16px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+    height: clamp(330px, 82vw, 390px) !important;
+    min-height: 330px !important;
+    border-radius: 14px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy {
+    left: 20px !important;
+    bottom: 28px !important;
+    width: calc(100% - 40px) !important;
+    max-width: 560px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy h1 {
+    font-size: clamp(28px, 6.2vw, 36px) !important;
+    margin-bottom: 8px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy p {
+    max-width: 380px !important;
+    font-size: 13px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions {
+    gap: 8px !important;
+    margin-top: 16px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions button {
+    min-height: 38px !important;
+    padding: 0 13px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-stage {
+    height: 320px !important;
+    min-height: 320px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy {
+    left: 16px !important;
+    bottom: 22px !important;
+    width: calc(100% - 32px) !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy h1 {
+    font-size: 28px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy p {
+    font-size: 12px !important;
+  }
+}
+
+@supports (width: 1cqw) and (height: 1cqh) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-frame {
+    width: max(100cqw, 177.78cqh) !important;
+    height: max(56.25cqw, 100cqh) !important;
+  }
+}
+
+
+/* Prevent YouTube overlay controls from appearing on hover; playback remains muted and looped. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-frame {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+
+/* Steam-hosted native previews: autoplay muted, looped and without controls. */
+.app-redesign.page-shop .nexus-trailer-native-video {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  background: #07111c !important;
+}
+
+
+/* Trailer visibility + compact copy: keep gameplay bright and readable. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-video::after {
+  background:
+    linear-gradient(90deg, rgba(3, 10, 19, .50) 0%, rgba(3, 10, 19, .34) 26%, rgba(3, 10, 19, .12) 54%, rgba(3, 10, 19, 0) 100%),
+    linear-gradient(0deg, rgba(2, 8, 15, .22) 0%, rgba(2, 8, 15, .04) 48%, rgba(2, 8, 15, 0) 100%) !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy h1 {
+  font-size: clamp(27px, 2.35vw, 36px) !important;
+  line-height: 1.05 !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy p {
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+  max-width: 470px !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-kicker {
+  font-size: 10px !important;
+  margin-bottom: 10px !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-actions button {
+  min-height: 38px !important;
+  padding-inline: 15px !important;
+  font-size: 11px !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-rail .nexus-trailer-game-name {
+  font-size: 9px !important;
+}
+@media (max-width: 760px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy h1 {
+    font-size: clamp(26px, 5.8vw, 33px) !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy p {
+    font-size: 12px !important;
+  }
+}
