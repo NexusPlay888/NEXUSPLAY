@@ -2108,3 +2108,69 @@ html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
     width:100%!important;
   }
 }
+
+
+/* LIGHT HEADER: use the same OUTER shell geometry as dark mode.
+   The previous light override only painted the narrower inner .market-header-main,
+   leaving the actual floating header frame transparent and visually shorter. */
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
+  position:sticky!important;
+  top:14px!important;
+  z-index:5000!important;
+  display:block!important;
+  width:calc(100% - 28px)!important;
+  max-width:1480px!important;
+  min-width:0!important;
+  margin:14px auto 18px!important;
+  padding:0!important;
+  overflow:clip!important;
+  border:1px solid #d4e3ef!important;
+  border-radius:20px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f1f7fc 100%)!important;
+  box-shadow:0 12px 34px rgba(34,76,116,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  isolation:isolate!important;
+  backdrop-filter:blur(16px)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:66px!important;
+  margin:0!important;
+  padding:0 20px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:19px 19px 0 0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-meta {
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:3px 20px 7px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-top:1px solid #e2ebf3!important;
+  border-radius:0 0 19px 19px!important;
+  background:transparent!important;
+}
+@media (max-width:700px) {
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
+    top:8px!important;
+    width:calc(100% - 16px)!important;
+    margin:8px auto 12px!important;
+    border-radius:15px!important;
+  }
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+    width:100%!important;
+    min-height:60px!important;
+    padding:0 12px!important;
+    border-radius:14px 14px 0 0!important;
+  }
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-meta {
+    padding:3px 12px 6px!important;
+    border-radius:0 0 14px 14px!important;
+  }
+}
