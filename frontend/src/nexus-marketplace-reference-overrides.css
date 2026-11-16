@@ -2122,7 +2122,7 @@ html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
   max-width:1480px!important;
   min-width:0!important;
   margin:14px auto 18px!important;
-  padding:0!important;
+  padding:8px 0 10px!important;
   overflow:clip!important;
   border:1px solid #d4e3ef!important;
   border-radius:20px!important;
@@ -2136,6 +2136,7 @@ html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
   width:100%!important;
   max-width:none!important;
   min-height:66px!important;
+  height:66px!important;
   margin:0!important;
   padding:0 20px!important;
   box-sizing:border-box!important;
