@@ -2077,3 +2077,34 @@ html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter.activ
     border-radius:13px!important;
   }
 }
+
+
+/* Match the light header frame width to the dark header shell.
+   Remove the extra inner width cap and horizontal padding that made the light frame shorter. */
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
+  width:calc(100% - 28px)!important;
+  max-width:1480px!important;
+  margin:14px auto 18px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+@media (max-width:700px) {
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
+    width:calc(100% - 16px)!important;
+    margin:8px auto 12px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+    width:100%!important;
+  }
+}
