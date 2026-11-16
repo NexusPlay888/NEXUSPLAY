@@ -1701,6 +1701,7 @@ export default function App() {
 
   const openDealChat = async (deal: SafeDealView) => {
     if (!initRequired()) return;
+    setRevealedDeliveryMessageIds([]);
     setProductChatLoading(true);
     try {
       const conversations = await apiRequest('/api/me/conversations', initData);
@@ -3413,7 +3414,7 @@ export default function App() {
       {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="nexus-deals-workspace">
         <aside className="nexus-deal-list" aria-label="Список сделок">
           <div className="nexus-deal-list-heading"><b>Мои сделки и ключи</b><span>{myDeals.length}</span></div>
-          {myDeals.map(deal => <button type="button" key={deal.id} className={"nexus-deal-list-item" + ((selectedDealId ?? myDeals[0]?.id) === deal.id ? " is-active" : "")} onClick={() => setSelectedDealId(deal.id)}>
+          {myDeals.map(deal => <button type="button" key={deal.id} className={"nexus-deal-list-item" + ((selectedDealId ?? myDeals[0]?.id) === deal.id ? " is-active" : "")} onClick={() => { setSelectedDealId(deal.id); setActiveConversationId(null); setProductChatMessages([]); setRevealedDeliveryMessageIds([]); }}>
             <span className="nexus-deal-list-art">{marketplaceProducts.find(product => product.id === deal.product_id)?.image_url ? <img src={imageSrc(marketplaceProducts.find(product => product.id === deal.product_id)?.image_url)} alt=""/> : (deal.product_title?.trim().slice(0,1).toUpperCase() || <ShoppingBag size={17}/>)}</span>
             <span className="nexus-deal-list-copy"><b>{deal.product_title || ("Сделка #" + deal.id)}</b><small>#{deal.id} · {new Date(deal.created_at).toLocaleDateString('ru-RU')}</small><em className={"status-pill status-" + deal.status}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</em></span>
             <strong>{money(deal.amount_minor, deal.currency)}</strong>
@@ -3422,6 +3423,7 @@ export default function App() {
         <div className="nexus-deal-detail-panel">{myDeals.filter(deal => deal.id === (selectedDealId ?? myDeals[0]?.id)).map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
         <div className="status-line"><div><small>СДЕЛКА #{deal.id}</small><h3>{money(deal.amount_minor, deal.currency)}</h3></div><span className={`status-pill status-${deal.status}`}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</span></div>
         <p className="muted">{deal.buyer_telegram_id === currentUser?.telegram_id ? 'Ты покупатель' : 'Ты продавец'} · {deal.product_title ? `Товар: ${deal.product_title} · ` : ''}{new Date(deal.created_at).toLocaleString('ru-RU')}</p>
+        <div className="nexus-deal-dates">{deal.paid_at && <span>Оплата: {new Date(deal.paid_at).toLocaleString('ru-RU')}</span>}{deal.delivered_at && <span>Передача: {new Date(deal.delivered_at).toLocaleString('ru-RU')}</span>}{deal.completed_at && <span>Завершена: {new Date(deal.completed_at).toLocaleString('ru-RU')}</span>}</div>
         <section className="nexus-deal-chat-panel">
           <div className="nexus-deal-chat-heading">
             <div><small>SAFE DEAL · NEXUS CHAT</small><b>Защищённый чат сделки</b></div>
@@ -3436,7 +3438,7 @@ export default function App() {
               <pre>{revealedDeliveryMessageIds.includes(message.id) ? message.body.split('\n').slice(1).join('\n').trim() : '••••••••••••••••••••••••••••••••'}</pre>
             </div>)}
             <div className="nexus-deal-chat-messages">
-              {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.length === 0 ? <p className="muted">Сообщений пока нет.</p> : productChatMessages.map(message => <div className={"nexus-deal-chat-message " + (String(message.author_telegram_id) === String(currentUser?.telegram_id) ? 'mine' : 'theirs')} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
+              {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.filter(message => !message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).length === 0 ? <p className="muted">Обычных сообщений пока нет.</p> : productChatMessages.filter(message => !message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).map(message => <div className={"nexus-deal-chat-message " + (String(message.author_telegram_id) === String(currentUser?.telegram_id) ? 'mine' : 'theirs')} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
             </div>
             <form className="nexus-deal-chat-compose" onSubmit={sendProductChatMessage}>
               <input value={productChatDraft} onChange={event => setProductChatDraft(event.target.value)} maxLength={4000} placeholder="Сообщение по сделке…"/>
@@ -3462,9 +3464,9 @@ export default function App() {
         <div className="profile-actions">
           {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'paid' && <button className="admin-submit" onClick={() => void dealAction(deal.id,'deliver')}>Отметить передачу</button>}
           {deal.buyer_telegram_id === currentUser?.telegram_id && deal.status === 'delivered' && <button className="admin-submit" onClick={() => void dealAction(deal.id,'confirm')}>Подтвердить получение</button>}
-          {(deal.status === 'paid' || deal.status === 'delivered') && <button className="review-reject" onClick={() => setDisputeDrafts(d => ({...d,[deal.id]:d[deal.id] || ''}))}>Открыть спор</button>}
+          {(deal.status === 'paid' || deal.status === 'delivered' || deal.status === 'completed') && <button className="review-reject" onClick={() => setDisputeDrafts(d => ({...d,[deal.id]:d[deal.id] || ''}))}>Вызвать арбитра NEXUS</button>}
         </div>
-        {disputeDrafts[deal.id] !== undefined && (deal.status === 'paid' || deal.status === 'delivered') && <div className="admin-field"><label>Причина спора</label><textarea value={disputeDrafts[deal.id]} onChange={e=>setDisputeDrafts(d=>({...d,[deal.id]:e.target.value}))} maxLength={3000} placeholder="Опиши проблему..."/><button className="review-reject" onClick={() => void dealAction(deal.id,'dispute')}>Отправить спор</button></div>}
+        {disputeDrafts[deal.id] !== undefined && (deal.status === 'paid' || deal.status === 'delivered' || deal.status === 'completed') && <div className="admin-field"><label>Причина обращения к арбитру</label><textarea value={disputeDrafts[deal.id]} onChange={e=>setDisputeDrafts(d=>({...d,[deal.id]:e.target.value}))} maxLength={3000} placeholder="Опиши проблему..."/><button className="review-reject" onClick={() => void dealAction(deal.id,'dispute')}>Отправить спор</button></div>}
         {deal.buyer_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && (deal.reviewed ? <p className="notice">Отзыв по этому товару уже опубликован. Спасибо!</p> : <div className="admin-field deal-review-editor"><label>Оценка магазина за покупку «{deal.product_title || `#${deal.product_id}`}»</label><div className="deal-review-stars" role="group" aria-label="Оценка от 1 до 5 звёзд">{[1,2,3,4,5].map(star => <button type="button" key={star} className={star <= (reviewDrafts[deal.id]?.rating ?? 5) ? 'active' : ''} onClick={() => setReviewDrafts(d=>({...d,[deal.id]:{rating:star,comment:d[deal.id]?.comment || ''}}))} aria-label={`${star} из 5`}><Star size={24} fill="currentColor"/></button>)}</div><textarea value={reviewDrafts[deal.id]?.comment || ''} onChange={e=>setReviewDrafts(d=>({...d,[deal.id]:{rating:d[deal.id]?.rating || 5,comment:e.target.value}}))} maxLength={1200} placeholder="Комментарий необязателен — можно отправить только оценку."/><button className="admin-submit" onClick={() => void submitDealReview(deal.id)}>Опубликовать отзыв</button></div>)}
       </article>)}</div>
       </div>}
