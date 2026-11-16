@@ -592,6 +592,7 @@ export default function App() {
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
   const [selectedDealId, setSelectedDealId] = useState<number | null>(null);
   const [dealCreatingProductId, setDealCreatingProductId] = useState<number | null>(null);
+  const [revealedDeliveryMessageIds, setRevealedDeliveryMessageIds] = useState<number[]>([]);
   useEffect(() => {
     if (!myDeals.length) {
       if (selectedDealId !== null) setSelectedDealId(null);
@@ -3428,8 +3429,11 @@ export default function App() {
           </div>
           {activeConversationId && productConversations.some(item => item.id === activeConversationId && item.product_id === deal.product_id && item.buyer_telegram_id === deal.buyer_telegram_id && item.seller_telegram_id === deal.seller_telegram_id) ? <>
             {productChatMessages.filter(message => message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).map(message => <div className="nexus-deal-delivery-data" key={message.id}>
-              <div><b><ShieldCheck size={14}/> Данные автоматической выдачи</b><button type="button" className="admin-toggle" onClick={() => void copyDealDeliveryPayload(message)}>Скопировать</button></div>
-              <pre>{message.body.split('\n').slice(1).join('\n').trim()}</pre>
+              <div><b><ShieldCheck size={14}/> Данные автоматической выдачи</b><span className="nexus-deal-delivery-actions">
+                <button type="button" className="admin-toggle" onClick={() => setRevealedDeliveryMessageIds(ids => ids.includes(message.id) ? ids.filter(id => id !== message.id) : [...ids, message.id])}>{revealedDeliveryMessageIds.includes(message.id) ? 'Скрыть' : 'Показать'}</button>
+                {revealedDeliveryMessageIds.includes(message.id) && <button type="button" className="admin-toggle" onClick={() => void copyDealDeliveryPayload(message)}>Скопировать</button>}
+              </span></div>
+              <pre>{revealedDeliveryMessageIds.includes(message.id) ? message.body.split('\n').slice(1).join('\n').trim() : '••••••••••••••••••••••••••••••••'}</pre>
             </div>)}
             <div className="nexus-deal-chat-messages">
               {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.length === 0 ? <p className="muted">Сообщений пока нет.</p> : productChatMessages.map(message => <div className={"nexus-deal-chat-message " + (String(message.author_telegram_id) === String(currentUser?.telegram_id) ? 'mine' : 'theirs')} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
