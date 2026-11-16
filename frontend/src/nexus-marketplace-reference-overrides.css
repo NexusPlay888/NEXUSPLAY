@@ -1420,3 +1420,518 @@ html[data-nexus-theme="light"] .app-redesign.page-shop .market-product-card {
   .app-redesign.page-shop .market-product-footer b {font-size:12px!important}
   .nexus-listing-modal .product-detail-main {padding:10px!important}
 }
+
+
+/* FINAL THEME + SPACING REPAIR
+   The app theme controls the catalogue, product dialog and Safe Deal surfaces.
+   These selectors are deliberately last to neutralize older hard-coded neutral/light styles. */
+
+html[data-nexus-theme="light"] .app-redesign.page-shop {
+  --nx-market-page:#edf4fb;
+  --nx-market-catalog:#f8fbff;
+  --nx-market-surface:#ffffff;
+  --nx-market-surface-2:#f2f7fc;
+  --nx-market-surface-3:#eaf2fa;
+  --nx-market-line:#d5e3f0;
+  --nx-market-line-strong:#b7cee3;
+  --nx-market-ink:#183651;
+  --nx-market-muted:#637d98;
+  --nx-market-soft:#8299b2;
+  --nx-market-accent:#1685dc;
+  --nx-market-accent-soft:#e4f2ff;
+  --nx-market-shadow:0 12px 32px rgba(31,67,105,.08);
+  background:transparent!important;
+  color:var(--nx-market-ink)!important;
+}
+html[data-nexus-theme="dark"] .app-redesign.page-shop,
+.app-redesign.page-shop:not(html[data-nexus-theme="light"] .app-redesign.page-shop) {
+  --nx-market-page:#07111e;
+  --nx-market-catalog:#0b1726;
+  --nx-market-surface:#101e30;
+  --nx-market-surface-2:#0d1929;
+  --nx-market-surface-3:#14263b;
+  --nx-market-line:#263e58;
+  --nx-market-line-strong:#385b7d;
+  --nx-market-ink:#eaf3ff;
+  --nx-market-muted:#a1b5cc;
+  --nx-market-soft:#7f97b2;
+  --nx-market-accent:#48a5ff;
+  --nx-market-accent-soft:#102d4b;
+  --nx-market-shadow:0 14px 36px rgba(0,0,0,.25);
+  background:transparent!important;
+  color:var(--nx-market-ink)!important;
+}
+
+/* Catalogue shell and headings follow the selected theme. */
+.app-redesign.page-shop .market-catalog {
+  width:min(calc(100% - 42px),1240px)!important;
+  max-width:1240px!important;
+  margin:28px auto 60px!important;
+  padding:18px!important;
+  border:1px solid var(--nx-market-line)!important;
+  border-radius:16px!important;
+  background:var(--nx-market-catalog)!important;
+  color:var(--nx-market-ink)!important;
+  box-shadow:var(--nx-market-shadow)!important;
+}
+.app-redesign.page-shop .market-catalog-heading {
+  margin:0 0 16px!important;
+  padding:0 0 14px!important;
+  border-bottom:1px solid var(--nx-market-line)!important;
+}
+.app-redesign.page-shop .market-catalog-heading h2 {
+  color:var(--nx-market-ink)!important;
+  text-shadow:none!important;
+}
+.app-redesign.page-shop .market-catalog-heading p,
+.app-redesign.page-shop .market-results-line {
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-results-line > span:first-child {
+  color:var(--nx-market-ink)!important;
+  font-size:11px!important;
+  font-weight:900!important;
+}
+.app-redesign.page-shop .market-catalog-count {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface-2)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-catalog-count b {color:var(--nx-market-accent)!important}
+
+/* Search, filters and category chips no longer inherit another page's palette. */
+.app-redesign.page-shop .market-filter-panel {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface-2)!important;
+  box-shadow:none!important;
+}
+.app-redesign.page-shop .market-cats button,
+.app-redesign.page-shop .market-auto-filter,
+.app-redesign.page-shop .market-filter-button {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-cats button.active {
+  border-color:#168de8!important;
+  background:linear-gradient(115deg,#159cde,#2468e9)!important;
+  color:#fff!important;
+  box-shadow:0 5px 14px rgba(30,120,220,.18)!important;
+}
+.app-redesign.page-shop .market-search {
+  border-color:var(--nx-market-line-strong)!important;
+  background:var(--nx-market-surface)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-search input {
+  color:var(--nx-market-ink)!important;
+}
+.app-redesign.page-shop .market-search input::placeholder {color:var(--nx-market-soft)!important}
+.app-redesign.page-shop .market-advanced-filters {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface)!important;
+}
+.app-redesign.page-shop .market-advanced-field {color:var(--nx-market-muted)!important}
+.app-redesign.page-shop .market-advanced-field input,
+.app-redesign.page-shop .market-advanced-field select {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface-2)!important;
+  color:var(--nx-market-ink)!important;
+}
+.app-redesign.page-shop .market-advanced-actions {
+  border-color:var(--nx-market-line)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-advanced-actions button {color:var(--nx-market-accent)!important}
+
+/* Card surfaces use the same selected theme and balanced vertical rhythm. */
+.app-redesign.page-shop .market-product-card {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface)!important;
+  color:var(--nx-market-ink)!important;
+  box-shadow:var(--nx-market-shadow)!important;
+}
+.app-redesign.page-shop .market-product-card:hover {border-color:var(--nx-market-line-strong)!important}
+.app-redesign.page-shop .market-product-info {
+  min-height:208px!important;
+  background:var(--nx-market-surface)!important;
+  color:var(--nx-market-ink)!important;
+}
+.app-redesign.page-shop .market-product-seller {color:var(--nx-market-muted)!important}
+.app-redesign.page-shop .market-product-seller .nexus-store-name {color:var(--nx-market-accent)!important}
+.app-redesign.page-shop .nexus-product-meta-chips span {
+  border-color:var(--nx-market-line)!important;
+  background:var(--nx-market-surface-2)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-product-info h3 {color:var(--nx-market-ink)!important}
+.app-redesign.page-shop .market-product-info > p {color:var(--nx-market-muted)!important}
+.app-redesign.page-shop .market-product-footer {border-color:var(--nx-market-line)!important}
+.app-redesign.page-shop .market-product-footer small {color:var(--nx-market-soft)!important}
+.app-redesign.page-shop .market-product-footer b {color:var(--nx-market-ink)!important}
+.app-redesign.page-shop .product-card-open-hint {color:var(--nx-market-accent)!important}
+.app-redesign.page-shop .market-empty-state {
+  border-color:var(--nx-market-line-strong)!important;
+  background:var(--nx-market-surface-2)!important;
+  color:var(--nx-market-muted)!important;
+}
+.app-redesign.page-shop .market-empty-state h3 {color:var(--nx-market-ink)!important}
+.app-redesign.page-shop .market-empty-state p {color:var(--nx-market-muted)!important}
+
+/* Make the dialog actually fill its frame: old product-page max-width rules caused the narrow,
+   off-centre columns visible in the user's screenshots. */
+.nexus-listing-modal-backdrop {
+  align-items:center!important;
+  justify-content:center!important;
+  padding:clamp(12px,2.5vw,28px)!important;
+  background:rgba(5,15,28,.66)!important;
+  backdrop-filter:blur(9px)!important;
+}
+.nexus-listing-modal {
+  display:block!important;
+  width:min(1160px,calc(100vw - 40px))!important;
+  max-width:1160px!important;
+  min-width:0!important;
+  max-height:calc(100dvh - 40px)!important;
+  margin:0 auto!important;
+  padding:22px!important;
+  overflow:auto!important;
+}
+.nexus-listing-modal .product-detail-layout {
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  grid-template-columns:minmax(0,1.03fr) minmax(360px,.97fr)!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:16px!important;
+}
+.nexus-listing-left-column,
+.nexus-listing-right-column {
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.nexus-listing-modal .product-detail-main {
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+.nexus-listing-modal .product-detail-description {
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+.nexus-listing-modal-close {
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  float:none!important;
+  margin:0!important;
+}
+
+/* Missing/failed product covers get a real designed placeholder instead of a blank white column. */
+.nexus-listing-cover-fallback {
+  display:flex!important;
+  width:100%!important;
+  min-height:260px!important;
+  aspect-ratio:16/9!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  overflow:hidden!important;
+  padding:24px!important;
+  border:1px solid var(--nx-market-line)!important;
+  border-radius:9px!important;
+  box-sizing:border-box!important;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(45,148,238,.20),transparent 46%),
+    linear-gradient(145deg,var(--nx-market-surface-3),var(--nx-market-surface-2))!important;
+  color:var(--nx-market-muted)!important;
+  text-align:center!important;
+}
+.nexus-listing-cover-icon {
+  display:grid!important;
+  width:64px!important;
+  height:64px!important;
+  place-items:center!important;
+  border:1px solid var(--nx-market-line-strong)!important;
+  border-radius:16px!important;
+  background:var(--nx-market-surface)!important;
+  color:var(--nx-market-accent)!important;
+}
+.nexus-listing-cover-fallback b {
+  max-width:90%!important;
+  color:var(--nx-market-ink)!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere!important;
+}
+.nexus-listing-cover-fallback small {
+  color:var(--nx-market-soft)!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.14em!important;
+}
+
+/* Light theme: all panels in the opened listing use one coherent light surface. */
+html[data-nexus-theme="light"] .nexus-listing-modal {
+  border-color:#cfdfec!important;
+  background:#f4f8fc!important;
+  color:#183651!important;
+  box-shadow:0 28px 90px rgba(23,55,87,.28)!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-media,
+html[data-nexus-theme="light"] .nexus-listing-cover-fallback {
+  border-color:#d5e3ef!important;
+  background:linear-gradient(145deg,#e8f2fb,#f7fbff)!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-main {
+  border-color:#d4e2ef!important;
+  background:#fff!important;
+  color:#173650!important;
+  box-shadow:0 8px 22px rgba(26,65,105,.06)!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-main h1 {color:#15334e!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-kicker {color:#287dc0!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-delivery-chip {
+  border-color:#c8deef!important;
+  background:#eaf5ff!important;
+  color:#28658f!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-game-meta-strip > span {
+  border-color:#d8e5ef!important;
+  background:#f3f8fc!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-game-meta-strip small {color:#70879f!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-game-meta-strip b {color:#294862!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-price {
+  border:1px solid #b9d8ef!important;
+  background:#eaf5ff!important;
+  color:#13598f!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-stock {
+  border-color:#bde8d9!important;
+  background:#e8f8f1!important;
+  color:#197b5e!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-seller {
+  border-color:#d7e4ef!important;
+  background:#f3f8fc!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-seller small {color:#71879e!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-seller .nexus-store-name {color:#176fae!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .product-detail-seller-description {color:#647e97!important}
+html[data-nexus-theme="light"] .nexus-listing-purchase-heading {border-color:#d7e4ef!important}
+html[data-nexus-theme="light"] .nexus-listing-purchase-heading small {color:#287fbd!important}
+html[data-nexus-theme="light"] .nexus-listing-purchase-heading span {color:#71879e!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-description {
+  border-color:#d6e3ee!important;
+  border-left-color:#318bd0!important;
+  background:#fff!important;
+  color:#294762!important;
+  box-shadow:0 7px 20px rgba(26,65,105,.045)!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-section-icon {
+  border-color:#c9deef!important;
+  background:#eaf5ff!important;
+  color:#237cbd!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-section-heading small {color:#4388bd!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-section-heading h2 {color:#183b59!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-description > p {color:#526e88!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .nexus-product-detail-facts > div,
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-info-item {
+  border-color:#d9e5ef!important;
+  background:#f4f8fc!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-left-column .nexus-product-detail-facts span {color:#7289a0!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .nexus-product-detail-facts b {color:#24445f!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-info-item h3 {color:#285477!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-info-item p {color:#5e7890!important}
+html[data-nexus-theme="light"] .nexus-listing-left-column .product-detail-meta {color:#778da4!important}
+
+/* Currency-exchange controls and standard form controls become readable in light mode. */
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-currency-buy-panel {
+  border-color:#d7e4ef!important;
+  background:#f3f8fc!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-currency-buy-heading {color:#294862!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .admin-field label {color:#637f99!important}
+html[data-nexus-theme="light"] .nexus-listing-modal .admin-field input,
+html[data-nexus-theme="light"] .nexus-listing-modal .admin-field select {
+  border-color:#cedde9!important;
+  background:#fff!important;
+  color:#183650!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal .nexus-currency-total {
+  border-color:#d5e2ed!important;
+  background:#fff!important;
+  color:#176ba8!important;
+}
+
+/* Light seller chat — no dark navy chat card inside a white listing. */
+html[data-nexus-theme="light"] .nexus-listing-chat-panel {
+  border-color:#d4e2ee!important;
+  background:#f1f6fb!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-chat-heading small {color:#4387bb!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-heading b {color:#1b3c59!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-heading > span {color:#67849e!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-messages {
+  border-color:#dbe6ef!important;
+  background:#fff!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-chat-message {
+  border-color:#dce6ef!important;
+  background:#edf3f9!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-chat-message.mine {
+  border-color:#b9d8f2!important;
+  background:#dcefff!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-chat-message small {color:#6a8299!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-message p {color:#203f5a!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-empty {color:#668099!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-empty b {color:#24445f!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-empty > span {color:#71889e!important}
+html[data-nexus-theme="light"] .nexus-listing-chat-quick button {
+  border-color:#d0dfeb!important;
+  background:#fff!important;
+  color:#36668f!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-chat-compose input {
+  border-color:#cfdeea!important;
+  background:#fff!important;
+  color:#183651!important;
+}
+html[data-nexus-theme="light"] .nexus-listing-modal-close {
+  border-color:#cfdeea!important;
+  background:#fff!important;
+  color:#335774!important;
+}
+
+/* Dark theme uses the same geometry with the deep-blue palette. */
+html[data-nexus-theme="dark"] .nexus-listing-modal {
+  border-color:#29445f!important;
+  background:#091523!important;
+  color:#eaf3ff!important;
+}
+html[data-nexus-theme="dark"] .nexus-listing-modal .product-detail-main,
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-description {
+  border-color:#29435d!important;
+  background:#101f31!important;
+  color:#e2edf9!important;
+}
+html[data-nexus-theme="dark"] .nexus-listing-modal .product-detail-main h1,
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-section-heading h2 {color:#eef5ff!important}
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-description > p,
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-info-item p {color:#a4b7cc!important}
+html[data-nexus-theme="dark"] .nexus-listing-left-column .nexus-product-detail-facts > div,
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-info-item {
+  border-color:#2a435d!important;
+  background:#0b1929!important;
+}
+html[data-nexus-theme="dark"] .nexus-listing-left-column .nexus-product-detail-facts b,
+html[data-nexus-theme="dark"] .nexus-listing-left-column .product-detail-info-item h3 {color:#d7e8fa!important}
+html[data-nexus-theme="dark"] .nexus-listing-chat-panel {
+  border-color:#29455f!important;
+  background:#081624!important;
+}
+html[data-nexus-theme="dark"] .nexus-listing-chat-heading b {color:#e7f2ff!important}
+html[data-nexus-theme="dark"] .nexus-listing-chat-messages {border-color:#263e57!important;background:#050e19!important}
+html[data-nexus-theme="dark"] .nexus-listing-chat-message {border-color:#304966!important;background:#152b43!important}
+html[data-nexus-theme="dark"] .nexus-listing-chat-message.mine {border-color:#285b9b!important;background:#174578!important}
+html[data-nexus-theme="dark"] .nexus-listing-chat-message p {color:#edf5ff!important}
+
+/* Theme-aware deals workspace as well. */
+html[data-nexus-theme="light"] .nexus-deal-list,
+html[data-nexus-theme="light"] .nexus-deal-detail-panel .nexus-deal-card,
+html[data-nexus-theme="light"] .nexus-deal-chat-panel {
+  border-color:#d6e3ee!important;
+  background:#fff!important;
+  color:#183651!important;
+}
+html[data-nexus-theme="light"] .nexus-deal-list-heading,
+html[data-nexus-theme="light"] .nexus-deal-detail-panel .nexus-deal-card h3,
+html[data-nexus-theme="light"] .nexus-deal-chat-heading b {color:#1b3a56!important}
+html[data-nexus-theme="light"] .nexus-deal-list-item {
+  border-color:#d8e5ef!important;
+  background:#f5f9fd!important;
+  color:#294863!important;
+}
+html[data-nexus-theme="light"] .nexus-deal-list-item.is-active {
+  border-color:#8dbbe3!important;
+  background:#e8f4ff!important;
+  box-shadow:inset 2px 0 #2287df!important;
+}
+html[data-nexus-theme="light"] .nexus-deal-list-copy b {color:#1f405c!important}
+html[data-nexus-theme="light"] .nexus-deal-list-copy small {color:#738ba2!important}
+html[data-nexus-theme="light"] .nexus-deal-progress {border-color:#d8e5ef!important;background:#f5f9fd!important}
+html[data-nexus-theme="light"] .nexus-deal-chat-messages {border-color:#d8e4ed!important;background:#f8fbfe!important}
+html[data-nexus-theme="light"] .nexus-deal-chat-message {border-color:#dbe6ef!important;background:#edf3f9!important}
+html[data-nexus-theme="light"] .nexus-deal-chat-message.mine {border-color:#b9d8f2!important;background:#dcefff!important}
+html[data-nexus-theme="light"] .nexus-deal-chat-message p {color:#23425e!important}
+html[data-nexus-theme="light"] .nexus-deal-chat-message small {color:#6d849b!important}
+html[data-nexus-theme="light"] .nexus-deal-delivery-data {
+  border-color:#b9e5d4!important;
+  background:#effaf5!important;
+}
+html[data-nexus-theme="light"] .nexus-deal-delivery-data pre {
+  border-color:#d0e7dc!important;
+  background:#fff!important;
+  color:#205c48!important;
+}
+html[data-nexus-theme="light"] .nexus-deal-dates span {
+  border-color:#d8e5ef!important;
+  background:#f5f9fd!important;
+  color:#6c839a!important;
+}
+html[data-nexus-theme="dark"] .nexus-deal-list,
+html[data-nexus-theme="dark"] .nexus-deal-detail-panel .nexus-deal-card,
+html[data-nexus-theme="dark"] .nexus-deal-chat-panel {
+  border-color:#29445f!important;
+  background:#0b1726!important;
+  color:#e8f2ff!important;
+}
+html[data-nexus-theme="dark"] .nexus-deal-list-item {border-color:#29435e!important;background:#101e30!important;color:#e8f2ff!important}
+html[data-nexus-theme="dark"] .nexus-deal-list-item.is-active {border-color:#3988e9!important;background:#122a45!important}
+html[data-nexus-theme="dark"] .nexus-deal-progress {border-color:#29445f!important;background:#081523!important}
+html[data-nexus-theme="dark"] .nexus-deal-chat-messages {border-color:#263e57!important;background:#050e19!important}
+html[data-nexus-theme="dark"] .nexus-deal-chat-message {border-color:#304966!important;background:#152b43!important}
+html[data-nexus-theme="dark"] .nexus-deal-chat-message.mine {border-color:#285b9b!important;background:#174578!important}
+
+/* Small screens: avoid clipping dialog columns and maintain good card sizes. */
+@media (max-width:850px) {
+  .nexus-listing-modal-backdrop {padding:0!important;align-items:flex-end!important}
+  .nexus-listing-modal {
+    width:100%!important;
+    max-width:none!important;
+    max-height:95dvh!important;
+    padding:18px 14px 16px!important;
+    border-radius:16px 16px 0 0!important;
+  }
+  .nexus-listing-modal .product-detail-layout {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  .nexus-listing-right-column {grid-row:1!important}
+  .nexus-listing-left-column {grid-row:2!important}
+  .nexus-listing-modal .product-detail-media,
+  .nexus-listing-cover-fallback {min-height:0!important;aspect-ratio:16/8!important}
+  .nexus-listing-modal .product-detail-media > img {height:auto!important;aspect-ratio:16/8!important}
+}
+@media (max-width:560px) {
+  .app-redesign.page-shop .market-catalog {width:calc(100% - 20px)!important;padding:11px!important}
+  .app-redesign.page-shop .market-products-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .app-redesign.page-shop .market-product-info {min-height:190px!important}
+  .app-redesign.page-shop .market-advanced-filters {grid-template-columns:1fr 1fr!important}
+  .nexus-listing-modal .product-detail-actions {grid-template-columns:1fr 1fr!important}
+  .nexus-listing-left-column .nexus-product-detail-facts,
+  .nexus-listing-left-column .product-detail-info-grid {grid-template-columns:1fr!important}
+}
