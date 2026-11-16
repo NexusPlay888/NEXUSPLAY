@@ -3053,8 +3053,8 @@ export default function App() {
 
       {shopSection === 'market' && <section className="market-catalog" id="market-catalog">
         <div className="market-catalog-heading">
-          <div><div className="market-section-kicker">ВЫБИРАЙ СВОЁ</div><h2>Витрина Market</h2><p>Цифровые товары, игровые предложения и услуги</p></div>
-          <div className="market-catalog-count"><b>{visible.length}</b><span>товаров найдено</span></div>
+          <div className="market-catalog-title-group"><div className="market-section-kicker"><span/> NEXUS MARKETPLACE</div><h2>Маркет цифровых товаров</h2><p>Игры, ключи, пополнения и услуги от магазинов сообщества</p></div>
+          <div className="market-catalog-count"><b>{visible.length}</b><span>объявлений найдено</span></div>
         </div>
         <div className="market-filter-panel">
           <div className="market-cats" role="group" aria-label="Категории товаров">
@@ -3233,6 +3233,7 @@ export default function App() {
       <section className="product-detail-page nexus-listing-modal" role="dialog" aria-modal="true" aria-labelledby="nexus-listing-title">
       <button type="button" className="nexus-listing-modal-close" aria-label="Закрыть объявление" onClick={() => { setSelectedProduct(null); if (tab === 'product') setTab('shop'); }}><X size={18}/></button>
       <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''}`}>
+        <div className="nexus-listing-left-column">
         {selectedProduct.image_url && !detailImageFailed && <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
           <img
             src={imageSrc(selectedProduct.image_url)}
@@ -3242,7 +3243,34 @@ export default function App() {
             onError={() => setDetailImageFailed(true)}
           />
         </div>}
-        <div className="product-detail-main">
+      {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
+      {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
+      {[
+        ['Условия покупки', selectedProduct.purchase_conditions],
+        ['Способ получения товара', selectedProduct.delivery_method_details],
+        ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
+        ['Гарантии продавца', selectedProduct.seller_guarantees],
+        ['Правила возврата', selectedProduct.return_policy],
+        ['Дополнительные инструкции', selectedProduct.additional_instructions],
+      ].some(([, value]) => typeof value === 'string' && value.trim()) && <section className="product-detail-description product-detail-seller-info">
+        <div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ВАЖНЫЕ УСЛОВИЯ</small><h2>Информация от продавца</h2></div></div>
+        <div className="product-detail-info-grid">
+          {[
+            ['Условия покупки', selectedProduct.purchase_conditions],
+            ['Способ получения товара', selectedProduct.delivery_method_details],
+            ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
+            ['Гарантии продавца', selectedProduct.seller_guarantees],
+            ['Правила возврата', selectedProduct.return_policy],
+            ['Дополнительные инструкции', selectedProduct.additional_instructions],
+          ].filter(([, value]) => typeof value === 'string' && value.trim()).map(([label, value]) => <section className="product-detail-info-item" key={String(label)}><h3>{label}</h3><p>{String(value).trim()}</p></section>)}
+        </div>
+      </section>}
+      <div className="product-detail-meta product-detail-meta-bottom"><span>Категория: {selectedProduct.category === 'gaming' ? 'Игровые' : selectedProduct.category === 'services' ? 'Услуги' : 'Цифровые товары'}</span><span>Валюта: {selectedProduct.currency}</span></div>
+
+        </div>
+        <div className="nexus-listing-right-column">
+          <div className="nexus-listing-purchase-heading"><small>NEXUS MARKETPLACE</small><span>ОБЪЯВЛЕНИЕ ПРОДАВЦА</span></div>
+          <div className="product-detail-main">
           <div className="product-detail-kicker-row">
             <div className="product-detail-kicker">{selectedProduct.category === 'gaming' ? 'ИГРОВОЙ ТОВАР' : selectedProduct.category === 'services' ? 'УСЛУГА' : 'ЦИФРОВОЙ ТОВАР'}</div>
             <span className={`product-detail-delivery-chip ${selectedProduct.delivery_type === 'automatic' ? 'auto' : ''}`}>
@@ -3320,31 +3348,9 @@ export default function App() {
               <button type="button" className="nexus-listing-chat-open" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={15}/>{productChatLoading ? 'Открываем чат…' : 'Открыть чат с продавцом'}</button>
             </div>}
           </section>}
+          </div>
         </div>
       </div>
-      {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
-      {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
-      {[
-        ['Условия покупки', selectedProduct.purchase_conditions],
-        ['Способ получения товара', selectedProduct.delivery_method_details],
-        ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
-        ['Гарантии продавца', selectedProduct.seller_guarantees],
-        ['Правила возврата', selectedProduct.return_policy],
-        ['Дополнительные инструкции', selectedProduct.additional_instructions],
-      ].some(([, value]) => typeof value === 'string' && value.trim()) && <section className="product-detail-description product-detail-seller-info">
-        <div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ВАЖНЫЕ УСЛОВИЯ</small><h2>Информация от продавца</h2></div></div>
-        <div className="product-detail-info-grid">
-          {[
-            ['Условия покупки', selectedProduct.purchase_conditions],
-            ['Способ получения товара', selectedProduct.delivery_method_details],
-            ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
-            ['Гарантии продавца', selectedProduct.seller_guarantees],
-            ['Правила возврата', selectedProduct.return_policy],
-            ['Дополнительные инструкции', selectedProduct.additional_instructions],
-          ].filter(([, value]) => typeof value === 'string' && value.trim()).map(([label, value]) => <section className="product-detail-info-item" key={String(label)}><h3>{label}</h3><p>{String(value).trim()}</p></section>)}
-        </div>
-      </section>}
-      <div className="product-detail-meta product-detail-meta-bottom"><span>Категория: {selectedProduct.category === 'gaming' ? 'Игровые' : selectedProduct.category === 'services' ? 'Услуги' : 'Цифровые товары'}</span><span>Валюта: {selectedProduct.currency}</span></div>
       {pageMessage && <p className="notice">{pageMessage}</p>}
       </section>
     </div>}
