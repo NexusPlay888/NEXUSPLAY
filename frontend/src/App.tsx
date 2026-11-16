@@ -3234,7 +3234,7 @@ export default function App() {
       <button type="button" className="nexus-listing-modal-close" aria-label="Закрыть объявление" onClick={() => { setSelectedProduct(null); if (tab === 'product') setTab('shop'); }}><X size={18}/></button>
       <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''}`}>
         <div className="nexus-listing-left-column">
-        {selectedProduct.image_url && !detailImageFailed && <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
+        {selectedProduct.image_url && !detailImageFailed ? <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
           <img
             src={imageSrc(selectedProduct.image_url)}
             alt={selectedProduct.title}
@@ -3242,6 +3242,10 @@ export default function App() {
             onLoad={e => { if (imageLooksLikeEmptyCover(e.currentTarget)) setDetailImageFailed(true); }}
             onError={() => setDetailImageFailed(true)}
           />
+        </div> : <div className="nexus-listing-cover-fallback" aria-label="Обложка товара не загружена">
+          <span className="nexus-listing-cover-icon">{selectedProduct.category === 'gaming' ? <Gamepad2 size={42}/> : selectedProduct.category === 'services' ? <Zap size={42}/> : <Gift size={42}/>}</span>
+          <b>{selectedProduct.title}</b>
+          <small>NEXUS MARKETPLACE</small>
         </div>}
       {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
       {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
