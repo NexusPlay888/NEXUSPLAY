@@ -1935,3 +1935,145 @@ html[data-nexus-theme="dark"] .nexus-deal-chat-message.mine {border-color:#285b9
   .nexus-listing-left-column .nexus-product-detail-facts,
   .nexus-listing-left-column .product-detail-info-grid {grid-template-columns:1fr!important}
 }
+
+
+/* LIGHT THEME HEADER + RESTORED YELLOW AUTO-DELIVERY SWITCH */
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header {
+  background:transparent!important;
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%)!important;
+  border:1px solid #d7e5f1!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 28px rgba(36,76,117,.10),inset 0 1px 0 #fff!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-brand-copy b {
+  color:#244765!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-brand-copy b span {
+  color:#267eb9!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-brand-mark {
+  border-color:#d6e5f1!important;
+  background:#fff!important;
+  box-shadow:0 3px 10px rgba(35,82,128,.08)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-top-nav button {
+  border-color:transparent!important;
+  background:transparent!important;
+  color:#486581!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-top-nav button:hover {
+  border-color:#dce9f4!important;
+  background:#f1f7fc!important;
+  color:#1d527d!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-top-nav button.active {
+  border-color:#b8d8f3!important;
+  background:#e8f4ff!important;
+  color:#217bc0!important;
+  box-shadow:inset 0 -2px #368de0!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-meta {
+  border-color:#dce8f2!important;
+  color:#7890a7!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-meta > span:first-child {
+  color:#597994!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-actions button,
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-cart-button,
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-profile-button {
+  border:1px solid #d5e4ef!important;
+  background:#fff!important;
+  color:#426682!important;
+  box-shadow:0 3px 10px rgba(38,77,113,.07)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-actions button:hover,
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-cart-button:hover,
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-profile-button:hover {
+  border-color:#a9cdea!important;
+  background:#f0f7fd!important;
+  color:#1479bd!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-theme-toggle {
+  background:#fff!important;
+  color:#52718d!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-search,
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-icon-button {
+  background:#f6faff!important;
+  color:#386c95!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-icon-button.active {
+  border-color:#afd2f0!important;
+  background:#e8f4ff!important;
+  color:#167ec0!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-actions button i {
+  border-color:#fff!important;
+  background:#7293b0!important;
+  color:#fff!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-cart-button i {
+  border-color:#fff!important;
+  background:#2688d1!important;
+  color:#fff!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-profile-button {
+  overflow:hidden!important;
+  background:#edf5fc!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-profile-button img {
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+
+/* The Auto-delivery switch keeps its warm yellow identity in the light palette. */
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter {
+  border-color:#e8d8a8!important;
+  background:#fffdf6!important;
+  color:#455d73!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter > svg {
+  color:#e5a900!important;
+  fill:rgba(244,185,38,.10)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter:hover {
+  border-color:#e8c96c!important;
+  background:#fff9e8!important;
+  color:#304d69!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter .filter-toggle {
+  border:1px solid #c6d2dc!important;
+  background:#dce5ed!important;
+  box-shadow:inset 0 1px 2px rgba(38,60,82,.10)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter .filter-toggle::after {
+  background:#fff!important;
+  box-shadow:0 1px 3px rgba(25,51,75,.22)!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter.active {
+  border-color:#e8ca73!important;
+  background:#fff7df!important;
+  color:#5c4a1c!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter.active .filter-toggle {
+  border-color:#e6b83a!important;
+  background:#f6c84c!important;
+}
+html[data-nexus-theme="light"] .app-redesign.page-shop .market-auto-filter.active .filter-toggle::after {
+  background:#fff!important;
+  box-shadow:0 1px 4px rgba(116,77,0,.22)!important;
+}
+
+/* On small screens, the light header stays a single coherent surface. */
+@media (max-width:850px) {
+  html[data-nexus-theme="light"] .app-redesign.page-shop .market-header-main {
+    border-radius:13px!important;
+  }
+}
