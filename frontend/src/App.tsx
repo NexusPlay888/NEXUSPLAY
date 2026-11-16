@@ -419,6 +419,7 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
             preload="auto"
             poster={activeGame.image}
             aria-label={activeGame.title + ' — игровой трейлер'}
+            onError={event => { event.currentTarget.style.display = 'none'; }}
           >
             <source src={activeGame.videoSrc} type="video/mp4" />
           </video>
