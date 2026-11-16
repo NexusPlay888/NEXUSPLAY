@@ -352,7 +352,7 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
   onChooseGame: (category: string, query?: string) => void;
   onOpenSteam: () => void;
 }) {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [steamMedia, setSteamMedia] = useState<Record<string, {
     image?: string; background?: string; video?: string; video_type?: string; poster?: string;
