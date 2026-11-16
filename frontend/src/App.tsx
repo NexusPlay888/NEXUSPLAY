@@ -4,7 +4,7 @@ import './nexus-marketplace-enhancements.css';
 import {
   Search, ShoppingCart, Gamepad2, Gift, Zap, UserRound, Sparkles, MessageCircle, Send, ArrowLeft,
   Plus, Minus, ArrowRight, Store, ShieldCheck, CheckCircle2, XCircle,
-  Monitor, BadgeCheck, PackageCheck, SlidersHorizontal, ChevronRight,
+  Monitor, BadgeCheck, PackageCheck, SlidersHorizontal, ChevronRight, ChevronDown,
   ShoppingBag, Clock3, Heart, Bell, Star, RefreshCw,
   Pencil, Trash2, ImagePlus, ImageOff, Eye, EyeOff, FileText, ClipboardList, X,
   Trophy, Users, Ticket, UserPlus, Globe2, Coins, Headset,
@@ -410,6 +410,8 @@ export default function App() {
   const [promoQuote, setPromoQuote] = useState<PromoQuoteView | null>(null);
   const [promoQuoteBusy, setPromoQuoteBusy] = useState(false);
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [supportTopic, setSupportTopic] = useState<'buyers' | 'sellers' | 'deals' | 'account' | null>(null);
   const [favorites, setFavorites] = useState<Product[]>([]);
   const [favoriteKeys, setFavoriteKeys] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationView[]>([]);
@@ -2627,7 +2629,7 @@ export default function App() {
           <button className={tab === 'shop' && shopSection === 'market' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('market'); setSteamPanelOpen(false); window.setTimeout(() => scrollToLandingSection('market-catalog'), 80); }}><span>Маркет</span></button>
           <button className={tab === 'shop' && shopSection === 'steam' ? 'active' : ''} onClick={() => { setTab('shop'); setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); window.setTimeout(() => scrollToLandingSection('steam-topup-form'), 100); }}><span>Пополнение Steam</span></button>
           <button className={tab === 'shop' && shopSection === 'sellers' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('sellers'); setSteamPanelOpen(false); window.setTimeout(() => scrollToLandingSection('seller-ranking'), 80); }}><span>Продавцы</span></button>
-          <button className={tab === 'messages' ? 'active' : ''} onClick={() => setTab('messages')}><span>Поддержка</span></button>
+          <button className={tab === 'support' ? 'active' : ''} onClick={() => { setSupportTopic(null); setTab('support'); setAccountMenuOpen(false); }}><span>Поддержка</span></button>
         </nav>
         <div className="market-header-actions">
           <button type="button" className="market-theme-toggle" onClick={() => setVisualTheme(resolvedTheme === 'dark' ? 'light' : 'dark')} aria-label={resolvedTheme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'} title={resolvedTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}>{resolvedTheme === 'dark' ? '☀' : '☾'}</button>
@@ -2641,7 +2643,21 @@ export default function App() {
           <button className="market-cart-button" onClick={() => setTab('cart')} aria-label="Корзина">
             <ShoppingCart size={18} /><span>Корзина</span>{count > 0 && <i>{count}</i>}
           </button>
-          <button className={`market-profile-button ${tab === 'profile' ? 'active' : ''}`} onClick={() => setTab('profile')} aria-label="Профиль">{currentUser?.avatar_url ? <img src={imageSrc(currentUser.avatar_url)} alt=""/> : <UserRound size={18} />}</button>
+          <div className={`market-account-menu ${accountMenuOpen ? 'is-open' : ''}`} onBlur={event => { const next = event.relatedTarget as Node | null; if (!next || !event.currentTarget.contains(next)) setAccountMenuOpen(false); }}>
+            <button className={`market-profile-button ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setAccountMenuOpen(false); setTab('profile'); }} aria-label="Профиль">{currentUser?.avatar_url ? <img src={imageSrc(currentUser.avatar_url)} alt=""/> : <UserRound size={18} />}</button>
+            <button type="button" className="market-account-menu-toggle" onClick={() => setAccountMenuOpen(open => !open)} aria-label="Открыть разделы аккаунта" aria-expanded={accountMenuOpen}><ChevronDown size={15}/></button>
+            {accountMenuOpen && <div className="market-account-dropdown" role="menu" aria-label="Разделы аккаунта">
+              <div className="market-account-dropdown-heading"><small>ЛИЧНЫЙ КАБИНЕТ</small><b>{currentUser?.public_nickname || currentUser?.first_name || 'Аккаунт NEXUS'}</b></div>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('profile'); }}><UserRound size={16}/>Профиль</button>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('orders'); }}><PackageCheck size={16}/>Мои сделки{myDeals.length > 0 && <i>{myDeals.length > 99 ? '99+' : myDeals.length}</i>}</button>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('messages'); }}><MessageCircle size={16}/>Сообщения{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0) > 0 && <i>{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0)}</i>}</button>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('favorites'); }}><Heart size={16}/>Избранное{favorites.length > 0 && <i>{favorites.length > 99 ? '99+' : favorites.length}</i>}</button>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('notifications'); }}><Bell size={16}/>Уведомления{notifications.filter(item => !item.read_at).length > 0 && <i>{notifications.filter(item => !item.read_at).length}</i>}</button>
+              {currentUser?.seller?.status === 'approved' && <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('seller'); }}><Store size={16}/>Кабинет продавца</button>}
+              <div className="market-account-dropdown-divider"/>
+              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setSupportTopic(null); setTab('support'); }}><Headset size={16}/>Центр поддержки</button>
+            </div>}
+          </div>
         </div>
       </div>
       <div className="market-header-meta">
@@ -3079,6 +3095,26 @@ export default function App() {
       {pageMessage && <p className="notice">{pageMessage}</p>}
     </section>}
 
+    {tab === 'support' && <section className="cartpage nexus-support-page">
+      <div className="nexus-support-heading"><small>ЦЕНТР ПОМОЩИ NEXUSPLAY</small><h2>{supportTopic ? ({buyers:'Помощь покупателям',sellers:'Помощь продавцам',deals:'Безопасные сделки',account:'Аккаунт и безопасность'} as Record<string,string>)[supportTopic] : 'Чем можем помочь?'}</h2><p>Выбери нужный раздел — здесь собраны ответы и быстрые переходы к функциям NEXUSPLAY.</p></div>
+      {supportTopic === null ? <div className="nexus-support-grid">
+        <button type="button" className="nexus-support-card" onClick={() => setSupportTopic('buyers')}><span className="nexus-support-card-icon"><ShoppingBag size={23}/></span><span><b>Покупателям</b><small>Покупка, получение товара и вопросы по заказам</small></span><ChevronRight size={18}/></button>
+        <button type="button" className="nexus-support-card" onClick={() => setSupportTopic('sellers')}><span className="nexus-support-card-icon"><Store size={23}/></span><span><b>Продавцам</b><small>Размещение товаров, работа с заказами и выплаты</small></span><ChevronRight size={18}/></button>
+        <button type="button" className="nexus-support-card" onClick={() => setSupportTopic('deals')}><span className="nexus-support-card-icon"><ShieldCheck size={23}/></span><span><b>Безопасные сделки</b><small>Этапы Safe Deal, подтверждение и спор</small></span><ChevronRight size={18}/></button>
+        <button type="button" className="nexus-support-card" onClick={() => setSupportTopic('account')}><span className="nexus-support-card-icon"><UserRound size={23}/></span><span><b>Аккаунт и безопасность</b><small>Профиль, уведомления и защита аккаунта</small></span><ChevronRight size={18}/></button>
+        <button type="button" className="nexus-support-card" onClick={() => setTab('messages')}><span className="nexus-support-card-icon"><MessageCircle size={23}/></span><span><b>Мои переписки</b><small>Сообщения с продавцами и покупателями</small></span><ChevronRight size={18}/></button>
+      </div> : <>
+        <button type="button" className="nexus-support-back" onClick={() => setSupportTopic(null)}><ArrowLeft size={15}/> Все разделы</button>
+        <article className="nexus-support-article">
+          {supportTopic === 'buyers' && <><h3>Как купить товар</h3><ol><li>Выбери товар в маркете и внимательно прочитай описание и условия.</li><li>Создай Safe Deal. Она появится в разделе «Мои сделки».</li><li>После подтверждения оплаты продавец передаст товар. Проверь его и подтверди получение.</li></ol><p>Не передавай продавцу пароль от своего аккаунта. Для получения цифрового товара используй защищённый чат сделки.</p><button type="button" className="admin-submit" onClick={() => setTab('orders')}>Открыть мои сделки <ChevronRight size={15}/></button></>}
+          {supportTopic === 'sellers' && <><h3>Работа продавца</h3><ol><li>Создай магазин и размести объявление с точным описанием, условиями и остатком.</li><li>Новые Safe Deal появятся в разделе «Мои сделки».</li><li>После подтверждения оплаты передай товар покупателю через чат сделки и отметь передачу.</li></ol><p>Не отмечай передачу до фактической отправки товара. Статус сделки обновляется для обеих сторон.</p><div className="profile-actions"><button type="button" className="admin-submit" onClick={() => setTab('seller')}>Кабинет продавца <ChevronRight size={15}/></button><button type="button" className="admin-toggle" onClick={() => setTab('orders')}>Мои сделки</button></div></>}
+          {supportTopic === 'deals' && <><h3>Этапы Safe Deal</h3><div className="nexus-support-status-list"><p><b>Ожидает оплаты</b><span>Сделка создана, подтверждение платежа ещё не получено.</span></p><p><b>Оплачена</b><span>Оплата подтверждена. Продавец может передавать товар.</span></p><p><b>Передана</b><span>Продавец отметил передачу. Покупателю нужно проверить товар.</span></p><p><b>Завершена</b><span>Покупатель подтвердил получение.</span></p><p><b>Спор / Возврат</b><span>Сделка на рассмотрении или средства возвращены.</span></p></div><p>Обе стороны видят один и тот же этап в разделе «Мои сделки». Если возникла проблема, открой спор из карточки сделки.</p><button type="button" className="admin-submit" onClick={() => setTab('orders')}>Перейти к моим сделкам <ChevronRight size={15}/></button></>}
+          {supportTopic === 'account' && <><h3>Безопасность аккаунта</h3><ul><li>Не передавай другим людям пароль и коды подтверждения NEXUS ID.</li><li>Проверяй уведомления о входах, сделках и изменениях статуса.</li><li>Для общения по покупке используй переписку, привязанную к товару или Safe Deal.</li></ul><div className="profile-actions"><button type="button" className="admin-submit" onClick={() => setTab('profile')}>Открыть профиль <ChevronRight size={15}/></button><button type="button" className="admin-toggle" onClick={() => setTab('notifications')}>Уведомления</button></div></>}
+        </article>
+      </>}
+      {pageMessage && <p className="notice">{pageMessage}</p>}
+    </section>}
+
     {tab === 'messages' && <section className="cartpage nexus-messages-page">
       <div className="messages-page-heading"><div><small>ЛИЧНЫЕ ПЕРЕПИСКИ</small><h2>Сообщения</h2><p className="muted">Задавай вопросы о товаре до оформления покупки.</p></div><button className="admin-toggle" onClick={() => void refreshProductConversations()}><RefreshCw size={14}/> Обновить</button></div>
       {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы открыть переписки.</p> : <div className={`nexus-chat-layout ${activeConversationId ? 'has-active-chat' : ''}`}>
@@ -3145,6 +3181,14 @@ export default function App() {
       {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="admin-products">{myDeals.map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
         <div className="status-line"><div><small>СДЕЛКА #{deal.id}</small><h3>{money(deal.amount_minor, deal.currency)}</h3></div><span className={`status-pill status-${deal.status}`}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</span></div>
         <p className="muted">{deal.buyer_telegram_id === currentUser?.telegram_id ? 'Ты покупатель' : 'Ты продавец'} · {deal.product_title ? `Товар: ${deal.product_title} · ` : ''}{new Date(deal.created_at).toLocaleString('ru-RU')}</p>
+        <div className="nexus-deal-progress" aria-label="Этапы безопасной сделки">
+          {[
+            {label:'Оплата принята',done:['paid','delivered','completed'].includes(deal.status)},
+            {label:'Передача товара',done:['delivered','completed'].includes(deal.status)},
+            {label:'Проверка покупателем',done:deal.status === 'completed'},
+            {label:'Сделка завершена',done:deal.status === 'completed'},
+          ].map((step,index)=><div key={step.label} className={"nexus-deal-progress-step "+(step.done?"is-done":"")+(!step.done && index === (deal.status==='awaiting_payment'?0:deal.status==='paid'?1:deal.status==='delivered'?2:-1)?" is-current":"")}><span>{step.done?<CheckCircle2 size={14}/>:index+1}</span><b>{step.label}</b></div>)}
+        </div>
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'held_24h' && deal.payout_available_at && <div className="nexus-payout-status held"><ShieldCheck size={17}/><span><b>Автоматическая задержка вывода — 24 часа</b><small>Для всех продавцов. Средства станут доступны к выплате {new Date(deal.payout_available_at).toLocaleString('ru-RU')}.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'available_for_payout' && <div className="nexus-payout-status ready"><BadgeCheck size={17}/><span><b>24-часовой период удержания завершён</b><small>Сумма допущена к выплате. Фактическое перечисление станет доступно после подключения платёжного провайдера.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.payout_state === 'frozen_account' && <div className="nexus-payout-status frozen"><XCircle size={17}/><span><b>Вывод временно ограничен</b><small>На аккаунте действует дополнительное финансовое ограничение администрации.</small></span></div>}
@@ -3485,7 +3529,7 @@ export default function App() {
 
     <footer className="bottom">
       {[
-        ['shop', Sparkles, 'Магазин'], ['orders', Gamepad2, 'Заказы'], ['messages', MessageCircle, 'Сообщения'],
+        ['shop', Sparkles, 'Магазин'], ['orders', Gamepad2, 'Мои сделки'], ['messages', MessageCircle, 'Сообщения'],
         ['seller', Store, 'Продавцу'], ['profile', UserRound, 'Профиль'], ['cart', ShoppingCart, 'Корзина'],
       ].map(([id, Icon, label]: any) => <button className={tab === id || (tab === 'public-profile' && id === 'messages') ? 'selected' : ''} onClick={() => { setTab(id); if (id === 'shop') { setShopSection('home'); setSteamPanelOpen(false); } setPageMessage(''); }} key={id}><span className="nexus-nav-icon-wrap"><Icon size={19} />{id === 'messages' && productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>0 && <i className="nexus-nav-unread">{productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>99?'99+':productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)}</i>}</span><span>{label}</span></button>)}
       {isAdmin && <button className={tab === 'admin' ? 'selected' : ''} onClick={() => { setTab('admin'); setPageMessage(''); }}><ShieldCheck size={19} /><span>Модерация</span></button>}
