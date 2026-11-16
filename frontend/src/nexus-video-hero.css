@@ -381,7 +381,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-t
   min-height: 100% !important;
   border: 0 !important;
   transform: translate(-50%, -50%) !important;
-  pointer-events: auto !important;
+  pointer-events: none !important;
 }
 
 html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-copy {
@@ -548,4 +548,11 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-t
     width: max(100cqw, 177.78cqh) !important;
     height: max(56.25cqw, 100cqh) !important;
   }
+}
+
+
+/* Prevent YouTube overlay controls from appearing on hover; playback remains muted and looped. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-trailer-frame {
+  pointer-events: none !important;
+  user-select: none !important;
 }
