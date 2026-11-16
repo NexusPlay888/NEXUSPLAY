@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import './product-chat.css';
 import './nexus-marketplace-enhancements.css';
+import './nexus-video-hero.css';
 import {
   Search, ShoppingCart, Gamepad2, Gift, Zap, UserRound, Sparkles, MessageCircle, Send, ArrowLeft,
   Plus, Minus, ArrowRight, Store, ShieldCheck, CheckCircle2, XCircle,
@@ -138,7 +139,7 @@ type ExperienceView = {
   level_badges?: Array<{level:number;color:string;title:string;icon:string}>;
   completed_purchases: number; completed_sales: number; reviews_written: number;
   achievements: Array<{id:string;title:string;description:string}>;
-  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string}>;
+  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string; verified_purchase?:boolean}>;
 };
 type SellerAnalyticsView = {
   period_days:number; products_count:number; active_products_count:number; completed_sales:number;
@@ -306,12 +307,93 @@ const catalogSearchAliases: Record<string, string[]> = {
   misc: ['misc', 'прочее', 'разное', 'другое'],
 };
 const landingGames = [
-  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: '/nexus-home-games/cs2.webp' },
-  { id: 'dota2', title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: '/nexus-home-games/dota2.webp' },
-  { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: '/nexus-home-games/pubg.webp' },
-  { id: 'rust', title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: '/nexus-home-games/rust.webp' },
-  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: '/nexus-home-games/roblox.webp' },
+  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: '/nexus-home-games/cs2.webp', trailerId: 'nSE38xjMLqE' },
+  { id: 'dota2', title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: '/nexus-home-games/dota2.webp', trailerId: 'v4hMlDNKCx0' },
+  { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: '/nexus-home-games/pubg.webp', trailerId: 'JrfHd2El-jA' },
+  { id: 'rust', title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: '/nexus-home-games/rust.webp', trailerId: 'ynUzYLpvmXs' },
+  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: '/nexus-home-games/roblox.webp', trailerId: 'eAvXhNlO-rA' },
+  { id: 'apex', title: 'Apex Legends', compact: 'APEX', subtitle: 'Аккаунты · Монеты · Предметы', query: 'Apex', image: '/nexus-home-games/apex.webp', trailerId: 'rqGzujHFcYk' },
 ];
+
+function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
+  onChooseGame: (category: string, query?: string) => void;
+  onOpenSteam: () => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const railRef = useRef<HTMLDivElement>(null);
+  const activeGame = landingGames[activeIndex] || landingGames[0];
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex(current => (current + 1) % landingGames.length);
+    }, 12500);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const scrollRail = (direction: -1 | 1) => {
+    railRef.current?.scrollBy({ left: direction * 250, behavior: 'smooth' });
+  };
+
+  return <section
+    className="market-hero-grid nexus-landing-hero nexus-trailer-hero"
+    aria-label="Игровые трейлеры NEXUSPLAY"
+    onMouseEnter={() => setIsPaused(true)}
+    onMouseLeave={() => setIsPaused(false)}
+  >
+    <div className="nexus-trailer-rail-wrap">
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Предыдущие игры" onClick={() => scrollRail(-1)}>
+        <ArrowLeft size={16} />
+      </button>
+      <div className="nexus-trailer-rail" ref={railRef}>
+        {landingGames.map((game, index) => <button
+          type="button"
+          key={game.id}
+          className={'nexus-trailer-game' + (activeIndex === index ? ' is-active' : '')}
+          onClick={() => setActiveIndex(index)}
+          aria-pressed={activeIndex === index}
+          aria-label={'Показать трейлер: ' + game.title}
+        >
+          <img src={game.image} alt="" loading="lazy" decoding="async" />
+          <span className="nexus-trailer-game-shade" aria-hidden="true" />
+          <span className="nexus-trailer-game-name">{game.compact}</span>
+        </button>)}
+      </div>
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Следующие игры" onClick={() => scrollRail(1)}>
+        <ArrowRight size={16} />
+      </button>
+    </div>
+
+    <div className="market-hero-main nexus-trailer-stage">
+      <div className="nexus-trailer-video" style={{ backgroundImage: 'url(' + activeGame.image + ')' }} aria-hidden="true">
+        <iframe
+          key={activeGame.id}
+          className="nexus-trailer-frame"
+          src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3'}
+          title={activeGame.title + ' — игровой трейлер'}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+      <div className="nexus-trailer-copy">
+        <div className="nexus-trailer-kicker"><span /> В ЦЕНТРЕ ВНИМАНИЯ · ТРЕЙЛЕР</div>
+        <h1>{activeGame.title}</h1>
+        <p>{activeGame.subtitle}. Смотри игровой трейлер и переходи к предложениям сообщества NEXUSPLAY.</p>
+        <div className="market-hero-actions nexus-trailer-actions">
+          <button className="market-primary-action" onClick={() => onChooseGame('games', activeGame.query)}>
+            Смотреть товары <ArrowRight size={16} />
+          </button>
+          <button className="market-secondary-action" onClick={onOpenSteam}>
+            <ShoppingBag size={15} /> Пополнить Steam
+          </button>
+        </div>
+      </div>
+      <div className="nexus-trailer-status">ТРЕЙЛЕР · БЕЗ ЗВУКА</div>
+      <div className="nexus-trailer-counter">{String(activeIndex + 1).padStart(2, '0')} <span>/ {String(landingGames.length).padStart(2, '0')}</span></div>
+    </div>
+  </section>;
+}
 const money = (minor: number, currency: string) =>
   new Intl.NumberFormat('ru-RU', { style: 'currency', currency }).format(minor / 100);
 const statusText = (status: SellerProfile['status']) => ({
@@ -1038,16 +1120,12 @@ export default function App() {
       try {
         const data:any = await apiRequest('/api/sellers/ranking', '');
         const items = Array.isArray(data?.items) ? data.items : [];
-        const ratedTop = await Promise.all(items.slice(0, 3).map(async (shop:any) => {
-          try {
-            const reviews:any = await apiRequest(`/api/sellers/${encodeURIComponent(shop.telegram_id)}/reviews`, '');
-            return { ...shop, rating: typeof reviews?.average_rating === 'number' ? reviews.average_rating : null, review_count: Number(reviews?.count) || 0 };
-          } catch {
-            return { ...shop, rating: null, review_count: 0 };
-          }
+        const normalized = items.map((shop:any) => ({
+          ...shop,
+          rating: typeof shop.rating === 'number' ? shop.rating : null,
+          review_count: Number(shop.review_count) || 0,
         }));
-        const rest = items.slice(3).map((shop:any) => ({ ...shop, rating: null, review_count: 0 }));
-        if (!cancelled) setSellerRanking([...ratedTop, ...rest]);
+        if (!cancelled) setSellerRanking(normalized);
       } catch {
         if (!cancelled) setSellerRanking([]);
       }
@@ -2754,21 +2832,10 @@ export default function App() {
     </div>}
 
     {tab === 'shop' && <>
-      <section className="market-hero-grid nexus-landing-hero">
-        <div className="market-hero-main">
-          <div className="market-hero-glow" />
-          <div className="market-hero-content">
-            <div className="nexus-hero-pill">Игровая платформа</div>
-            <h1>NEXUSPLAY</h1>
-            <p>Покупай игровые товары, пополняй Steam<br className="nexus-hero-desktop-break"/> и находи проверенных продавцов</p>
-            <div className="market-hero-actions">
-              <button className="market-primary-action" onClick={() => { setShopSection('market'); scrollToLandingSection('market-catalog'); }}>Перейти в маркет <ArrowRight size={16} /></button>
-              <button className="market-secondary-action" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}><ShoppingBag size={15}/> Пополнить Steam</button>
-            </div>
-          </div>
-          <div className="market-hero-art" aria-hidden="true" />
-        </div>
-      </section>
+      <NexusTrailerHero
+        onChooseGame={chooseLandingCategory}
+        onOpenSteam={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}
+      />
 
       <section className="nexus-benefits-strip" aria-label="Преимущества NEXUSPLAY">
         <div><ShieldCheck size={28}/><span><b>Проверенные продавцы</b><small>Безопасные сделки</small></span></div>
@@ -2982,7 +3049,7 @@ export default function App() {
           {marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).length ? <div className="market-products-grid">{marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).map(item => {const product={...item,source:'marketplace' as const};return <article className="market-product-card nexus-clickable-product" key={item.id} role="link" tabIndex={0} onClick={() => openProductDetail(product)}><div className="market-product-art">{item.image_url ? <img src={imageSrc(item.image_url)} alt={item.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">{item.category==='gaming'?'ИГРОВОЕ':item.category==='services'?'УСЛУГИ':'ЦИФРОВОЕ'}</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{selectedSellerProfile.shop_name}</span></div><h3>{item.title}</h3><p>{item.description || 'Описание пока не добавлено.'}</p><small className={`market-stock-label ${(item.stock_quantity ?? 0) <= 0 ? 'out' : ''}`}>{(item.stock_quantity ?? 0) > 0 ? `В наличии: ${item.stock_quantity} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(item.price_minor,item.currency)}</b></div>{!isAccountTopup(product) && <button type="button" disabled={(item.stock_quantity ?? 0)<=0 && !(cart[`marketplace-${item.id}`] || 0)} className={(cart[`marketplace-${item.id}`] || 0)>0?'in-cart':''} onClick={e=>{e.stopPropagation();toggleCartProduct(product);}}>{(cart[`marketplace-${item.id}`] || 0)>0?'✓ В корзине':(item.stock_quantity ?? 0)<=0?'Нет в наличии':'В корзину'}</button>}</div><button type="button" className="product-card-open-hint" onClick={e=>{e.stopPropagation();openProductDetail(product);}}>Подробнее <ChevronRight size={14}/></button></div></article>})}</div> : <p className="muted">У этого магазина пока нет опубликованных товаров.</p>}
         </section>
         <section className="admin-card public-store-reviews"><div className="public-store-section-heading"><div><small>ОТЗЫВЫ ПОКУПАТЕЛЕЙ</small><h2>Рейтинг и отзывы</h2></div><span>{selectedSellerProfile.review_count} всего</span></div>
-          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>Покупка подтверждена · сделка #{review.deal_id}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
+          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>{review.verified_purchase ? 'Покупка подтверждена · сделка #' + review.deal_id : 'Отзыв покупателя'}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
         </section>
       </> : <div className="admin-card"><p className="muted">Не удалось загрузить магазин.</p></div>}
       {pageMessage && <p className="notice">{pageMessage}</p>}
