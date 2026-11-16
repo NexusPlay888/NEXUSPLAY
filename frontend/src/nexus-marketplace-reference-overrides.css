@@ -1,0 +1,348 @@
+/* NEXUSPLAY Marketplace — reference-driven UI layer on top of existing data and actions. */
+:root {
+  --nx-market-bg: #070e19;
+  --nx-market-surface: #0d1727;
+  --nx-market-surface-2: #101d30;
+  --nx-market-line: rgba(122, 160, 204, .22);
+  --nx-market-muted: #91a2bb;
+  --nx-market-text: #eaf2ff;
+  --nx-market-blue: #2674f5;
+  --nx-market-cyan: #25bde9;
+}
+
+/* Listing tiles: 4-column catalogue, large cover and concise deal metadata. */
+html[data-nexus-theme] body.app-redesign.page-shop .market-products-grid,
+html[data-nexus-theme] body.app-redesign .public-store-products .market-products-grid {
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:14px!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-card {
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--nx-market-line)!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,#101d30,#0a1422)!important;
+  color:var(--nx-market-text)!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.18)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-card:hover {
+  transform:translateY(-3px)!important;
+  border-color:rgba(52,145,255,.58)!important;
+  box-shadow:0 14px 28px rgba(0,0,0,.28),0 0 0 1px rgba(42,133,245,.08)!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-art {
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1.72/1!important;
+  overflow:hidden!important;
+  background:#101a2b!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-art img {
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;transition:transform .3s ease,filter .3s ease!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-card:hover .market-product-art img {
+  transform:scale(1.035)!important;filter:saturate(1.08)!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-art::after {
+  content:""!important;position:absolute!important;inset:45% 0 0!important;
+  pointer-events:none!important;background:linear-gradient(180deg,transparent,rgba(3,8,16,.56))!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-art .market-product-category {
+  position:absolute!important;left:9px!important;top:9px!important;bottom:auto!important;z-index:4!important;
+  padding:4px 7px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:5px!important;
+  background:rgba(4,12,23,.82)!important;color:#eaf3ff!important;font-size:8px!important;
+  font-weight:900!important;letter-spacing:.04em!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-art .market-delivery-badge {
+  position:absolute!important;left:9px!important;right:auto!important;top:auto!important;bottom:9px!important;z-index:5!important;
+  padding:5px 7px!important;border:1px solid rgba(77,196,255,.23)!important;border-radius:6px!important;
+  background:rgba(3,16,31,.86)!important;color:#c9eaff!important;font-size:8px!important;font-weight:850!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-info {
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;min-height:205px!important;
+  flex-direction:column!important;gap:7px!important;padding:11px 12px 12px!important;
+  background:transparent!important;color:var(--nx-market-text)!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-seller {
+  display:flex!important;align-items:center!important;gap:6px!important;min-height:20px!important;
+  margin:0!important;color:#9eb1ca!important;font-size:9px!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-seller .nexus-store-name {
+  color:#9fcaff!important;font-size:10px!important;font-weight:850!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-info h3 {
+  display:-webkit-box!important;min-height:35px!important;margin:0!important;overflow:hidden!important;
+  -webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  color:#f1f6ff!important;font-size:12px!important;font-weight:850!important;line-height:1.42!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-info>p {
+  display:-webkit-box!important;min-height:28px!important;margin:0!important;overflow:hidden!important;
+  -webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  color:#95a7bf!important;font-size:9px!important;line-height:1.45!important;
+}
+html[data-nexus-theme] body.app-redesign .market-stock-label {
+  align-self:flex-start!important;margin:auto 0 0!important;padding:3px 7px!important;border-radius:999px!important;
+  background:rgba(37,190,140,.10)!important;border:1px solid rgba(37,190,140,.19)!important;
+  color:#7ce0bd!important;font-size:8px!important;
+}
+html[data-nexus-theme] body.app-redesign .market-stock-label.out {
+  color:#ff9c9c!important;background:rgba(241,83,83,.08)!important;border-color:rgba(241,83,83,.2)!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-footer {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  margin-top:5px!important;padding-top:9px!important;border-top:1px solid rgba(255,255,255,.09)!important;
+}
+html[data-nexus-theme] body.app-redesign .market-product-footer>div {display:grid!important;gap:3px!important}
+html[data-nexus-theme] body.app-redesign .market-product-footer small {color:#7f93ad!important;font-size:8px!important;letter-spacing:.07em!important}
+html[data-nexus-theme] body.app-redesign .market-product-footer b {color:#e7f1ff!important;font-size:16px!important;font-weight:950!important}
+html[data-nexus-theme] body.app-redesign .market-product-footer button {
+  min-height:30px!important;padding:0 10px!important;border:1px solid rgba(47,132,255,.55)!important;
+  border-radius:7px!important;background:linear-gradient(110deg,#246df0,#168ee9)!important;
+  color:#fff!important;font-size:9px!important;font-weight:850!important;
+}
+html[data-nexus-theme] body.app-redesign .product-card-open-hint {
+  align-self:flex-start!important;margin-top:6px!important;padding:0!important;border:0!important;
+  background:transparent!important;color:#8bbdff!important;font-size:9px!important;font-weight:800!important;
+}
+
+/* The listing opens as a modal above the existing catalogue — no new marketplace section. */
+.nexus-listing-modal-backdrop {
+  position:fixed!important;inset:0!important;z-index:10050!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:24px!important;overflow:auto!important;background:rgba(1,5,12,.76)!important;
+  backdrop-filter:blur(7px)!important;
+}
+.nexus-listing-modal {
+  position:relative!important;width:min(1120px,96vw)!important;max-width:1120px!important;
+  max-height:min(91vh,940px)!important;margin:0!important;padding:20px!important;overflow:auto!important;
+  border:1px solid rgba(100,153,218,.34)!important;border-radius:17px!important;
+  background:#0b1422!important;color:#eaf2ff!important;box-shadow:0 28px 100px rgba(0,0,0,.62)!important;
+}
+.nexus-listing-modal-close {
+  position:sticky!important;top:0!important;z-index:10!important;float:right!important;
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  margin:-8px -8px 2px 8px!important;border:1px solid rgba(184,208,239,.18)!important;
+  border-radius:9px!important;background:#121e30!important;color:#d9e8fb!important;cursor:pointer!important;
+}
+.nexus-listing-modal .product-detail-layout {
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;
+  align-items:start!important;gap:16px!important;clear:both!important;
+}
+.nexus-listing-modal .product-detail-media {
+  min-height:0!important;max-height:260px!important;overflow:hidden!important;
+  border:1px solid rgba(103,152,207,.22)!important;border-radius:11px!important;
+  background:#101d30!important;box-shadow:none!important;
+}
+.nexus-listing-modal .product-detail-media>img {
+  width:100%!important;height:260px!important;min-height:0!important;max-height:260px!important;object-fit:cover!important;
+}
+.nexus-listing-modal .product-detail-main {
+  position:static!important;display:flex!important;min-width:0!important;flex-direction:column!important;
+  gap:10px!important;padding:16px!important;border:1px solid rgba(108,156,212,.22)!important;
+  border-radius:12px!important;background:#101b2b!important;box-shadow:none!important;
+}
+.nexus-listing-modal .product-detail-main h1 {
+  margin:5px 0 6px!important;color:#f2f7ff!important;font-size:clamp(20px,2.1vw,27px)!important;line-height:1.22!important;
+}
+.nexus-listing-modal .product-detail-price {margin:2px 0!important;color:#8dbdff!important;font-size:27px!important;font-weight:950!important}
+.nexus-listing-modal .product-detail-stock {margin:0!important}
+.nexus-listing-modal .product-detail-seller {
+  padding:10px!important;border-radius:9px!important;border-color:rgba(117,157,205,.2)!important;background:#0b1524!important;
+}
+.nexus-listing-modal .product-detail-safe-note {
+  margin-top:2px!important;padding:9px 10px!important;border:1px solid rgba(44,179,139,.2)!important;
+  border-radius:9px!important;background:rgba(18,142,104,.07)!important;color:#9edac6!important;font-size:10px!important;line-height:1.45!important;
+}
+.nexus-listing-modal .product-detail-actions {display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:3px!important}
+.nexus-listing-modal .product-detail-buy,.nexus-listing-modal .product-detail-chat {
+  min-height:38px!important;border-radius:8px!important;font-size:10px!important;font-weight:850!important;
+}
+.nexus-listing-modal .product-detail-buy {border:1px solid #246cf3!important;background:linear-gradient(110deg,#246cf3,#168be7)!important;color:#fff!important}
+.nexus-listing-modal .product-detail-chat {border:1px solid rgba(105,163,225,.33)!important;background:#13243a!important;color:#c8e2ff!important}
+.nexus-listing-modal .product-detail-description {
+  max-width:calc(56% - 8px)!important;margin:13px 0 0!important;padding:13px!important;
+  border:1px solid rgba(107,153,207,.18)!important;border-radius:10px!important;
+  background:#0e1928!important;color:#cbd8e8!important;box-shadow:none!important;
+}
+.nexus-listing-modal .product-detail-description h2,.nexus-listing-modal .product-detail-description p {color:#dbe7f6!important}
+.nexus-listing-modal .product-detail-description p {font-size:11px!important;line-height:1.65!important}
+.nexus-listing-modal .product-detail-meta {color:#8296b0!important;font-size:9px!important}
+.nexus-listing-modal .product-detail-info-grid {grid-template-columns:1fr!important}
+.nexus-listing-modal .product-detail-info-item {border-color:rgba(107,153,207,.17)!important;background:#0a1422!important}
+
+/* Inline seller conversation uses the current /api/marketplace/products/.../conversation endpoints. */
+.nexus-listing-chat-panel {
+  display:grid!important;gap:9px!important;min-width:0!important;padding:11px!important;
+  border:1px solid rgba(91,147,211,.24)!important;border-radius:10px!important;background:#091421!important;
+}
+.nexus-listing-chat-heading {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.nexus-listing-chat-heading>div {display:grid!important;gap:3px!important}
+.nexus-listing-chat-heading small {color:#6f9ed6!important;font-size:8px!important;font-weight:900!important;letter-spacing:.08em!important}
+.nexus-listing-chat-heading b {color:#e4efff!important;font-size:12px!important}
+.nexus-listing-chat-heading>span {display:inline-flex!important;align-items:center!important;gap:5px!important;color:#8aa4c2!important;font-size:8px!important;font-weight:850!important}
+.nexus-listing-chat-heading i {width:6px!important;height:6px!important;border-radius:50%!important;background:#22c58b!important}
+.nexus-listing-chat-messages {
+  display:flex!important;max-height:190px!important;min-height:84px!important;flex-direction:column!important;gap:8px!important;
+  overflow:auto!important;padding:8px!important;border:1px solid rgba(114,151,193,.13)!important;border-radius:8px!important;background:#070f1a!important;
+}
+.nexus-listing-chat-message {
+  max-width:88%!important;padding:7px 9px!important;border:1px solid rgba(132,162,199,.14)!important;
+  border-radius:9px!important;background:#14243a!important;
+}
+.nexus-listing-chat-message.mine {align-self:flex-end!important;border-color:rgba(56,132,255,.32)!important;background:#174a9d!important}
+.nexus-listing-chat-message small {display:block!important;margin-bottom:4px!important;color:#9db5d4!important;font-size:8px!important}
+.nexus-listing-chat-message p {margin:0!important;color:#e9f2ff!important;font-size:10px!important;line-height:1.45!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.nexus-listing-chat-empty {display:grid!important;justify-items:start!important;gap:7px!important;padding:10px 2px!important;color:#a9bbd2!important}
+.nexus-listing-chat-empty>svg {color:#68aefb!important}
+.nexus-listing-chat-empty b {color:#eaf2ff!important;font-size:11px!important}
+.nexus-listing-chat-empty>span {color:#8fa4bf!important;font-size:9px!important;line-height:1.5!important}
+.nexus-listing-chat-quick {display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+.nexus-listing-chat-quick button {
+  padding:5px 7px!important;border:1px solid rgba(105,153,209,.24)!important;border-radius:999px!important;
+  background:#101e31!important;color:#a9c9ef!important;font-size:8px!important;cursor:pointer!important;
+}
+.nexus-listing-chat-open {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  min-height:33px!important;padding:0 11px!important;border:1px solid #2775f2!important;
+  border-radius:7px!important;background:#1e69df!important;color:#fff!important;font-size:9px!important;font-weight:850!important;
+}
+.nexus-listing-chat-compose {display:flex!important;gap:6px!important}
+.nexus-listing-chat-compose input {
+  flex:1 1 auto!important;min-width:0!important;min-height:35px!important;padding:0 10px!important;
+  border:1px solid rgba(119,158,205,.25)!important;border-radius:7px!important;background:#101d2d!important;
+  color:#e5f0ff!important;font-size:10px!important;
+}
+.nexus-listing-chat-compose button {
+  display:grid!important;width:36px!important;place-items:center!important;border:0!important;
+  border-radius:7px!important;background:#236ee8!important;color:#fff!important;
+}
+.nexus-listing-chat-compose button:disabled {opacity:.45!important;cursor:not-allowed!important}
+
+/* Safe Deal screen: deal selector on the left, current transaction on the right. */
+.nexus-deals-page {max-width:1260px!important}
+.nexus-deals-workspace {
+  display:grid!important;grid-template-columns:minmax(245px,.34fr) minmax(0,1fr)!important;
+  align-items:start!important;gap:15px!important;margin-top:14px!important;
+}
+.nexus-deal-list {
+  display:grid!important;gap:8px!important;padding:10px!important;border:1px solid var(--nx-market-line)!important;
+  border-radius:12px!important;background:#0a1422!important;
+}
+.nexus-deal-list-heading {display:flex!important;justify-content:space-between!important;align-items:center!important;padding:4px 3px 7px!important;color:#dceaff!important;font-size:11px!important}
+.nexus-deal-list-heading span {color:#83a6cf!important}
+.nexus-deal-list-item {
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;
+  width:100%!important;min-width:0!important;padding:9px!important;border:1px solid rgba(124,158,198,.14)!important;
+  border-radius:9px!important;background:#101c2c!important;color:#e8f2ff!important;text-align:left!important;cursor:pointer!important;
+}
+.nexus-deal-list-item.is-active {border-color:rgba(54,140,255,.65)!important;background:#112745!important;box-shadow:inset 2px 0 #368cff!important}
+.nexus-deal-list-art {
+  display:grid!important;width:38px!important;height:38px!important;place-items:center!important;overflow:hidden!important;
+  border-radius:7px!important;background:#1a2b42!important;color:#9fc9fc!important;font-size:15px!important;font-weight:900!important;
+}
+.nexus-deal-list-copy {display:grid!important;gap:3px!important;min-width:0!important}
+.nexus-deal-list-copy b {overflow:hidden!important;color:#e6f1ff!important;font-size:9px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.nexus-deal-list-copy small {color:#879db9!important;font-size:8px!important}
+.nexus-deal-list-copy .status-pill {justify-self:start!important;padding:2px 5px!important;font-size:7px!important}
+.nexus-deal-list-item>strong {color:#a9cfff!important;font-size:10px!important;white-space:nowrap!important}
+.nexus-deal-detail-panel {min-width:0!important}
+.nexus-deal-detail-panel .nexus-deal-card {
+  display:grid!important;gap:12px!important;margin:0!important;padding:17px!important;
+  border:1px solid var(--nx-market-line)!important;border-radius:12px!important;background:#0c1726!important;color:#e8f2ff!important;
+}
+.nexus-deal-detail-panel .nexus-deal-card h3 {color:#f1f7ff!important}
+.nexus-deal-progress {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding:11px!important;
+  border:1px solid rgba(104,152,209,.2)!important;border-radius:9px!important;background:#091321!important;
+}
+.nexus-deal-progress-step {display:grid!important;gap:6px!important;justify-items:center!important;min-width:0!important;color:#7890ac!important;text-align:center!important}
+.nexus-deal-progress-step>span {
+  display:grid!important;width:26px!important;height:26px!important;place-items:center!important;
+  border:1px solid rgba(123,153,187,.3)!important;border-radius:50%!important;color:#9cb1ca!important;font-size:9px!important;
+}
+.nexus-deal-progress-step>b {font-size:8px!important;line-height:1.35!important}
+.nexus-deal-progress-step.is-done {color:#73d5b0!important}
+.nexus-deal-progress-step.is-done>span {border-color:rgba(59,205,152,.5)!important;background:rgba(26,167,117,.12)!important;color:#68ddb5!important}
+.nexus-deal-progress-step.is-current {color:#9ecbff!important}
+.nexus-deal-progress-step.is-current>span {border-color:#398cff!important;background:rgba(43,117,223,.16)!important;color:#9ecbff!important}
+.nexus-deal-detail-panel .nexus-payout-status {border-radius:9px!important}
+.nexus-deal-detail-panel .profile-actions {display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+
+@media (max-width:1050px) {
+  html[data-nexus-theme] body.app-redesign.page-shop .market-products-grid,
+  html[data-nexus-theme] body.app-redesign .public-store-products .market-products-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:760px) {
+  html[data-nexus-theme] body.app-redesign.page-shop .market-products-grid,
+  html[data-nexus-theme] body.app-redesign .public-store-products .market-products-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  html[data-nexus-theme] body.app-redesign .market-product-info {min-height:188px!important;padding:9px!important}
+  html[data-nexus-theme] body.app-redesign .market-product-footer b {font-size:13px!important}
+  .nexus-listing-modal-backdrop {align-items:flex-end!important;padding:0!important}
+  .nexus-listing-modal {width:100%!important;max-width:none!important;max-height:94vh!important;padding:15px!important;border-radius:17px 17px 0 0!important}
+  .nexus-listing-modal .product-detail-layout {grid-template-columns:1fr!important}
+  .nexus-listing-modal .product-detail-media,.nexus-listing-modal .product-detail-media>img {height:190px!important;max-height:190px!important}
+  .nexus-listing-modal .product-detail-description {max-width:100%!important}
+  .nexus-deals-workspace {grid-template-columns:1fr!important}
+  .nexus-deal-list {grid-template-columns:1fr!important}
+  .nexus-deal-list-item {grid-template-columns:34px minmax(0,1fr) auto!important}
+  .nexus-deal-progress {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:420px) {
+  html[data-nexus-theme] body.app-redesign .market-product-art .market-product-category {font-size:7px!important}
+  html[data-nexus-theme] body.app-redesign .market-product-footer button {padding:0 7px!important;font-size:8px!important}
+  .nexus-listing-modal .product-detail-main {padding:11px!important}
+}
+
+
+/* Safe Deal conversation and key payload use the authenticated conversation API. */
+.nexus-deal-chat-panel {
+  display:grid!important;gap:10px!important;padding:13px!important;
+  border:1px solid rgba(94,151,213,.24)!important;border-radius:10px!important;background:#091421!important;
+}
+.nexus-deal-chat-heading {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.nexus-deal-chat-heading>div {display:grid!important;gap:3px!important}
+.nexus-deal-chat-heading small {color:#6f9ed6!important;font-size:8px!important;font-weight:900!important;letter-spacing:.08em!important}
+.nexus-deal-chat-heading b {color:#e7f0ff!important;font-size:12px!important}
+.nexus-deal-chat-empty {display:grid!important;justify-items:start!important;gap:7px!important;padding:13px!important;border:1px dashed rgba(110,158,211,.23)!important;border-radius:8px!important;background:#0b1929!important}
+.nexus-deal-chat-empty svg {color:#69b3ff!important}
+.nexus-deal-chat-empty b {color:#e7f1ff!important;font-size:11px!important}
+.nexus-deal-chat-empty span {color:#8fa4bf!important;font-size:9px!important;line-height:1.5!important}
+.nexus-deal-chat-messages {
+  display:flex!important;max-height:220px!important;min-height:90px!important;flex-direction:column!important;gap:8px!important;
+  overflow:auto!important;padding:9px!important;border:1px solid rgba(114,151,193,.13)!important;border-radius:8px!important;background:#070f1a!important;
+}
+.nexus-deal-chat-message {max-width:88%!important;padding:7px 9px!important;border:1px solid rgba(132,162,199,.14)!important;border-radius:9px!important;background:#14243a!important}
+.nexus-deal-chat-message.mine {align-self:flex-end!important;border-color:rgba(56,132,255,.32)!important;background:#174a9d!important}
+.nexus-deal-chat-message small {display:block!important;margin-bottom:4px!important;color:#9db5d4!important;font-size:8px!important}
+.nexus-deal-chat-message p {margin:0!important;color:#e9f2ff!important;font-size:10px!important;line-height:1.45!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.nexus-deal-chat-compose {display:flex!important;gap:6px!important}
+.nexus-deal-chat-compose input {
+  flex:1 1 auto!important;min-width:0!important;min-height:36px!important;padding:0 10px!important;
+  border:1px solid rgba(119,158,205,.25)!important;border-radius:7px!important;background:#101d2d!important;color:#e5f0ff!important;font-size:10px!important;
+}
+.nexus-deal-chat-compose button {display:grid!important;width:38px!important;place-items:center!important;border:0!important;border-radius:7px!important;background:#236ee8!important;color:#fff!important}
+.nexus-deal-chat-compose button:disabled {opacity:.45!important;cursor:not-allowed!important}
+.nexus-deal-delivery-data {
+  display:grid!important;gap:8px!important;padding:10px!important;border:1px solid rgba(56,197,144,.32)!important;
+  border-radius:9px!important;background:rgba(15,122,91,.10)!important;
+}
+.nexus-deal-delivery-data>div {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.nexus-deal-delivery-data>div>b {display:inline-flex!important;align-items:center!important;gap:6px!important;color:#8fe0c2!important;font-size:10px!important}
+.nexus-deal-delivery-data pre {
+  max-height:180px!important;margin:0!important;padding:10px!important;overflow:auto!important;
+  border:1px solid rgba(83,169,138,.2)!important;border-radius:7px!important;background:#06140f!important;
+  color:#c5f5df!important;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+.nexus-deal-list-art img {width:100%!important;height:100%!important;object-fit:cover!important}
+
+/* Listings without an uploaded image use the full panel width, not an empty cover column. */
+.nexus-listing-modal .product-detail-layout.no-cover {grid-template-columns:1fr!important}
