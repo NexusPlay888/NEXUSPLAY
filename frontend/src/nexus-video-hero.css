@@ -556,3 +556,20 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-trailer-hero .nexus-t
   pointer-events: none !important;
   user-select: none !important;
 }
+
+
+/* Steam-hosted native previews: autoplay muted, looped and without controls. */
+.app-redesign.page-shop .nexus-trailer-native-video {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  background: #07111c !important;
+}
