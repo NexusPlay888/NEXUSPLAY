@@ -3101,7 +3101,7 @@ export default function App() {
             </div>
           </article>)}
         </section>
-      </section>}
+      </section>
     </>}
 
     {tab === 'seller' && <section className="panel-page">
@@ -3352,7 +3352,7 @@ export default function App() {
               </div>
               <button type="button" className="nexus-listing-chat-open" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={15}/>{productChatLoading ? 'Открываем чат…' : 'Открыть чат с продавцом'}</button>
             </div>}
-          </section>
+          </section>}
           </div>
         </div>
       </div>
