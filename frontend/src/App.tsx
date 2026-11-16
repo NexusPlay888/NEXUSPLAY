@@ -331,7 +331,6 @@ const landingGames = [
   { id: 'detroit', title: 'Detroit: Become Human', compact: 'DETROIT', subtitle: 'Интерактивная история · Андроиды', query: 'Detroit Become Human', image: 'https://img.youtube.com/vi/XnM8DOqO4DM/hqdefault.jpg', trailerId: 'XnM8DOqO4DM' },
   { id: 'gta-v-enhanced', title: 'Grand Theft Auto V Enhanced', compact: 'GTA V', subtitle: 'Enhanced · Улучшенная версия для PC', query: 'Grand Theft Auto V Enhanced', image: 'https://img.youtube.com/vi/dtJj0So2yq4/hqdefault.jpg', trailerId: 'dtJj0So2yq4' },
   { id: 'spider-man-remastered', title: 'Marvel’s Spider-Man Remastered', compact: 'SPIDER-MAN', subtitle: 'Marvel · Ремастер для PC', query: 'Spider-Man Remastered', image: 'https://img.youtube.com/vi/1E051WtpyWg/hqdefault.jpg', trailerId: '1E051WtpyWg' },
-  { id: 'wolfenstein', title: 'Wolfenstein: The New Order', compact: 'WOLFENSTEIN', subtitle: 'Альтернативная история · FPS', query: 'Wolfenstein The New Order', image: 'https://img.youtube.com/vi/lkJErwqI-2A/hqdefault.jpg', trailerId: 'lkJErwqI-2A' },
 ];
 function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
   onChooseGame: (category: string, query?: string) => void;
