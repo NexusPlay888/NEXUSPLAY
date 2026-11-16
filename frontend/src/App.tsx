@@ -305,13 +305,186 @@ const catalogSearchAliases: Record<string, string[]> = {
   dlc: ['dlc', 'дополнен', 'expansion'],
   misc: ['misc', 'прочее', 'разное', 'другое'],
 };
-const landingGames = [
-  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: '/nexus-home-games/cs2.webp' },
-  { id: 'dota2', title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: '/nexus-home-games/dota2.webp' },
-  { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: '/nexus-home-games/pubg.webp' },
-  { id: 'rust', title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: '/nexus-home-games/rust.webp' },
-  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: '/nexus-home-games/roblox.webp' },
+type LandingGame = { id: string; title: string; compact: string; subtitle: string; query: string; image: string; trailerId?: string; steamAppId?: number };
+const landingGames: LandingGame[] = [
+  // Curated mixed order — deliberately different from the reference video
+  { id: 'gta-vi', title: 'Grand Theft Auto VI', compact: 'GTA VI', subtitle: 'Открытый мир · Криминальный экшен', query: 'Grand Theft Auto VI', image: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg?akim=1&imdensity=1&imwidth=3840', trailerId: 'rz1B4B2yBZY' },
+  { id: 'cs2', steamAppId: 730, title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg', trailerId: 'nSE38xjMLqE' },
+  { id: 'phantom-blade-zero', steamAppId: 4115450, title: 'Phantom Blade Zero', compact: 'PHANTOM BLADE', subtitle: 'Kungfupunk · Экшен-RPG', query: 'Phantom Blade Zero', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/header.jpg', trailerId: 'qgJBFa952mY' },
+  { id: 'dota2', steamAppId: 570, title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg', trailerId: 'v4hMlDNKCx0' },
+  { id: 'doom-dark-ages', steamAppId: 3017860, title: 'DOOM: The Dark Ages', compact: 'DOOM', subtitle: 'Мрачный фэнтези-шутер', query: 'DOOM The Dark Ages', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3017860/header.jpg', trailerId: 'xuygn_cq0qE' },
+  { id: 'hogwarts-legacy', steamAppId: 990080, title: 'Hogwarts Legacy', compact: 'HOGWARTS', subtitle: 'Магия · Приключение', query: 'Hogwarts Legacy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg', trailerId: '6H9ONlVdLhs' },
+  { id: 'pubg', steamAppId: 578080, title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg', trailerId: 'JrfHd2El-jA' },
+  { id: 'kingdom-come', steamAppId: 1771300, title: 'Kingdom Come: Deliverance II', compact: 'KINGDOM COME', subtitle: 'Средневековая RPG', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg', trailerId: '7ynJN-HejlY' },
+  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: 'https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp', trailerId: 'eAvXhNlO-rA' },
+  { id: 'metro-exodus', steamAppId: 412020, title: 'Metro Exodus', compact: 'METRO', subtitle: 'Gold Edition · Постапокалипсис', query: 'Metro Exodus', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412020/header.jpg', trailerId: 'iBbxW7oD98g' },
+  { id: 'apex', steamAppId: 1172470, title: 'Apex Legends', compact: 'APEX', subtitle: 'Аккаунты · Монеты · Предметы', query: 'Apex', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg', trailerId: 'rqGzujHFcYk' },
+  { id: 'gta-v-enhanced', steamAppId: 3240220, title: 'Grand Theft Auto V Enhanced', compact: 'GTA V', subtitle: 'Enhanced · Улучшенная версия для PC', query: 'Grand Theft Auto V Enhanced', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg', trailerId: 'dtJj0So2yq4' },
+  { id: 'skyrim', steamAppId: 489830, title: 'The Elder Scrolls V: Skyrim', compact: 'SKYRIM', subtitle: 'Anniversary Edition · Фэнтези-RPG', query: 'Skyrim', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg', trailerId: 'fIntv_QfQjU' },
+  { id: 'rust', steamAppId: 252490, title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg', trailerId: 'ynUzYLpvmXs' },
+  { id: 'spider-man-remastered', steamAppId: 1817070, title: 'Marvel’s Spider-Man Remastered', compact: 'SPIDER-MAN', subtitle: 'Marvel · Ремастер для PC', query: 'Spider-Man Remastered', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg', trailerId: '1E051WtpyWg' },
+  { id: 'bodycam', steamAppId: 2406770, title: 'Bodycam', compact: 'BODYCAM', subtitle: 'Тактический FPS · Locked & Loaded', query: 'Bodycam', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2406770/header.jpg', trailerId: 'AQ3DPo2fvSc' },
+  { id: 'death-stranding', steamAppId: 1850570, title: 'Death Stranding Director’s Cut', compact: 'DEATH STRANDING', subtitle: 'Director’s Cut · Приключение', query: 'Death Stranding', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg', trailerId: '9sHd62brMtc' },
+  { id: 'fallout-76', steamAppId: 1151340, title: 'Fallout 76', compact: 'FALLOUT 76', subtitle: 'Burning Springs · Постапокалипсис', query: 'Fallout 76', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151340/header.jpg', trailerId: 'JJ_SER3SwSQ' },
+  { id: 'detroit', steamAppId: 1222140, title: 'Detroit: Become Human', compact: 'DETROIT', subtitle: 'Интерактивная история · Андроиды', query: 'Detroit Become Human', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg', trailerId: 'XnM8DOqO4DM' },
+  { id: 'gta-iv', steamAppId: 12210, title: 'Grand Theft Auto IV: Complete Edition', compact: 'GTA IV', subtitle: 'Liberty City · Криминальный экшен', query: 'Grand Theft Auto IV', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg', trailerId: 'mNrm7wqnpVI' },
+  { id: 'days-gone', steamAppId: 1259420, title: 'Days Gone Remastered', compact: 'DAYS GONE', subtitle: 'Выживание · Horde Assault', query: 'Days Gone', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1259420/header.jpg', trailerId: '9BJ5L-TIK1E' },
+  { id: 'wardogs', steamAppId: 1867240, title: 'WARDOGS', compact: 'WARDOGS', subtitle: '100 игроков · Тактические сражения', query: 'WARDOGS', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg', trailerId: 'SKeLS41KLNo' },
+
+  // Additional titles from the two reference screenshots
+  { id: 'mafia-ii-definitive', steamAppId: 1030830, title: 'Mafia II: Definitive Edition', compact: 'MAFIA II', subtitle: 'Криминальная драма · Empire Bay', query: 'Mafia II', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/header.jpg', trailerId: 'wHoqwphzhzc' },
+  { id: 'vladik-brutal', steamAppId: 1316680, title: 'VLADiK BRUTAL', compact: 'VLADIK', subtitle: 'Хардкорный FPS · Мутанты и выживание', query: 'VLADiK BRUTAL', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1316680/header.jpg', trailerId: 'PpAJ38JN-nM' },
+  { id: 'injustice-2', steamAppId: 627270, title: 'Injustice 2: Legendary Edition', compact: 'INJUSTICE 2', subtitle: 'DC Comics · Файтинг', query: 'Injustice 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/627270/header.jpg', trailerId: 'aWK2VTU2vEw' },
+  { id: 'mad-max', steamAppId: 234140, title: 'Mad Max', compact: 'MAD MAX', subtitle: 'Пустошь · Автомобильный экшен', query: 'Mad Max', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/header.jpg', trailerId: 'PNmRG0NaeTA' },
+  { id: 'helldivers-2', steamAppId: 553850, title: 'HELLDIVERS 2', compact: 'HELLDIVERS 2', subtitle: 'Кооперативный шутер · За демократию', query: 'HELLDIVERS 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg', trailerId: 'oD3pxbG9YYI' },
+  { id: 'doom-eternal', steamAppId: 782330, title: 'DOOM Eternal', compact: 'DOOM ETERNAL', subtitle: 'Истребление демонов · FPS', query: 'DOOM Eternal', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg', trailerId: 'IFisdhgQDcw' },
+  { id: 'darksiders-warmastered', steamAppId: 462780, title: 'Darksiders Warmastered Edition', compact: 'DARKSIDERS', subtitle: 'Экшен-приключение · Четыре всадника', query: 'Darksiders', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/462780/header.jpg', trailerId: 'bDu07Ey7YD4' },
+  { id: 'kingdom-come-deliverance', steamAppId: 379430, title: 'Kingdom Come: Deliverance', compact: 'KINGDOM COME', subtitle: 'Историческая RPG · Средневековая Богемия', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379430/header.jpg', trailerId: 'O63s6n0eYDk' },
+  { id: 'gta-episodes-liberty-city', steamAppId: 12220, title: 'Grand Theft Auto: Episodes from Liberty City', compact: 'GTA EPISODES', subtitle: 'The Lost and Damned · The Ballad of Gay Tony', query: 'Episodes from Liberty City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12220/header.jpg', trailerId: 'Hod2zrA4zJI' },
+  { id: 'resident-evil-remake-trilogy', steamAppId: 883710, title: 'Resident Evil Remake Trilogy', compact: 'RESIDENT EVIL', subtitle: 'Сборник ремейков · RE2, RE3 и RE4 Gold', query: 'Resident Evil Remake Trilogy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg', trailerId: 'zn1X-aN0CSs' },
+  { id: 'devil-may-cry-5', steamAppId: 601150, title: 'Devil May Cry 5', compact: 'DEVIL MAY CRY 5', subtitle: 'Слэшер · Данте, Неро и Вергилий', query: 'Devil May Cry 5', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg', trailerId: 'izY0cIOQ5ds' },
+  { id: 'bioshock-2-remastered', steamAppId: 409720, title: 'BioShock 2 Remastered', compact: 'BIOSHOCK 2', subtitle: 'Подводный город Восторг · Ремастер', query: 'BioShock 2 Remastered', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/409720/header.jpg', trailerId: '-UaeVy-tutU' },
+  { id: 'robocop-rogue-city', steamAppId: 1681430, title: 'RoboCop: Rogue City', compact: 'ROBOCOP', subtitle: 'Старый Детройт · Криминальный экшен', query: 'RoboCop Rogue City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1681430/header.jpg', trailerId: 'wZxsgScXFHY' },
+  { id: 'saints-row-third-full-package', steamAppId: 55230, title: 'Saints Row: The Third — The Full Package', compact: 'SAINTS ROW', subtitle: 'Steelport · Безумный криминальный экшен', query: 'Saints Row The Third', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg', trailerId: 'YwpYWG50yWE' },
+  { id: 'mortal-kombat-11', steamAppId: 976310, title: 'Mortal Kombat 11', compact: 'MORTAL KOMBAT 11', subtitle: 'Файтинг · Кампания и легендарные бойцы', query: 'Mortal Kombat 11', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976310/header.jpg', trailerId: 'coBxRtGO_kw' },
+  { id: 'heavy-rain', steamAppId: 960910, title: 'Heavy Rain', compact: 'HEAVY RAIN', subtitle: 'Психологический триллер · Интерактивная история', query: 'Heavy Rain', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/960910/header.jpg', trailerId: 'kOETdpyaWck' },
+  { id: 'metro-redux', steamAppId: 286690, title: 'Metro Redux Bundle', compact: 'METRO REDUX', subtitle: 'Metro 2033 Redux · Metro: Last Light Redux', query: 'Metro Redux', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg', trailerId: '_WMBhzbJQKM' },
 ];
+function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
+  onChooseGame: (category: string, query?: string) => void;
+  onOpenSteam: () => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [steamMedia, setSteamMedia] = useState<Record<string, {
+    image?: string; background?: string; video?: string; video_type?: string; poster?: string;
+  }>>({});
+  const railRef = useRef<HTMLDivElement>(null);
+  const activeGame = landingGames[activeIndex] || landingGames[0];
+
+  useEffect(() => {
+    const appIds = [...new Set(landingGames.flatMap(game => game.steamAppId ? [game.steamAppId] : []))];
+    if (!appIds.length) return;
+    const controller = new AbortController();
+    fetch(`${API}/api/games/media?app_ids=${appIds.join(',')}`, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    })
+      .then(response => {
+        if (!response.ok) throw new Error('Steam media service unavailable');
+        return response.json();
+      })
+      .then(payload => setSteamMedia(payload?.items && typeof payload.items === 'object' ? payload.items : {}))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  const mediaForGame = (game: LandingGame) =>
+    game.steamAppId ? steamMedia[String(game.steamAppId)] : undefined;
+  const activeMedia = mediaForGame(activeGame);
+  const activePoster = activeMedia?.image || activeGame.image;
+  const activeBackground = activeMedia?.background || activeMedia?.image || activeGame.image;
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex(current => (current + 1) % landingGames.length);
+    }, 12500);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  useEffect(() => {
+    const activeButton = railRef.current?.querySelector<HTMLButtonElement>(`[data-game-id="${activeGame.id}"]`);
+    activeButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }, [activeGame.id]);
+
+  const selectAdjacentGame = (direction: -1 | 1) => {
+    setActiveIndex(current => (current + direction + landingGames.length) % landingGames.length);
+  };
+
+  return <section
+    className="market-hero-grid nexus-landing-hero nexus-trailer-hero"
+    aria-label="Игровые трейлеры NEXUSPLAY"
+    onMouseEnter={() => setIsPaused(true)}
+    onMouseLeave={() => setIsPaused(false)}
+  >
+    <div className="nexus-trailer-rail-wrap">
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Предыдущие игры" onClick={() => selectAdjacentGame(-1)}>
+        <ArrowLeft size={16} />
+      </button>
+      <div className="nexus-trailer-rail" ref={railRef}>
+        {landingGames.map((game, index) => <button
+          type="button"
+          key={game.id}
+          className={'nexus-trailer-game' + (activeIndex === index ? ' is-active' : '')}
+          onClick={() => setActiveIndex(index)}
+          aria-pressed={activeIndex === index}
+          data-game-id={game.id}
+          aria-label={'Показать трейлер: ' + game.title}
+        >
+          <img
+            src={mediaForGame(game)?.image || game.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={event => { event.currentTarget.style.display = 'none'; }}
+          />
+          <span className="nexus-trailer-game-shade" aria-hidden="true" />
+          <span className="nexus-trailer-game-name">{game.compact}</span>
+        </button>)}
+      </div>
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Следующие игры" onClick={() => selectAdjacentGame(1)}>
+        <ArrowRight size={16} />
+      </button>
+    </div>
+
+    <div className="market-hero-main nexus-trailer-stage">
+      <div className="nexus-trailer-video" style={{ backgroundImage: 'url(' + activeBackground + ')' }} aria-hidden="true">
+        {activeMedia?.video ? (
+          <video
+            key={activeGame.id}
+            className="nexus-trailer-native-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={activeMedia.poster || activePoster}
+            controls={false}
+            aria-label={activeGame.title + ' — игровой трейлер'}
+            onError={event => { event.currentTarget.style.display = 'none'; }}
+          >
+            <source src={activeMedia.video} type={activeMedia.video_type || 'video/mp4'} />
+          </video>
+        ) : !activeGame.steamAppId && activeGame.trailerId ? (
+          <iframe
+            key={activeGame.id}
+            className="nexus-trailer-frame"
+            src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3'}
+            title={activeGame.title + ' — игровой трейлер'}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : null}
+      </div>
+      <div className="nexus-trailer-copy">
+        <div className="nexus-trailer-kicker"><span /> В ЦЕНТРЕ ВНИМАНИЯ · ТРЕЙЛЕР</div>
+        <h1>{activeGame.title}</h1>
+        <p>{activeGame.subtitle}. Смотри игровой трейлер и переходи к предложениям сообщества NEXUSPLAY.</p>
+        <div className="market-hero-actions nexus-trailer-actions">
+          <button className="market-primary-action" onClick={() => onChooseGame('games', activeGame.query)}>
+            Смотреть товары <ArrowRight size={16} />
+          </button>
+          <button className="market-secondary-action" onClick={onOpenSteam}>
+            <ShoppingBag size={15} /> Пополнить Steam
+          </button>
+        </div>
+      </div>
+      <div className="nexus-trailer-status">ТРЕЙЛЕР · БЕЗ ЗВУКА</div>
+      <div className="nexus-trailer-counter">{String(activeIndex + 1).padStart(2, '0')} <span>/ {String(landingGames.length).padStart(2, '0')}</span></div>
+    </div>
+  </section>;
+}
 const money = (minor: number, currency: string) =>
   new Intl.NumberFormat('ru-RU', { style: 'currency', currency }).format(minor / 100);
 const statusText = (status: SellerProfile['status']) => ({
@@ -2754,21 +2927,11 @@ export default function App() {
     </div>}
 
     {tab === 'shop' && <>
-      <section className="market-hero-grid nexus-landing-hero">
-        <div className="market-hero-main">
-          <div className="market-hero-glow" />
-          <div className="market-hero-content">
-            <div className="nexus-hero-pill">Игровая платформа</div>
-            <h1>NEXUSPLAY</h1>
-            <p>Покупай игровые товары, пополняй Steam<br className="nexus-hero-desktop-break"/> и находи проверенных продавцов</p>
-            <div className="market-hero-actions">
-              <button className="market-primary-action" onClick={() => { setShopSection('market'); scrollToLandingSection('market-catalog'); }}>Перейти в маркет <ArrowRight size={16} /></button>
-              <button className="market-secondary-action" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}><ShoppingBag size={15}/> Пополнить Steam</button>
-            </div>
-          </div>
-          <div className="market-hero-art" aria-hidden="true" />
-        </div>
-      </section>
+      {(shopSection === 'home' || shopSection === 'sellers') && <>
+      <NexusTrailerHero
+        onChooseGame={chooseLandingCategory}
+        onOpenSteam={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}
+      />
 
       <section className="nexus-benefits-strip" aria-label="Преимущества NEXUSPLAY">
         <div><ShieldCheck size={28}/><span><b>Проверенные продавцы</b><small>Безопасные сделки</small></span></div>
@@ -2786,18 +2949,6 @@ export default function App() {
         </div>
       </section>
 
-      <section className="nexus-landing-section nexus-games-section">
-        <div className="nexus-landing-section-heading"><h2>Популярные игры</h2><button type="button" onClick={() => chooseLandingCategory('games')}>Смотреть все игры <ArrowRight size={14}/></button></div>
-        <div className="nexus-games-track" id="nexus-popular-games-track">
-          {landingGames.map(game => <button type="button" className={`nexus-game-tile game-${game.id}`} key={game.id} onClick={() => chooseLandingCategory('games', game.query)} aria-label={`Найти предложения для ${game.title}`}>
-            <img src={game.image} alt="" loading="lazy" decoding="async" />
-            <span className="nexus-game-card-shade" aria-hidden="true" />
-            <span className="nexus-game-card-copy"><b>{game.title}</b><small>{game.subtitle}</small></span>
-            <span className="nexus-game-card-action" aria-hidden="true"><ArrowRight size={14}/></span>
-          </button>)}
-        </div>
-      </section>
-
       <section className="nexus-showcase-grid">
         <article className="nexus-steam-promo" id="steam-topup-promo">
           <div className="nexus-steam-promo-copy"><h2>Пополнение Steam</h2><p>Быстро, безопасно<br/>и по выгодному курсу</p><button type="button" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}>Пополнить баланс <ArrowRight size={15}/></button></div>
@@ -2808,10 +2959,11 @@ export default function App() {
           {sellerRanking.length > 0 ? <div className="nexus-ranking-list">{sellerRanking.slice(0,3).map(shop=><button type="button" className={`nexus-ranking-item rank-${shop.rank}`} key={shop.id} onClick={()=>void openSellerProfile(shop.id,shop.telegram_id)}><span className={`nexus-ranking-place rank-award-${shop.rank}`} title={shop.rank===1?'Золотая корона':shop.rank===2?'Серебряный кубок':'Бронзовый кубок'}>{shop.rank===1?'👑':<Trophy size={21}/>}</span><span className="nexus-ranking-avatar">{shop.shop_image_url?<img src={imageSrc(shop.shop_image_url)} alt=""/>:<Store size={16}/>}</span><span className="nexus-ranking-name"><b>{shop.shop_name}</b><small>{shop.completed_sales.toLocaleString('ru-RU')} сделок</small></span><strong className="nexus-ranking-score">{shop.rating != null ? <><Star size={12} fill="currentColor"/> {shop.rating.toFixed(2)}{shop.review_count > 0 ? <small> · {shop.review_count}</small> : null}</> : <small>Новый магазин</small>}</strong></button>)}</div> : <p className="nexus-ranking-empty">Рейтинг появится здесь после первых подтверждённых продаж.</p>}
         </section>
       </section>
+      </>}
 
-      {steamPanelOpen && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-logo-reference.png" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
+      {steamPanelOpen && shopSection === 'steam' && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-logo-reference.png" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
 
-      <section className="market-catalog" id="market-catalog">
+      {shopSection === 'market' && <section className="market-catalog" id="market-catalog">
         <div className="market-catalog-heading">
           <div><div className="market-section-kicker">ВЫБИРАЙ СВОЁ</div><h2>Витрина Market</h2><p>Цифровые товары, игровые предложения и услуги</p></div>
           <div className="market-catalog-count"><b>{visible.length}</b><span>товаров найдено</span></div>
@@ -2859,7 +3011,7 @@ export default function App() {
             </div>
           </article>)}
         </section>
-      </section>
+      </section>}
     </>}
 
     {tab === 'seller' && <section className="panel-page">
