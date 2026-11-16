@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import './product-chat.css';
 import './nexus-marketplace-enhancements.css';
-import './nexus-video-hero.css';
 import {
   Search, ShoppingCart, Gamepad2, Gift, Zap, UserRound, Sparkles, MessageCircle, Send, ArrowLeft,
   Plus, Minus, ArrowRight, Store, ShieldCheck, CheckCircle2, XCircle,
@@ -2852,18 +2851,6 @@ export default function App() {
         <div className="nexus-category-tiles">
           {landingCategories.map(item => <button type="button" className={`nexus-category-tile category-${item.id}`} key={item.id} onClick={() => chooseLandingCategory(item.category, item.query)}>
             <item.icon size={31}/><b>{item.title}</b><small>{item.subtitle}</small>
-          </button>)}
-        </div>
-      </section>
-
-      <section className="nexus-landing-section nexus-games-section">
-        <div className="nexus-landing-section-heading"><h2>Популярные игры</h2><button type="button" onClick={() => chooseLandingCategory('games')}>Смотреть все игры <ArrowRight size={14}/></button></div>
-        <div className="nexus-games-track" id="nexus-popular-games-track">
-          {landingGames.map(game => <button type="button" className={`nexus-game-tile game-${game.id}`} key={game.id} onClick={() => chooseLandingCategory('games', game.query)} aria-label={`Найти предложения для ${game.title}`}>
-            <img src={game.image} alt="" loading="lazy" decoding="async" />
-            <span className="nexus-game-card-shade" aria-hidden="true" />
-            <span className="nexus-game-card-copy"><b>{game.title}</b><small>{game.subtitle}</small></span>
-            <span className="nexus-game-card-action" aria-hidden="true"><ArrowRight size={14}/></span>
           </button>)}
         </div>
       </section>
