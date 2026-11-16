@@ -305,16 +305,16 @@ const catalogSearchAliases: Record<string, string[]> = {
   dlc: ['dlc', 'дополнен', 'expansion'],
   misc: ['misc', 'прочее', 'разное', 'другое'],
 };
-type LandingGame = { id: string; title: string; compact: string; subtitle: string; query: string; image: string; trailerId?: string; steamAppId?: number };
+type LandingGame = { id: string; title: string; compact: string; subtitle: string; query: string; image: string; imageFallback?: string; trailerId?: string; steamAppId?: number };
 const landingGames: LandingGame[] = [
   // Curated mixed order — deliberately different from the reference video
   { id: 'gta-vi', title: 'Grand Theft Auto VI', compact: 'GTA VI', subtitle: 'Открытый мир · Криминальный экшен', query: 'Grand Theft Auto VI', image: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg?akim=1&imdensity=1&imwidth=3840', trailerId: 'rz1B4B2yBZY' },
-  { id: 'cs2', steamAppId: 730, title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg', trailerId: 'nSE38xjMLqE' },
-  { id: 'phantom-blade-zero', steamAppId: 4115450, title: 'Phantom Blade Zero', compact: 'PHANTOM BLADE', subtitle: 'Kungfupunk · Экшен-RPG', query: 'Phantom Blade Zero', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/header.jpg', trailerId: 'qgJBFa952mY' },
+  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg', trailerId: 'nSE38xjMLqE' },
+  { id: 'phantom-blade-zero', steamAppId: 4115450, title: 'Phantom Blade Zero', compact: 'PHANTOM BLADE', subtitle: 'Kungfupunk · Экшен-RPG', query: 'Phantom Blade Zero', image: 'https://assetsio.gnwcdn.com/PB0-Date_12-11-25-1440x810.jpg?auto=webp&fit=bounds&format=jpg&height=2048&quality=85&width=2048', imageFallback: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/header.jpg', trailerId: 'qgJBFa952mY' },
   { id: 'dota2', steamAppId: 570, title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg', trailerId: 'v4hMlDNKCx0' },
   { id: 'doom-dark-ages', steamAppId: 3017860, title: 'DOOM: The Dark Ages', compact: 'DOOM', subtitle: 'Мрачный фэнтези-шутер', query: 'DOOM The Dark Ages', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3017860/header.jpg', trailerId: 'xuygn_cq0qE' },
   { id: 'hogwarts-legacy', steamAppId: 990080, title: 'Hogwarts Legacy', compact: 'HOGWARTS', subtitle: 'Магия · Приключение', query: 'Hogwarts Legacy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg', trailerId: '6H9ONlVdLhs' },
-  { id: 'world-of-warcraft', title: 'World of Warcraft', compact: 'WORLD OF WARCRAFT', subtitle: 'MMORPG · Азерот · Приключения', query: 'World of Warcraft', image: 'https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/xs/XS13UOZXJF5Z1776118043147.jpg', trailerId: 'DcqOiqi017E' },
+  { id: 'world-of-warcraft', title: 'World of Warcraft', compact: 'WORLD OF WARCRAFT', subtitle: 'MMORPG · Азерот · Приключения', query: 'World of Warcraft', image: 'https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/xs/XS13UOZXJF5Z1776118043147.jpg', trailerId: 'uQuKE0KDgiM' },
   { id: 'pubg', steamAppId: 578080, title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg', trailerId: 'JrfHd2El-jA' },
   { id: 'kingdom-come', steamAppId: 1771300, title: 'Kingdom Come: Deliverance II', compact: 'KINGDOM COME', subtitle: 'Средневековая RPG', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg', trailerId: '7ynJN-HejlY' },
   { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: 'https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp', trailerId: 'eAvXhNlO-rA' },
@@ -327,25 +327,17 @@ const landingGames: LandingGame[] = [
   { id: 'death-stranding', steamAppId: 1850570, title: 'Death Stranding Director’s Cut', compact: 'DEATH STRANDING', subtitle: 'Director’s Cut · Приключение', query: 'Death Stranding', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg', trailerId: '9sHd62brMtc' },
   { id: 'detroit', steamAppId: 1222140, title: 'Detroit: Become Human', compact: 'DETROIT', subtitle: 'Интерактивная история · Андроиды', query: 'Detroit Become Human', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg', trailerId: 'XnM8DOqO4DM' },
   { id: 'gta-iv', steamAppId: 12210, title: 'Grand Theft Auto IV: Complete Edition', compact: 'GTA IV', subtitle: 'Liberty City · Криминальный экшен', query: 'Grand Theft Auto IV', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg', trailerId: 'mNrm7wqnpVI' },
-  { id: 'wardogs', steamAppId: 1867240, title: 'WARDOGS', compact: 'WARDOGS', subtitle: '100 игроков · Тактические сражения', query: 'WARDOGS', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg', trailerId: 'SKeLS41KLNo' },
+  { id: 'wardogs', title: 'WARDOGS', compact: 'WARDOGS', subtitle: '100 игроков · Тактические сражения', query: 'WARDOGS', image: 'https://cdn-ext.fanatical.com/production/product/1280x720/ea27adbc-2031-4c0f-bc67-1a5974f115ee.jpeg', imageFallback: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg', trailerId: 'CpQnZgZCIo8' },
 
   // Additional titles from the two reference screenshots
   { id: 'mafia-ii-definitive', steamAppId: 1030830, title: 'Mafia II: Definitive Edition', compact: 'MAFIA II', subtitle: 'Криминальная драма · Empire Bay', query: 'Mafia II', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/header.jpg', trailerId: 'wHoqwphzhzc' },
-  { id: 'injustice-2', steamAppId: 627270, title: 'Injustice 2: Legendary Edition', compact: 'INJUSTICE 2', subtitle: 'DC Comics · Файтинг', query: 'Injustice 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/627270/header.jpg', trailerId: 'aWK2VTU2vEw' },
   { id: 'mad-max', steamAppId: 234140, title: 'Mad Max', compact: 'MAD MAX', subtitle: 'Пустошь · Автомобильный экшен', query: 'Mad Max', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/header.jpg', trailerId: 'PNmRG0NaeTA' },
   { id: 'helldivers-2', steamAppId: 553850, title: 'HELLDIVERS 2', compact: 'HELLDIVERS 2', subtitle: 'Кооперативный шутер · За демократию', query: 'HELLDIVERS 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg', trailerId: 'oD3pxbG9YYI' },
   { id: 'doom-eternal', steamAppId: 782330, title: 'DOOM Eternal', compact: 'DOOM ETERNAL', subtitle: 'Истребление демонов · FPS', query: 'DOOM Eternal', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg', trailerId: 'IFisdhgQDcw' },
-  { id: 'darksiders-warmastered', steamAppId: 462780, title: 'Darksiders Warmastered Edition', compact: 'DARKSIDERS', subtitle: 'Экшен-приключение · Четыре всадника', query: 'Darksiders', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/462780/header.jpg', trailerId: 'bDu07Ey7YD4' },
   { id: 'kingdom-come-deliverance', steamAppId: 379430, title: 'Kingdom Come: Deliverance', compact: 'KINGDOM COME', subtitle: 'Историческая RPG · Средневековая Богемия', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379430/header.jpg', trailerId: 'O63s6n0eYDk' },
   { id: 'gta-episodes-liberty-city', steamAppId: 12220, title: 'Grand Theft Auto: Episodes from Liberty City', compact: 'GTA EPISODES', subtitle: 'The Lost and Damned · The Ballad of Gay Tony', query: 'Episodes from Liberty City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12220/header.jpg', trailerId: 'Hod2zrA4zJI' },
   { id: 'resident-evil-remake-trilogy', steamAppId: 883710, title: 'Resident Evil Remake Trilogy', compact: 'RESIDENT EVIL', subtitle: 'Сборник ремейков · RE2, RE3 и RE4 Gold', query: 'Resident Evil Remake Trilogy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg', trailerId: 'zn1X-aN0CSs' },
-  { id: 'devil-may-cry-5', steamAppId: 601150, title: 'Devil May Cry 5', compact: 'DEVIL MAY CRY 5', subtitle: 'Слэшер · Данте, Неро и Вергилий', query: 'Devil May Cry 5', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg', trailerId: 'izY0cIOQ5ds' },
-  { id: 'bioshock-2-remastered', steamAppId: 409720, title: 'BioShock 2 Remastered', compact: 'BIOSHOCK 2', subtitle: 'Подводный город Восторг · Ремастер', query: 'BioShock 2 Remastered', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/409720/header.jpg', trailerId: '-UaeVy-tutU' },
   { id: 'robocop-rogue-city', steamAppId: 1681430, title: 'RoboCop: Rogue City', compact: 'ROBOCOP', subtitle: 'Старый Детройт · Криминальный экшен', query: 'RoboCop Rogue City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1681430/header.jpg', trailerId: 'wZxsgScXFHY' },
-  { id: 'saints-row-third-full-package', steamAppId: 55230, title: 'Saints Row: The Third — The Full Package', compact: 'SAINTS ROW', subtitle: 'Steelport · Безумный криминальный экшен', query: 'Saints Row The Third', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg', trailerId: 'YwpYWG50yWE' },
-  { id: 'mortal-kombat-11', steamAppId: 976310, title: 'Mortal Kombat 11', compact: 'MORTAL KOMBAT 11', subtitle: 'Файтинг · Кампания и легендарные бойцы', query: 'Mortal Kombat 11', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976310/header.jpg', trailerId: 'coBxRtGO_kw' },
-  { id: 'heavy-rain', steamAppId: 960910, title: 'Heavy Rain', compact: 'HEAVY RAIN', subtitle: 'Психологический триллер · Интерактивная история', query: 'Heavy Rain', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/960910/header.jpg', trailerId: 'kOETdpyaWck' },
-  { id: 'metro-redux', steamAppId: 286690, title: 'Metro Redux Bundle', compact: 'METRO REDUX', subtitle: 'Metro 2033 Redux · Metro: Last Light Redux', query: 'Metro Redux', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg', trailerId: '_WMBhzbJQKM' },
 ];;
 
 function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
@@ -427,7 +419,17 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
             decoding="async"
             onError={event => {
               const image = event.currentTarget;
-              if (image.getAttribute('src') !== game.image) image.src = game.image;
+              const candidates = [
+                game.image,
+                game.imageFallback,
+                game.steamAppId ? `https://cdn.akamai.steamstatic.com/steam/apps/${game.steamAppId}/header.jpg` : undefined,
+              ].filter((value): value is string => Boolean(value));
+              const current = image.getAttribute('src') || '';
+              const currentIndex = candidates.indexOf(current);
+              const next = currentIndex < 0
+                ? candidates.find(value => value !== current)
+                : candidates.slice(currentIndex + 1).find(value => value !== current);
+              if (next) image.src = next;
               else image.style.display = 'none';
             }}
           />
@@ -453,6 +455,9 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
             preload="auto"
             poster={activeMedia.poster || activePoster}
             controls={false}
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            disablePictureInPicture
+            disableRemotePlayback
             aria-label={activeGame.title + ' — игровой трейлер'}
             onError={event => { event.currentTarget.style.display = 'none'; }}
           >
@@ -462,7 +467,7 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
           <iframe
             key={activeGame.id}
             className="nexus-trailer-frame"
-            src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3'}
+            src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&autohide=1&fs=0&cc_load_policy=0'}
             title={activeGame.title + ' — игровой трейлер'}
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
