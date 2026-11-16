@@ -154,9 +154,10 @@ type SteamCatalogView = {supplier_ready:boolean;supported_regions:string[];curre
 type SteamQuoteView = {amount_minor:number;supplier_cost_minor:number;commission_minor:number;commission_before_discount_minor:number;promo_code:string|null;promo_discount_minor:number;total_minor:number;currency:string;quote_id:string;rate_percent:number};
 type FollowedShopView = {seller_id:number;shop_name:string;description:string;shop_image_url:string;follower_count:number};
 type ProductConversationView = {
-  id: number; product_id: number; product_title: string; product_image_url: string;
-  product_price_minor: number; currency: string; seller_shop_name: string;
-  other_party_label: string; last_message_body: string; unread_count?: number; updated_at: string; report_status?: string;
+  id: number; product_id: number; buyer_telegram_id: number; seller_telegram_id: number;
+  product_title: string; product_image_url: string; product_price_minor: number; currency: string;
+  seller_shop_name: string; other_party_label: string; last_message_body: string;
+  unread_count?: number; updated_at: string; report_status?: string;
 };
 type ProductChatMessageView = {
   id: number; conversation_id: number; author_telegram_id: number | string; is_mine: boolean; author_label: string;
