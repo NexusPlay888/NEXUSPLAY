@@ -306,12 +306,32 @@ const catalogSearchAliases: Record<string, string[]> = {
   misc: ['misc', 'прочее', 'разное', 'другое'],
 };
 const landingGames = [
+  // Current NEXUSPLAY catalog games
   { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: '/nexus-home-games/cs2.webp', trailerId: 'nSE38xjMLqE' },
   { id: 'dota2', title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: '/nexus-home-games/dota2.webp', trailerId: 'v4hMlDNKCx0' },
   { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: '/nexus-home-games/pubg.webp', trailerId: 'JrfHd2El-jA' },
   { id: 'rust', title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: '/nexus-home-games/rust.webp', trailerId: 'ynUzYLpvmXs' },
   { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: '/nexus-home-games/roblox.webp', trailerId: 'eAvXhNlO-rA' },
   { id: 'apex', title: 'Apex Legends', compact: 'APEX', subtitle: 'Аккаунты · Монеты · Предметы', query: 'Apex', image: '/nexus-home-games/apex.webp', trailerId: 'rqGzujHFcYk' },
+
+  // Games from the reference video — official or latest available trailers
+  { id: 'phantom-blade-zero', title: 'Phantom Blade Zero', compact: 'PHANTOM BLADE', subtitle: 'Kungfupunk · Экшен-RPG', query: 'Phantom Blade Zero', image: 'https://img.youtube.com/vi/qgJBFa952mY/hqdefault.jpg', trailerId: 'qgJBFa952mY' },
+  { id: 'gta-vi', title: 'Grand Theft Auto VI', compact: 'GTA VI', subtitle: 'Открытый мир · Криминальный экшен', query: 'Grand Theft Auto VI', image: 'https://img.youtube.com/vi/rz1B4B2yBZY/hqdefault.jpg', trailerId: 'rz1B4B2yBZY' },
+  { id: 'skyrim', title: 'The Elder Scrolls V: Skyrim', compact: 'SKYRIM', subtitle: 'Anniversary Edition · Фэнтези-RPG', query: 'Skyrim', image: 'https://img.youtube.com/vi/fIntv_QfQjU/hqdefault.jpg', trailerId: 'fIntv_QfQjU' },
+  { id: 'doom-dark-ages', title: 'DOOM: The Dark Ages', compact: 'DOOM', subtitle: 'Мрачный фэнтези-шутер', query: 'DOOM The Dark Ages', image: 'https://img.youtube.com/vi/S7IEg0_qNXs/hqdefault.jpg', trailerId: 'S7IEg0_qNXs' },
+  { id: 'bodycam', title: 'Bodycam', compact: 'BODYCAM', subtitle: 'Тактический FPS · Locked & Loaded', query: 'Bodycam', image: 'https://img.youtube.com/vi/AQ3DPo2fvSc/hqdefault.jpg', trailerId: 'AQ3DPo2fvSc' },
+  { id: 'wardogs', title: 'WARDOGS', compact: 'WARDOGS', subtitle: '100 игроков · Тактические сражения', query: 'WARDOGS', image: 'https://img.youtube.com/vi/CpQnZgZCIo8/hqdefault.jpg', trailerId: 'CpQnZgZCIo8' },
+  { id: 'fallout-76', title: 'Fallout 76', compact: 'FALLOUT 76', subtitle: 'Burning Springs · Постапокалипсис', query: 'Fallout 76', image: 'https://img.youtube.com/vi/JJ_SER3SwSQ/hqdefault.jpg', trailerId: 'JJ_SER3SwSQ' },
+  { id: 'days-gone', title: 'Days Gone Remastered', compact: 'DAYS GONE', subtitle: 'Выживание · Horde Assault', query: 'Days Gone', image: 'https://img.youtube.com/vi/9BJ5L-TIK1E/hqdefault.jpg', trailerId: '9BJ5L-TIK1E' },
+  { id: 'metro-exodus', title: 'Metro Exodus', compact: 'METRO', subtitle: 'Gold Edition · Постапокалипсис', query: 'Metro Exodus', image: 'https://img.youtube.com/vi/iBbxW7oD98g/hqdefault.jpg', trailerId: 'iBbxW7oD98g' },
+  { id: 'hogwarts-legacy', title: 'Hogwarts Legacy', compact: 'HOGWARTS', subtitle: 'Магия · Приключение', query: 'Hogwarts Legacy', image: 'https://img.youtube.com/vi/6H9ONlVdLhs/hqdefault.jpg', trailerId: '6H9ONlVdLhs' },
+  { id: 'kingdom-come', title: 'Kingdom Come: Deliverance II', compact: 'KINGDOM COME', subtitle: 'Средневековая RPG', query: 'Kingdom Come Deliverance', image: 'https://img.youtube.com/vi/7ynJN-HejlY/hqdefault.jpg', trailerId: '7ynJN-HejlY' },
+  { id: 'death-stranding', title: 'Death Stranding Director’s Cut', compact: 'DEATH STRANDING', subtitle: 'Director’s Cut · Приключение', query: 'Death Stranding', image: 'https://img.youtube.com/vi/9sHd62brMtc/hqdefault.jpg', trailerId: '9sHd62brMtc' },
+  { id: 'gta-iv', title: 'Grand Theft Auto IV: Complete Edition', compact: 'GTA IV', subtitle: 'Liberty City · Криминальный экшен', query: 'Grand Theft Auto IV', image: 'https://img.youtube.com/vi/mNrm7wqnpVI/hqdefault.jpg', trailerId: 'mNrm7wqnpVI' },
+  { id: 'detroit', title: 'Detroit: Become Human', compact: 'DETROIT', subtitle: 'Интерактивная история · Андроиды', query: 'Detroit Become Human', image: 'https://img.youtube.com/vi/XnM8DOqO4DM/hqdefault.jpg', trailerId: 'XnM8DOqO4DM' },
+  { id: 'gta-v-enhanced', title: 'Grand Theft Auto V Enhanced', compact: 'GTA V', subtitle: 'Enhanced · Улучшенная версия для PC', query: 'Grand Theft Auto V Enhanced', image: 'https://img.youtube.com/vi/dtJj0So2yq4/hqdefault.jpg', trailerId: 'dtJj0So2yq4' },
+  { id: 'spider-man-remastered', title: 'Marvel’s Spider-Man Remastered', compact: 'SPIDER-MAN', subtitle: 'Marvel · Ремастер для PC', query: 'Spider-Man Remastered', image: 'https://img.youtube.com/vi/1E051WtpyWg/hqdefault.jpg', trailerId: '1E051WtpyWg' },
+  { id: 'wolfenstein', title: 'Wolfenstein: The New Order', compact: 'WOLFENSTEIN', subtitle: 'Альтернативная история · FPS', query: 'Wolfenstein The New Order', image: 'https://img.youtube.com/vi/lkJErwqI-2A/hqdefault.jpg', trailerId: 'lkJErwqI-2A' },
 ];
 function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
   onChooseGame: (category: string, query?: string) => void;
@@ -329,6 +349,11 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
     }, 12500);
     return () => window.clearInterval(timer);
   }, [isPaused]);
+
+  useEffect(() => {
+    const activeButton = railRef.current?.querySelector<HTMLButtonElement>(`[data-game-id="${activeGame.id}"]`);
+    activeButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }, [activeGame.id]);
 
   const scrollRail = (direction: -1 | 1) => {
     railRef.current?.scrollBy({ left: direction * 250, behavior: 'smooth' });
@@ -351,6 +376,7 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
           className={'nexus-trailer-game' + (activeIndex === index ? ' is-active' : '')}
           onClick={() => setActiveIndex(index)}
           aria-pressed={activeIndex === index}
+          data-game-id={game.id}
           aria-label={'Показать трейлер: ' + game.title}
         >
           <img src={game.image} alt="" loading="lazy" decoding="async" />
@@ -368,7 +394,7 @@ function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
         <iframe
           key={activeGame.id}
           className="nexus-trailer-frame"
-          src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3'}
+          src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=1&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3'}
           title={activeGame.title + ' — игровой трейлер'}
           allow="autoplay; encrypted-media; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
