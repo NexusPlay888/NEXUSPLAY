@@ -366,3 +366,6 @@ html[data-nexus-theme] body.app-redesign .product-card-open-hint {
   padding:3px 6px!important;border:1px solid rgba(109,157,214,.20)!important;border-radius:5px!important;
   background:#0c1b2d!important;color:#a8c9ef!important;font-size:8px!important;font-weight:800!important;
 }
+
+.nexus-deal-delivery-actions {display:inline-flex!important;gap:5px!important;align-items:center!important}
+.nexus-deal-delivery-data>div {flex-wrap:wrap!important}
