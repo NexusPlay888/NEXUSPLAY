@@ -130,7 +130,7 @@ type AuthIdentity = {
   email?: string | null;
   email_verified?: boolean;
 };
-type SafeDealView = { id:number; product_id:number; product_title?:string; buyer_telegram_id:number; seller_telegram_id:number; amount_minor:number; currency:string; status:string; payout_state?:string; payout_delay_hours?:number; payout_available_at?:string|null; payout_remaining_seconds?:number|null; seller_funds_frozen?:boolean; reviewed?:boolean; dispute_reason?:string|null; created_at:string };
+type SafeDealView = { id:number; product_id:number; product_title?:string; buyer_telegram_id:number; seller_telegram_id:number; amount_minor:number; currency:string; status:string; payout_state?:string; payout_delay_hours?:number; payout_available_at?:string|null; payout_remaining_seconds?:number|null; seller_funds_frozen?:boolean; reviewed?:boolean; dispute_reason?:string|null; paid_at?:string|null; delivered_at?:string|null; completed_at?:string|null; created_at:string };
 type NotificationView = { id:number; kind:string; title:string; body:string; read_at?:string|null; created_at:string };
 type ExperienceView = {
   xp: number; level: number; level_floor: number; next_level_xp: number | null; progress_percent: number;
@@ -590,6 +590,16 @@ export default function App() {
   const [promoQuote, setPromoQuote] = useState<PromoQuoteView | null>(null);
   const [promoQuoteBusy, setPromoQuoteBusy] = useState(false);
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
+  const [selectedDealId, setSelectedDealId] = useState<number | null>(null);
+  useEffect(() => {
+    if (!myDeals.length) {
+      if (selectedDealId !== null) setSelectedDealId(null);
+      return;
+    }
+    if (selectedDealId === null || !myDeals.some(deal => deal.id === selectedDealId)) {
+      setSelectedDealId(myDeals[0].id);
+    }
+  }, [myDeals, selectedDealId]);
   const [favorites, setFavorites] = useState<Product[]>([]);
   const [favoriteKeys, setFavoriteKeys] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationView[]>([]);
@@ -1603,7 +1613,7 @@ export default function App() {
     setDetailImageFailed(false);
     setSelectedProduct(product);
     setPageMessage('');
-    setTab('product');
+    if (tab !== 'shop') setTab('product');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (product.source === 'marketplace') {
       try {
@@ -1653,7 +1663,6 @@ export default function App() {
     try {
       const conversation = await apiRequest(`/api/marketplace/products/${selectedProduct.id}/conversation`, initData, { method: 'POST' });
       setActiveConversationId(conversation.id);
-      setTab('messages');
       setPageMessage('');
       const [messages, conversations] = await Promise.all([
         apiRequest(`/api/conversations/${conversation.id}/messages`, initData),
@@ -1665,6 +1674,41 @@ export default function App() {
       setPageMessage(error instanceof Error ? error.message : 'Не удалось открыть чат с продавцом.');
     } finally {
       setProductChatLoading(false);
+    }
+  };
+
+  const openDealChat = async (deal: SafeDealView) => {
+    if (!initRequired()) return;
+    setProductChatLoading(true);
+    try {
+      const conversations = await apiRequest('/api/me/conversations', initData);
+      setProductConversations(conversations || []);
+      let conversation = (conversations || []).find((item: ProductConversationView) =>
+        item.product_id === deal.product_id &&
+        item.buyer_telegram_id === deal.buyer_telegram_id &&
+        item.seller_telegram_id === deal.seller_telegram_id
+      );
+      if (!conversation) {
+        conversation = await apiRequest(`/api/marketplace/products/${deal.product_id}/conversation`, initData, {method:'POST'});
+      }
+      setActiveConversationId(conversation.id);
+      const messages = await apiRequest(`/api/conversations/${conversation.id}/messages`, initData);
+      setProductChatMessages(messages || []);
+    } catch (error) {
+      setPageMessage(error instanceof Error ? error.message : 'Не удалось открыть защищённый чат сделки.');
+    } finally {
+      setProductChatLoading(false);
+    }
+  };
+
+  const copyDealDeliveryPayload = async (message: ProductChatMessageView) => {
+    const payload = message.body.split('\n').slice(1).join('\n').trim();
+    if (!payload) return;
+    try {
+      await navigator.clipboard.writeText(payload);
+      setPageMessage('Данные автоматической выдачи скопированы.');
+    } catch {
+      setPageMessage('Не удалось скопировать данные. Выдели их и скопируй вручную.');
     }
   };
 
@@ -2778,6 +2822,23 @@ export default function App() {
     finally { setAuthBusy(false); }
   };
 
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProduct(null);
+        if (tab === 'product') setTab('shop');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProduct?.id, tab]);
+
   return <main className={`app app-redesign page-${tab}`} data-shop-section={tab === 'shop' ? shopSection : undefined}>
     <header className="market-header">
       <div className="market-header-main">
@@ -3143,8 +3204,9 @@ export default function App() {
       {pageMessage && <p className="notice">{pageMessage}</p>}
     </section>}
 
-    {tab === 'product' && selectedProduct && <section className="product-detail-page">
-      <button className="product-back-button" onClick={goBackToPreviousPage}><ArrowLeft size={16}/> Назад</button>
+    {selectedProduct && (tab === 'shop' || tab === 'product') && <div className="nexus-listing-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) { setSelectedProduct(null); if (tab === 'product') setTab('shop'); } }}>
+      <section className="product-detail-page nexus-listing-modal" role="dialog" aria-modal="true" aria-labelledby="nexus-listing-title">
+      <button type="button" className="nexus-listing-modal-close" aria-label="Закрыть объявление" onClick={() => { setSelectedProduct(null); if (tab === 'product') setTab('shop'); }}><X size={18}/></button>
       <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''}`}>
         {selectedProduct.image_url && !detailImageFailed && <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
           <img
@@ -3162,7 +3224,7 @@ export default function App() {
               {selectedProduct.delivery_type === 'automatic' ? <><Zap size={12}/> Автоматическая выдача</> : <><Clock3 size={12}/> Способ получения: вручную</>}
             </span>
           </div>
-          <h1>{selectedProduct.title}</h1>
+          <h1 id="nexus-listing-title">{selectedProduct.title}</h1>
           {selectedProduct.category === 'gaming' && parseProductDetails(selectedProduct.product_details).length > 0 && <div className="nexus-game-meta-strip">{parseProductDetails(selectedProduct.product_details).filter(([label]) => ['Платформа','Регион','Номинал / сумма'].includes(label)).map(([label,value]) => <span key={label}><small>{label}</small><b>{value}</b></span>)}</div>}
           <div className="product-detail-price">{money(selectedProduct.price_minor, selectedProduct.currency)}</div>
           <div className={`product-detail-stock ${productAvailableStock(selectedProduct) <= 0 ? 'out' : ''}`}>{productAvailableStock(selectedProduct) > 0 ? `В наличии: ${productAvailableStock(selectedProduct)} шт.` : 'Нет в наличии'}</div>
@@ -3206,6 +3268,27 @@ export default function App() {
             {selectedProduct.source === 'marketplace' ? <button className="product-detail-chat" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={17}/> {productChatLoading ? 'Открываем чат…' : 'Написать продавцу'}</button> : <button className="product-detail-chat" type="button" onClick={() => setPageMessage('Обращение в NEXUS Store пока настраивается. Написать в этот чат можно будет после подключения официального канала поддержки.') }><MessageCircle size={17}/> Написать в NEXUS Store</button>}
           </div>}
           <div className="product-detail-safe-note"><ShieldCheck size={17}/><span>Перед покупкой уточни детали у продавца. Переписка сохраняется в твоём аккаунте NEXUS.</span></div>
+          {selectedProduct.source === 'marketplace' && <section className="nexus-listing-chat-panel">
+            <div className="nexus-listing-chat-heading"><div><small>ПЕРЕПИСКА ПО ОБЪЯВЛЕНИЮ</small><b>Чат с продавцом</b></div><span><i/> NEXUS CHAT</span></div>
+            {activeConversationId && productConversations.some(conversation => conversation.id === activeConversationId && conversation.product_id === selectedProduct.id) ? <>
+              <div className="nexus-listing-chat-messages">
+                {productChatLoading ? <p className="muted">Загружаем переписку…</p> : productChatMessages.length === 0 ? <div className="nexus-listing-chat-empty"><MessageCircle size={22}/><b>Начни диалог</b><span>Уточни наличие, условия и сроки у продавца.</span></div> : productChatMessages.map(message => <div className={"nexus-listing-chat-message " + (message.is_mine ? "mine" : "theirs")} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
+              </div>
+              <div className="nexus-listing-chat-quick">
+                {['Актуально?','Работает в моём регионе?','Какие условия получения?'].map(question => <button type="button" key={question} onClick={() => setProductChatDraft(question)}>{question}</button>)}
+              </div>
+              <form className="nexus-listing-chat-compose" onSubmit={sendProductChatMessage}>
+                <input aria-label="Сообщение продавцу" value={productChatDraft} onChange={event => setProductChatDraft(event.target.value)} maxLength={4000} placeholder="Написать продавцу…"/>
+                <button type="submit" disabled={productChatSending || !productChatDraft.trim()} aria-label="Отправить сообщение"><Send size={16}/></button>
+              </form>
+            </> : <div className="nexus-listing-chat-empty">
+              <MessageCircle size={22}/><b>Есть вопросы по объявлению?</b><span>Напиши продавцу прямо здесь. Переписка останется в твоём аккаунте NEXUS.</span>
+              <div className="nexus-listing-chat-quick">
+                {['Актуально?','Работает в моём регионе?','Какие условия получения?'].map(question => <button type="button" key={question} onClick={() => { setProductChatDraft(question); void startProductChat(); }}>{question}</button>)}
+              </div>
+              <button type="button" className="nexus-listing-chat-open" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={15}/>{productChatLoading ? 'Открываем чат…' : 'Открыть чат с продавцом'}</button>
+            </div>}
+          </section>}
         </div>
       </div>
       {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
@@ -3232,7 +3315,8 @@ export default function App() {
       </section>}
       <div className="product-detail-meta product-detail-meta-bottom"><span>Категория: {selectedProduct.category === 'gaming' ? 'Игровые' : selectedProduct.category === 'services' ? 'Услуги' : 'Цифровые товары'}</span><span>Валюта: {selectedProduct.currency}</span></div>
       {pageMessage && <p className="notice">{pageMessage}</p>}
-    </section>}
+      </section>
+    </div>}
 
     {tab === 'messages' && <section className="cartpage nexus-messages-page">
       <div className="messages-page-heading"><div><small>ЛИЧНЫЕ ПЕРЕПИСКИ</small><h2>Сообщения</h2><p className="muted">Задавай вопросы о товаре до оформления покупки.</p></div><button className="admin-toggle" onClick={() => void refreshProductConversations()}><RefreshCw size={14}/> Обновить</button></div>
@@ -3297,9 +3381,48 @@ export default function App() {
     {tab === 'checkout' && <section className="cartpage nexus-checkout-page"><button type="button" className="product-back-button" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться в корзину</button><small>ПОСЛЕДНИЙ ШАГ ПЕРЕД ПОКУПКОЙ</small><h2>Оформление заказа</h2><div className="nexus-checkout-card"><div className="nexus-checkout-heading"><div><b>Состав заказа</b><small>{count} {count === 1 ? 'товар' : count < 5 ? 'товара' : 'товаров'}</small></div><ShieldCheck size={22}/></div>{cartItems.map(p=><div className="nexus-checkout-row" key={`${p.source}-${p.id}`}><span>{p.title} × {cart[`${p.source}-${p.id}`]}</span><b>{money(p.price_minor * (cart[`${p.source}-${p.id}`] || 0),p.currency)}</b></div>)}<div className="nexus-checkout-total"><span>К оплате</span><b>{Object.entries(totalsByCurrency).map(([currency,amount])=>money(amount,currency)).join(' + ')}</b></div></div><div className="nexus-checkout-unavailable"><ShieldCheck size={20}/><div><b>Безопасная оплата пока не подключена</b><p>Мы готовим интеграцию с ЮKassa. Заказ не будет создан, деньги не списываются, а цифровые товары не выдаются до подтверждения платежа сервером.</p></div></div><button type="button" className="primary" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться и изменить корзину</button>{pageMessage && <p className="notice">{pageMessage}</p>}</section>}
 
     {tab === 'orders' && <section className="cartpage"><small>ИСТОРИЯ SAFE DEAL</small><div className="status-line"><h2>Мои сделки</h2><button className="admin-toggle" onClick={() => void refreshDeals()}><RefreshCw size={14}/> Обновить</button></div>
-      {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="admin-products">{myDeals.map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
+      {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="nexus-deals-workspace">
+        <aside className="nexus-deal-list" aria-label="Список сделок">
+          <div className="nexus-deal-list-heading"><b>Мои сделки и ключи</b><span>{myDeals.length}</span></div>
+          {myDeals.map(deal => <button type="button" key={deal.id} className={"nexus-deal-list-item" + ((selectedDealId ?? myDeals[0]?.id) === deal.id ? " is-active" : "")} onClick={() => setSelectedDealId(deal.id)}>
+            <span className="nexus-deal-list-art">{marketplaceProducts.find(product => product.id === deal.product_id)?.image_url ? <img src={imageSrc(marketplaceProducts.find(product => product.id === deal.product_id)?.image_url)} alt=""/> : (deal.product_title?.trim().slice(0,1).toUpperCase() || <ShoppingBag size={17}/>)}</span>
+            <span className="nexus-deal-list-copy"><b>{deal.product_title || ("Сделка #" + deal.id)}</b><small>#{deal.id} · {new Date(deal.created_at).toLocaleDateString('ru-RU')}</small><em className={"status-pill status-" + deal.status}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</em></span>
+            <strong>{money(deal.amount_minor, deal.currency)}</strong>
+          </button>)}
+        </aside>
+        <div className="nexus-deal-detail-panel">{myDeals.filter(deal => deal.id === (selectedDealId ?? myDeals[0]?.id)).map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
         <div className="status-line"><div><small>СДЕЛКА #{deal.id}</small><h3>{money(deal.amount_minor, deal.currency)}</h3></div><span className={`status-pill status-${deal.status}`}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</span></div>
         <p className="muted">{deal.buyer_telegram_id === currentUser?.telegram_id ? 'Ты покупатель' : 'Ты продавец'} · {deal.product_title ? `Товар: ${deal.product_title} · ` : ''}{new Date(deal.created_at).toLocaleString('ru-RU')}</p>
+        <section className="nexus-deal-chat-panel">
+          <div className="nexus-deal-chat-heading">
+            <div><small>SAFE DEAL · NEXUS CHAT</small><b>Защищённый чат сделки</b></div>
+            <button type="button" className="admin-toggle" disabled={productChatLoading} onClick={() => void openDealChat(deal)}><MessageCircle size={14}/>{productChatLoading ? 'Загружаем…' : activeConversationId && productConversations.some(item => item.id === activeConversationId && item.product_id === deal.product_id && item.buyer_telegram_id === deal.buyer_telegram_id) ? 'Обновить чат' : 'Открыть чат'}</button>
+          </div>
+          {activeConversationId && productConversations.some(item => item.id === activeConversationId && item.product_id === deal.product_id && item.buyer_telegram_id === deal.buyer_telegram_id && item.seller_telegram_id === deal.seller_telegram_id) ? <>
+            {productChatMessages.filter(message => message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).map(message => <div className="nexus-deal-delivery-data" key={message.id}>
+              <div><b><ShieldCheck size={14}/> Данные автоматической выдачи</b><button type="button" className="admin-toggle" onClick={() => void copyDealDeliveryPayload(message)}>Скопировать</button></div>
+              <pre>{message.body.split('\n').slice(1).join('\n').trim()}</pre>
+            </div>)}
+            <div className="nexus-deal-chat-messages">
+              {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.length === 0 ? <p className="muted">Сообщений пока нет.</p> : productChatMessages.map(message => <div className={"nexus-deal-chat-message " + (String(message.author_telegram_id) === String(currentUser?.telegram_id) ? 'mine' : 'theirs')} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
+            </div>
+            <form className="nexus-deal-chat-compose" onSubmit={sendProductChatMessage}>
+              <input value={productChatDraft} onChange={event => setProductChatDraft(event.target.value)} maxLength={4000} placeholder="Сообщение по сделке…"/>
+              <button type="submit" disabled={productChatSending || !productChatDraft.trim()} aria-label="Отправить сообщение"><Send size={15}/></button>
+            </form>
+          </> : <div className="nexus-deal-chat-empty"><MessageCircle size={22}/><b>Все детали сделки — в одном защищённом чате</b><span>Открой переписку, чтобы увидеть сообщения продавца и данные автовыдачи, если они были отправлены.</span></div>}
+        </section>
+
+        <div className="nexus-deal-progress" aria-label="Этапы безопасной сделки">
+          {[
+            {label:'Оплата принята',done:['paid','delivered','completed'].includes(deal.status)},
+            {label:'Передача товара',done:['delivered','completed'].includes(deal.status)},
+            {label:'Проверка покупателем',done:deal.status === 'completed'},
+            {label:'Сделка завершена',done:deal.status === 'completed'},
+          ].map((step,index) => <div key={step.label} className={"nexus-deal-progress-step " + (step.done ? "is-done" : "") + (!step.done && index === (deal.status === 'awaiting_payment' ? 0 : deal.status === 'paid' ? 1 : deal.status === 'delivered' ? 2 : -1) ? " is-current" : "")}>
+            <span>{step.done ? <CheckCircle2 size={14}/> : index + 1}</span><b>{step.label}</b>
+          </div>)}
+        </div>
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'held_24h' && deal.payout_available_at && <div className="nexus-payout-status held"><ShieldCheck size={17}/><span><b>Автоматическая задержка вывода — 24 часа</b><small>Для всех продавцов. Средства станут доступны к выплате {new Date(deal.payout_available_at).toLocaleString('ru-RU')}.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'available_for_payout' && <div className="nexus-payout-status ready"><BadgeCheck size={17}/><span><b>24-часовой период удержания завершён</b><small>Сумма допущена к выплате. Фактическое перечисление станет доступно после подключения платёжного провайдера.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.payout_state === 'frozen_account' && <div className="nexus-payout-status frozen"><XCircle size={17}/><span><b>Вывод временно ограничен</b><small>На аккаунте действует дополнительное финансовое ограничение администрации.</small></span></div>}
@@ -3311,7 +3434,8 @@ export default function App() {
         </div>
         {disputeDrafts[deal.id] !== undefined && (deal.status === 'paid' || deal.status === 'delivered') && <div className="admin-field"><label>Причина спора</label><textarea value={disputeDrafts[deal.id]} onChange={e=>setDisputeDrafts(d=>({...d,[deal.id]:e.target.value}))} maxLength={3000} placeholder="Опиши проблему..."/><button className="review-reject" onClick={() => void dealAction(deal.id,'dispute')}>Отправить спор</button></div>}
         {deal.buyer_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && (deal.reviewed ? <p className="notice">Отзыв по этому товару уже опубликован. Спасибо!</p> : <div className="admin-field deal-review-editor"><label>Оценка магазина за покупку «{deal.product_title || `#${deal.product_id}`}»</label><div className="deal-review-stars" role="group" aria-label="Оценка от 1 до 5 звёзд">{[1,2,3,4,5].map(star => <button type="button" key={star} className={star <= (reviewDrafts[deal.id]?.rating ?? 5) ? 'active' : ''} onClick={() => setReviewDrafts(d=>({...d,[deal.id]:{rating:star,comment:d[deal.id]?.comment || ''}}))} aria-label={`${star} из 5`}><Star size={24} fill="currentColor"/></button>)}</div><textarea value={reviewDrafts[deal.id]?.comment || ''} onChange={e=>setReviewDrafts(d=>({...d,[deal.id]:{rating:d[deal.id]?.rating || 5,comment:e.target.value}}))} maxLength={1200} placeholder="Комментарий необязателен — можно отправить только оценку."/><button className="admin-submit" onClick={() => void submitDealReview(deal.id)}>Опубликовать отзыв</button></div>)}
-      </article>)}</div>}
+      </article>)}</div>
+      </div>}
       {pageMessage && <p className="notice">{pageMessage}</p>}
     </section>}
     {tab === 'favorites' && <section className="cartpage"><small>ТВОИ СОХРАНЁННЫЕ ТОВАРЫ</small><h2>Избранное</h2>{favorites.length === 0 ? <p className="muted">Пока ничего не сохранено. Нажми на сердечко в карточке товара.</p> : <div className="market-products-grid">{favorites.map(p=><article className="market-product-card nexus-clickable-product" role="link" tabIndex={0} key={`${p.source}-${p.id}`} onClick={()=>openProductDetail(p)}><div className="market-product-art">{p.image_url ? <img src={imageSrc(p.image_url)} alt={p.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">ИЗБРАННОЕ</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{p.source === 'store' ? (officialStoreProfile.shop_name || 'NEXUS Store') : (p.seller_shop_name || 'Продавец NEXUS')}</span></div><h3>{p.title}</h3><p>{p.description || 'Описание предложения пока не добавлено.'}</p><small className={`market-stock-label ${productAvailableStock(p) <= 0 ? 'out' : ''}`}>{productAvailableStock(p) > 0 ? `В наличии: ${productAvailableStock(p)} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(p.price_minor,p.currency)}</b></div>{!isAccountTopup(p) && <button type="button" disabled={productAvailableStock(p) <= 0 && !(cart[`${p.source}-${p.id}`] || 0)} className={(cart[`${p.source}-${p.id}`] || 0) > 0 ? 'in-cart' : ''} onClick={e=>{e.stopPropagation();toggleCartProduct(p);}}>{(cart[`${p.source}-${p.id}`] || 0) > 0 ? '✓ В корзине' : productAvailableStock(p) <= 0 ? 'Нет в наличии' : 'В корзину'}</button>}</div><div className="market-favorite-actions"><button type="button" onClick={e=>{e.stopPropagation();void toggleFavorite(p);}}>Убрать из избранного</button><button type="button" onClick={e=>{e.stopPropagation();openProductDetail(p);}}>Подробнее <ChevronRight size={14}/></button></div></div></article>)}</div>}</section>}
