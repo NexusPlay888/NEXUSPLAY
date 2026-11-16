@@ -799,10 +799,11 @@ def _marketplace_product_payload(product: MarketplaceProduct, db: Session | None
     rating = None
     review_count = 0
     if db is not None:
-        aggregate = db.query(func.avg(MarketplaceReview.rating), func.count(MarketplaceReview.id)).join(
-            SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
-        ).filter(MarketplaceReview.seller_telegram_id == product.seller.telegram_id,
-                 SafeDeal.status == "completed").first()
+        # Public seller rating follows every published marketplace review. The
+        # completed-deal condition is retained separately for verified-purchase badges.
+        aggregate = db.query(func.avg(MarketplaceReview.rating), func.count(MarketplaceReview.id)).filter(
+            MarketplaceReview.seller_telegram_id == product.seller.telegram_id
+        ).first()
         if aggregate:
             rating = round(float(aggregate[0]), 2) if aggregate[0] is not None else None
             review_count = int(aggregate[1] or 0)
@@ -864,6 +865,115 @@ def _require_approved_seller(db: Session, telegram_id: int) -> SellerProfile:
             detail="Кабинет продавца станет доступен после одобрения заявки.",
         )
     return seller
+
+
+
+# Public Steam media resolver used by the NEXUSPLAY trailer carousel.
+# Steam Store API metadata is fetched server-side to avoid browser CORS restrictions.
+_STEAM_GAME_MEDIA_CACHE: dict[int, tuple[float, dict | None]] = {}
+_STEAM_GAME_MEDIA_CACHE_LOCK = Lock()
+_STEAM_GAME_MEDIA_CACHE_TTL = 6 * 60 * 60
+
+
+def _normalise_steam_media_url(value: str | None, *, is_video: bool = False) -> str | None:
+    if not isinstance(value, str) or not value.startswith(("https://", "http://")):
+        return None
+    parsed = urlparse(value)
+    host = (parsed.netloc or "").lower()
+    path = parsed.path or ""
+
+    # Steam moved Store artwork to its shared Fastly CDN in 2026.
+    # Keep legacy video CDN URLs intact; only upgrade the dedicated video host.
+    if is_video:
+        if host == "video.akamai.steamstatic.com":
+            host = "video.fastly.steamstatic.com"
+    elif host in {"shared.akamai.steamstatic.com", "shared.cloudflare.steamstatic.com", "shared.steamstatic.com"}:
+        host = "shared.fastly.steamstatic.com"
+    elif host in {"cdn.akamai.steamstatic.com", "cdn.cloudflare.steamstatic.com"} and path.startswith("/steam/apps/"):
+        host = "shared.fastly.steamstatic.com"
+        path = "/store_item_assets" + path
+
+    query = ("?" + parsed.query) if parsed.query else ""
+    return f"{parsed.scheme}://{host}{path}{query}"
+
+
+def _fetch_steam_game_media(app_id: int) -> dict | None:
+    now = time.time()
+    with _STEAM_GAME_MEDIA_CACHE_LOCK:
+        cached = _STEAM_GAME_MEDIA_CACHE.get(app_id)
+        if cached and cached[0] > now:
+            return cached[1]
+
+    request_url = f"https://store.steampowered.com/api/appdetails?appids={app_id}&l=english"
+    request = urllib.request.Request(
+        request_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; NEXUSPLAY/1.0)",
+            "Accept": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            payload = json.loads(response.read(2_500_000).decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, ValueError, UnicodeDecodeError):
+        with _STEAM_GAME_MEDIA_CACHE_LOCK:
+            _STEAM_GAME_MEDIA_CACHE[app_id] = (now + 10 * 60, None)
+        return None
+
+    app_record = payload.get(str(app_id)) if isinstance(payload, dict) else None
+    data = app_record.get("data") if isinstance(app_record, dict) and app_record.get("success") else None
+    if not isinstance(data, dict):
+        with _STEAM_GAME_MEDIA_CACHE_LOCK:
+            _STEAM_GAME_MEDIA_CACHE[app_id] = (now + 30 * 60, None)
+        return None
+
+    header_image = _normalise_steam_media_url(data.get("header_image"))
+    movies = data.get("movies") if isinstance(data.get("movies"), list) else []
+    movie_candidates = [item for item in movies if isinstance(item, dict)]
+    movie = next((item for item in movie_candidates if item.get("highlight")), None)
+    if movie is None:
+        movie = next((item for item in movie_candidates if isinstance(item.get("mp4"), dict) or isinstance(item.get("webm"), dict)), {})
+
+    mp4 = movie.get("mp4") if isinstance(movie, dict) and isinstance(movie.get("mp4"), dict) else {}
+    webm = movie.get("webm") if isinstance(movie, dict) and isinstance(movie.get("webm"), dict) else {}
+    video_url = mp4.get("max") or mp4.get("480") or webm.get("max") or webm.get("480")
+    video_type = "video/mp4" if (mp4.get("max") or mp4.get("480")) else ("video/webm" if video_url else None)
+    thumbnail = _normalise_steam_media_url(movie.get("thumbnail") if isinstance(movie, dict) else None)
+    result = {
+        "app_id": app_id,
+        "name": data.get("name"),
+        "image": header_image,
+        "background": _normalise_steam_media_url(data.get("background")),
+        "video": _normalise_steam_media_url(video_url, is_video=True),
+        "video_type": video_type,
+        "poster": thumbnail or header_image,
+    }
+    with _STEAM_GAME_MEDIA_CACHE_LOCK:
+        _STEAM_GAME_MEDIA_CACHE[app_id] = (now + _STEAM_GAME_MEDIA_CACHE_TTL, result)
+    return result
+
+
+@app.get("/api/games/media")
+def public_game_media(app_ids: str = Query(..., min_length=1, max_length=500)):
+    ids: list[int] = []
+    for raw_id in app_ids.split(","):
+        raw_id = raw_id.strip()
+        if not raw_id:
+            continue
+        if not raw_id.isdigit():
+            raise HTTPException(status_code=422, detail="app_ids must be a comma-separated list of Steam app IDs.")
+        app_id = int(raw_id)
+        if app_id <= 0:
+            raise HTTPException(status_code=422, detail="Steam app IDs must be positive integers.")
+        if app_id not in ids:
+            ids.append(app_id)
+    if not ids or len(ids) > 45:
+        raise HTTPException(status_code=422, detail="Request between 1 and 45 Steam app IDs.")
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        results = list(executor.map(_fetch_steam_game_media, ids))
+    return {"items": {str(item["app_id"]): item for item in results if item}}
 
 
 @app.get("/health")
@@ -1772,6 +1882,8 @@ def _product_conversation_payload(conversation: ProductConversation, viewer_id: 
     return {
         "id": conversation.id,
         "product_id": product.id,
+        "buyer_telegram_id": conversation.buyer_telegram_id,
+        "seller_telegram_id": conversation.seller_telegram_id,
         "product_title": product.title,
         "product_image_url": product.image_url,
         "product_price_minor": product.price_minor,
@@ -3095,9 +3207,17 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
         SafeDeal.seller_telegram_id.in_(ids), SafeDeal.status == "completed"
     ).group_by(SafeDeal.seller_telegram_id).all()
     sales_map = {int(account_id): int(count or 0) for account_id, count in sales_rows}
+    review_rows = db.query(
+        MarketplaceReview.seller_telegram_id,
+        func.avg(MarketplaceReview.rating),
+        func.count(MarketplaceReview.id),
+    ).filter(MarketplaceReview.seller_telegram_id.in_(ids)).group_by(MarketplaceReview.seller_telegram_id).all()
+    review_map = {int(uid): {"rating": round(float(avg), 2) if avg is not None else None, "review_count": int(count or 0)}
+                  for uid, avg, count in review_rows}
     ranked = sorted(sellers, key=lambda seller: (
         -xp_map.get(seller.telegram_id, 0),
         -sales_map.get(seller.telegram_id, 0),
+        -review_map.get(seller.telegram_id, {}).get("rating", 0) or 0,
         seller.shop_name.casefold(),
     ))
     return [{
@@ -3107,6 +3227,8 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
         "shop_image_url": seller.shop_image_url or "",
         "xp": xp_map.get(seller.telegram_id, 0),
         "completed_sales": sales_map.get(seller.telegram_id, 0),
+        "rating": review_map.get(seller.telegram_id, {}).get("rating"),
+        "review_count": review_map.get(seller.telegram_id, {}).get("review_count", 0),
         "rank": index,
         "award": "crown_gold" if index == 1 else "trophy_silver" if index == 2 else "trophy_bronze" if index == 3 else None,
     } for index, seller in enumerate(ranked, start=1)]
@@ -3114,21 +3236,26 @@ def _seller_ranking_rows(db: Session) -> list[dict]:
 
 def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
     seller_telegram_id = seller.telegram_id
+    # Count and display the same review collection everywhere. A review can be
+    # visible even when its linked deal is legacy, missing, or not marked completed.
     aggregate = db.query(
         func.avg(MarketplaceReview.rating),
+        func.count(MarketplaceReview.id),
+    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id).first()
+    verified_aggregate = db.query(
         func.count(MarketplaceReview.id),
         func.count(func.distinct(MarketplaceReview.buyer_telegram_id)),
     ).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
         MarketplaceReview.seller_telegram_id == seller_telegram_id,
         SafeDeal.status == "completed",
     ).first()
-    rows = db.query(MarketplaceReview).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
+    rows = db.query(MarketplaceReview, SafeDeal.status).outerjoin(
+        SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
+    ).filter(
         MarketplaceReview.seller_telegram_id == seller_telegram_id,
-        SafeDeal.status == "completed",
     ).order_by(MarketplaceReview.id.desc()).limit(100).all()
     reviews = []
-    for review in rows:
-        buyer_credential = db.get(NexusCredential, review.buyer_telegram_id)
+    for review, deal_status in rows:
         buyer_user = db.get(MarketplaceUser, review.buyer_telegram_id)
         buyer_label = _public_member_name(db, review.buyer_telegram_id)
         reviews.append({
@@ -3136,6 +3263,7 @@ def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
             "comment": review.comment, "buyer_label": buyer_label,
             "buyer_avatar_url": buyer_user.avatar_url if buyer_user else "",
             "created_at": review.created_at,
+            "verified_purchase": deal_status == "completed",
         })
     rank_rows = _seller_ranking_rows(db)
     rank_row = next((item for item in rank_rows if item["telegram_id"] == seller_telegram_id), None)
@@ -3144,7 +3272,7 @@ def _public_seller_profile_payload(seller: SellerProfile, db: Session) -> dict:
     level, _, _ = _experience_level(xp)
     pinned_level = experience_profile.pinned_level if experience_profile else None
     avg_rating = float(aggregate[0]) if aggregate and aggregate[0] is not None else None
-    unique_reviewers = int(aggregate[2] or 0) if aggregate else 0
+    unique_reviewers = int(verified_aggregate[1] or 0) if verified_aggregate else 0
     return {
         "id": seller.id, "telegram_id": seller.telegram_id,
         "shop_name": seller.shop_name, "description": seller.description or "",
@@ -3188,23 +3316,25 @@ def public_seller_profile(seller_telegram_id: int, db: Session = Depends(get_db)
 
 @app.get("/api/sellers/{seller_telegram_id}/reviews")
 def seller_reviews(seller_telegram_id: int, db: Session = Depends(get_db)):
-    rows = db.query(MarketplaceReview).join(SafeDeal, SafeDeal.id == MarketplaceReview.deal_id).filter(
-        MarketplaceReview.seller_telegram_id == seller_telegram_id,
-        SafeDeal.status == "completed",
-    ).order_by(MarketplaceReview.id.desc()).limit(100).all()
-    aggregate = db.query(func.count(MarketplaceReview.id), func.avg(MarketplaceReview.rating)).join(
+    rows = db.query(MarketplaceReview, SafeDeal.status).outerjoin(
         SafeDeal, SafeDeal.id == MarketplaceReview.deal_id
-    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id, SafeDeal.status == "completed").first()
+    ).filter(MarketplaceReview.seller_telegram_id == seller_telegram_id).order_by(
+        MarketplaceReview.id.desc()
+    ).limit(100).all()
+    aggregate = db.query(func.count(MarketplaceReview.id), func.avg(MarketplaceReview.rating)).filter(
+        MarketplaceReview.seller_telegram_id == seller_telegram_id
+    ).first()
     total = int(aggregate[0] or 0) if aggregate else 0
     reviews = []
-    for review in rows:
+    for review, deal_status in rows:
         buyer_credential = db.get(NexusCredential, review.buyer_telegram_id)
         buyer_user = db.get(MarketplaceUser, review.buyer_telegram_id)
         buyer_label = _public_member_name(db, review.buyer_telegram_id)
         reviews.append({"id": review.id, "deal_id": review.deal_id, "rating": review.rating,
                         "comment": review.comment, "buyer_label": buyer_label,
                         "buyer_avatar_url": buyer_user.avatar_url if buyer_user else "",
-                        "created_at": review.created_at})
+                        "created_at": review.created_at,
+                        "verified_purchase": deal_status == "completed"})
     return {"seller_telegram_id": seller_telegram_id, "count": total,
             "average_rating": round(float(aggregate[1]), 2) if aggregate and aggregate[1] is not None else None,
             "reviews": reviews}
