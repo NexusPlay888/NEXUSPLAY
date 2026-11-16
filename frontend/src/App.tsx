@@ -130,7 +130,7 @@ type AuthIdentity = {
   email?: string | null;
   email_verified?: boolean;
 };
-type SafeDealView = { id:number; product_id:number; product_title?:string; buyer_telegram_id:number; seller_telegram_id:number; amount_minor:number; currency:string; status:string; payout_state?:string; payout_delay_hours?:number; payout_available_at?:string|null; payout_remaining_seconds?:number|null; seller_funds_frozen?:boolean; reviewed?:boolean; dispute_reason?:string|null; created_at:string };
+type SafeDealView = { id:number; product_id:number; product_title?:string; buyer_telegram_id:number; seller_telegram_id:number; amount_minor:number; currency:string; status:string; payout_state?:string; payout_delay_hours?:number; payout_available_at?:string|null; payout_remaining_seconds?:number|null; seller_funds_frozen?:boolean; reviewed?:boolean; dispute_reason?:string|null; paid_at?:string|null; delivered_at?:string|null; completed_at?:string|null; created_at:string };
 type NotificationView = { id:number; kind:string; title:string; body:string; read_at?:string|null; created_at:string };
 type ExperienceView = {
   xp: number; level: number; level_floor: number; next_level_xp: number | null; progress_percent: number;
@@ -138,7 +138,7 @@ type ExperienceView = {
   level_badges?: Array<{level:number;color:string;title:string;icon:string}>;
   completed_purchases: number; completed_sales: number; reviews_written: number;
   achievements: Array<{id:string;title:string;description:string}>;
-  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string}>;
+  history: Array<{id:number;xp_delta:number;reason:string;description:string;created_at:string; verified_purchase?:boolean}>;
 };
 type SellerAnalyticsView = {
   period_days:number; products_count:number; active_products_count:number; completed_sales:number;
@@ -154,9 +154,10 @@ type SteamCatalogView = {supplier_ready:boolean;supported_regions:string[];curre
 type SteamQuoteView = {amount_minor:number;supplier_cost_minor:number;commission_minor:number;commission_before_discount_minor:number;promo_code:string|null;promo_discount_minor:number;total_minor:number;currency:string;quote_id:string;rate_percent:number};
 type FollowedShopView = {seller_id:number;shop_name:string;description:string;shop_image_url:string;follower_count:number};
 type ProductConversationView = {
-  id: number; product_id: number; product_title: string; product_image_url: string;
-  product_price_minor: number; currency: string; seller_shop_name: string;
-  other_party_label: string; last_message_body: string; unread_count?: number; updated_at: string; report_status?: string;
+  id: number; product_id: number; buyer_telegram_id: number; seller_telegram_id: number;
+  product_title: string; product_image_url: string; product_price_minor: number; currency: string;
+  seller_shop_name: string; other_party_label: string; last_message_body: string;
+  unread_count?: number; updated_at: string; report_status?: string;
 };
 type ProductChatMessageView = {
   id: number; conversation_id: number; author_telegram_id: number | string; is_mine: boolean; author_label: string;
@@ -167,7 +168,7 @@ type PublicSellerProfile = {
   shop_image_url: string; status: string; rating: number | null; review_count: number; follower_count?: number;
   xp?: number; level?: number; level_color?: string; pinned_level?: number | null; pinned_level_color?: string | null;
   rank?: number | null; rank_award?: string | null; completed_sales?: number; verified_shop?: boolean;
-  reviews: Array<{id:number; deal_id:number; rating:number; comment:string; buyer_label:string; buyer_avatar_url?:string; created_at:string}>;
+  reviews: Array<{id:number; deal_id:number; rating:number; comment:string; buyer_label:string; buyer_avatar_url?:string; created_at:string; verified_purchase?:boolean}>;
 };
 type PublicMemberProfile = {
   account_id: string; nickname: string; display_name: string; public_nickname?: string | null; bio?: string; avatar_url: string; role_label?: 'АДМИН' | 'МОДЕРАТОР' | null; rewards?: Array<{key:string;source:string;granted_at:string}>;
@@ -305,13 +306,194 @@ const catalogSearchAliases: Record<string, string[]> = {
   dlc: ['dlc', 'дополнен', 'expansion'],
   misc: ['misc', 'прочее', 'разное', 'другое'],
 };
-const landingGames = [
-  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: '/nexus-home-games/cs2.webp' },
-  { id: 'dota2', title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: '/nexus-home-games/dota2.webp' },
-  { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: '/nexus-home-games/pubg.webp' },
-  { id: 'rust', title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: '/nexus-home-games/rust.webp' },
-  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: '/nexus-home-games/roblox.webp' },
-];
+type LandingGame = { id: string; title: string; compact: string; subtitle: string; query: string; image: string; imageFallback?: string; trailerId?: string; steamAppId?: number };
+const landingGames: LandingGame[] = [
+  // Curated mixed order — deliberately different from the reference video
+  { id: 'gta-vi', title: 'Grand Theft Auto VI', compact: 'GTA VI', subtitle: 'Открытый мир · Криминальный экшен', query: 'Grand Theft Auto VI', image: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg?akim=1&imdensity=1&imwidth=3840', trailerId: 'rz1B4B2yBZY' },
+  { id: 'cs2', title: 'Counter-Strike 2', compact: 'CS2', subtitle: 'Аккаунты · Скины · Услуги', query: 'CS2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg', trailerId: 's6BNHro0vSg' },
+  { id: 'phantom-blade-zero', title: 'Phantom Blade Zero', compact: 'PHANTOM BLADE', subtitle: 'Kungfupunk · Экшен-RPG', query: 'Phantom Blade Zero', image: 'https://assetsio.gnwcdn.com/PB0-Date_12-11-25-1440x810.jpg?auto=webp&fit=bounds&format=jpg&height=2048&quality=85&width=2048', imageFallback: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/header.jpg', trailerId: 'qgJBFa952mY' },
+  { id: 'dota2', steamAppId: 570, title: 'Dota 2', compact: 'DOTA 2', subtitle: 'Аккаунты · Предметы · Услуги', query: 'DOTA 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg', trailerId: 'v4hMlDNKCx0' },
+  { id: 'doom-dark-ages', steamAppId: 3017860, title: 'DOOM: The Dark Ages', compact: 'DOOM', subtitle: 'Мрачный фэнтези-шутер', query: 'DOOM The Dark Ages', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3017860/header.jpg', trailerId: 'xuygn_cq0qE' },
+  { id: 'hogwarts-legacy', steamAppId: 990080, title: 'Hogwarts Legacy', compact: 'HOGWARTS', subtitle: 'Магия · Приключение', query: 'Hogwarts Legacy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg', trailerId: '6H9ONlVdLhs' },
+  { id: 'world-of-warcraft', title: 'World of Warcraft', compact: 'WORLD OF WARCRAFT', subtitle: 'MMORPG · Азерот · Приключения', query: 'World of Warcraft', image: 'https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/xs/XS13UOZXJF5Z1776118043147.jpg', trailerId: 'uQuKE0KDgiM' },
+  { id: 'pubg', title: 'PUBG: Battlegrounds', compact: 'PUBG', subtitle: 'Королевская битва', query: 'PUBG', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg', trailerId: '4tsCxls_Hi8' },
+  { id: 'kingdom-come', steamAppId: 1771300, title: 'Kingdom Come: Deliverance II', compact: 'KINGDOM COME', subtitle: 'Средневековая RPG', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg', trailerId: '7ynJN-HejlY' },
+  { id: 'roblox', title: 'Roblox', compact: 'ROBLOX', subtitle: 'Аккаунты · Валюта · Предметы', query: 'Roblox', image: 'https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp', trailerId: 'eAvXhNlO-rA' },
+  { id: 'apex', steamAppId: 1172470, title: 'Apex Legends', compact: 'APEX', subtitle: 'Аккаунты · Монеты · Предметы', query: 'Apex', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg', trailerId: 'rqGzujHFcYk' },
+  { id: 'gta-v-enhanced', steamAppId: 3240220, title: 'Grand Theft Auto V Enhanced', compact: 'GTA V', subtitle: 'Enhanced · Улучшенная версия для PC', query: 'Grand Theft Auto V Enhanced', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg', trailerId: 'dtJj0So2yq4' },
+  { id: 'skyrim', steamAppId: 489830, title: 'The Elder Scrolls V: Skyrim', compact: 'SKYRIM', subtitle: 'Anniversary Edition · Фэнтези-RPG', query: 'Skyrim', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg', trailerId: 'fIntv_QfQjU' },
+  { id: 'rust', steamAppId: 252490, title: 'Rust', compact: 'RUST', subtitle: 'Аккаунты · Предметы · Услуги', query: 'Rust', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg', trailerId: 'ynUzYLpvmXs' },
+  { id: 'spider-man-remastered', steamAppId: 1817070, title: 'Marvel’s Spider-Man Remastered', compact: 'SPIDER-MAN', subtitle: 'Marvel · Ремастер для PC', query: 'Spider-Man Remastered', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg', trailerId: '1E051WtpyWg' },
+  { id: 'bodycam', steamAppId: 2406770, title: 'Bodycam', compact: 'BODYCAM', subtitle: 'Тактический FPS · Locked & Loaded', query: 'Bodycam', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2406770/header.jpg', trailerId: 'AQ3DPo2fvSc' },
+  { id: 'death-stranding', steamAppId: 1850570, title: 'Death Stranding Director’s Cut', compact: 'DEATH STRANDING', subtitle: 'Director’s Cut · Приключение', query: 'Death Stranding', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg', trailerId: '9sHd62brMtc' },
+  { id: 'detroit', steamAppId: 1222140, title: 'Detroit: Become Human', compact: 'DETROIT', subtitle: 'Интерактивная история · Андроиды', query: 'Detroit Become Human', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg', trailerId: 'XnM8DOqO4DM' },
+  { id: 'gta-iv', steamAppId: 12210, title: 'Grand Theft Auto IV: Complete Edition', compact: 'GTA IV', subtitle: 'Liberty City · Криминальный экшен', query: 'Grand Theft Auto IV', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg', trailerId: 'mNrm7wqnpVI' },
+  { id: 'wardogs', title: 'WARDOGS', compact: 'WARDOGS', subtitle: '100 игроков · Тактические сражения', query: 'WARDOGS', image: 'https://cdn-ext.fanatical.com/production/product/1280x720/ea27adbc-2031-4c0f-bc67-1a5974f115ee.jpeg', imageFallback: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg', trailerId: 'CpQnZgZCIo8' },
+
+  // Additional titles from the two reference screenshots
+  { id: 'mafia-ii-definitive', steamAppId: 1030830, title: 'Mafia II: Definitive Edition', compact: 'MAFIA II', subtitle: 'Криминальная драма · Empire Bay', query: 'Mafia II', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/header.jpg', trailerId: 'wHoqwphzhzc' },
+  { id: 'mad-max', steamAppId: 234140, title: 'Mad Max', compact: 'MAD MAX', subtitle: 'Пустошь · Автомобильный экшен', query: 'Mad Max', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/header.jpg', trailerId: 'PNmRG0NaeTA' },
+  { id: 'helldivers-2', steamAppId: 553850, title: 'HELLDIVERS 2', compact: 'HELLDIVERS 2', subtitle: 'Кооперативный шутер · За демократию', query: 'HELLDIVERS 2', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg', trailerId: 'oD3pxbG9YYI' },
+  { id: 'doom-eternal', steamAppId: 782330, title: 'DOOM Eternal', compact: 'DOOM ETERNAL', subtitle: 'Истребление демонов · FPS', query: 'DOOM Eternal', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg', trailerId: 'IFisdhgQDcw' },
+  { id: 'kingdom-come-deliverance', steamAppId: 379430, title: 'Kingdom Come: Deliverance', compact: 'KINGDOM COME', subtitle: 'Историческая RPG · Средневековая Богемия', query: 'Kingdom Come Deliverance', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379430/header.jpg', trailerId: 'O63s6n0eYDk' },
+  { id: 'gta-episodes-liberty-city', steamAppId: 12220, title: 'Grand Theft Auto: Episodes from Liberty City', compact: 'GTA EPISODES', subtitle: 'The Lost and Damned · The Ballad of Gay Tony', query: 'Episodes from Liberty City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12220/header.jpg', trailerId: 'Hod2zrA4zJI' },
+  { id: 'resident-evil-remake-trilogy', steamAppId: 883710, title: 'Resident Evil Remake Trilogy', compact: 'RESIDENT EVIL', subtitle: 'Сборник ремейков · RE2, RE3 и RE4 Gold', query: 'Resident Evil Remake Trilogy', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg', trailerId: 'zn1X-aN0CSs' },
+  { id: 'robocop-rogue-city', steamAppId: 1681430, title: 'RoboCop: Rogue City', compact: 'ROBOCOP', subtitle: 'Старый Детройт · Криминальный экшен', query: 'RoboCop Rogue City', image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1681430/header.jpg', trailerId: 'wZxsgScXFHY' },
+];;
+
+function NexusTrailerHero({ onChooseGame, onOpenSteam }: {
+  onChooseGame: (category: string, query?: string) => void;
+  onOpenSteam: () => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedSteamVideoFor, setFailedSteamVideoFor] = useState<string | null>(null);
+  const [steamMedia, setSteamMedia] = useState<Record<string, {
+    image?: string; background?: string; video?: string; video_type?: string; poster?: string;
+  }>>({});
+  const railRef = useRef<HTMLDivElement>(null);
+  const activeGame = landingGames[activeIndex] || landingGames[0];
+
+  useEffect(() => {
+    const appIds = [...new Set(landingGames.flatMap(game => game.steamAppId ? [game.steamAppId] : []))];
+    if (!appIds.length) return;
+    const controller = new AbortController();
+    fetch(`${API}/api/games/media?app_ids=${appIds.join(',')}`, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    })
+      .then(response => {
+        if (!response.ok) throw new Error('Steam media service unavailable');
+        return response.json();
+      })
+      .then(payload => setSteamMedia(payload?.items && typeof payload.items === 'object' ? payload.items : {}))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  const mediaForGame = (game: LandingGame) =>
+    game.steamAppId ? steamMedia[String(game.steamAppId)] : undefined;
+  const activeMedia = mediaForGame(activeGame);
+  const activePoster = activeMedia?.image || activeGame.image;
+  const activeBackground = activeMedia?.background || activeMedia?.image || activeGame.image;
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex(current => (current + 1) % landingGames.length);
+    }, 12500);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  useEffect(() => {
+    const activeButton = railRef.current?.querySelector<HTMLButtonElement>(`[data-game-id="${activeGame.id}"]`);
+    activeButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }, [activeGame.id]);
+
+  const selectAdjacentGame = (direction: -1 | 1) => {
+    setActiveIndex(current => (current + direction + landingGames.length) % landingGames.length);
+  };
+
+  return <section
+    className="market-hero-grid nexus-landing-hero nexus-trailer-hero"
+    aria-label="Игровые трейлеры NEXUSPLAY"
+    onMouseEnter={() => setIsPaused(true)}
+    onMouseLeave={() => setIsPaused(false)}
+  >
+    <div className="nexus-trailer-rail-wrap">
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Предыдущие игры" onClick={() => selectAdjacentGame(-1)}>
+        <ArrowLeft size={16} />
+      </button>
+      <div className="nexus-trailer-rail" ref={railRef}>
+        {landingGames.map((game, index) => <button
+          type="button"
+          key={game.id}
+          className={'nexus-trailer-game' + (activeIndex === index ? ' is-active' : '')}
+          onClick={() => setActiveIndex(index)}
+          aria-pressed={activeIndex === index}
+          data-game-id={game.id}
+          aria-label={'Показать трейлер: ' + game.title}
+        >
+          <img
+            src={mediaForGame(game)?.image || game.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={event => {
+              const image = event.currentTarget;
+              const candidates = [
+                game.image,
+                game.imageFallback,
+                game.steamAppId ? `https://cdn.akamai.steamstatic.com/steam/apps/${game.steamAppId}/header.jpg` : undefined,
+              ].filter((value): value is string => Boolean(value));
+              const current = image.getAttribute('src') || '';
+              const currentIndex = candidates.indexOf(current);
+              const next = currentIndex < 0
+                ? candidates.find(value => value !== current)
+                : candidates.slice(currentIndex + 1).find(value => value !== current);
+              if (next) image.src = next;
+              else image.style.display = 'none';
+            }}
+          />
+          <span className="nexus-trailer-game-shade" aria-hidden="true" />
+          <span className="nexus-trailer-game-name">{game.compact}</span>
+        </button>)}
+      </div>
+      <button type="button" className="nexus-trailer-rail-arrow" aria-label="Следующие игры" onClick={() => selectAdjacentGame(1)}>
+        <ArrowRight size={16} />
+      </button>
+    </div>
+
+    <div className="market-hero-main nexus-trailer-stage">
+      <div className="nexus-trailer-video" style={{ backgroundImage: 'url(' + activeBackground + ')' }} aria-hidden="true">
+        {activeMedia?.video && failedSteamVideoFor !== activeGame.id ? (
+          <video
+            key={activeGame.id}
+            className="nexus-trailer-native-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={activeMedia.poster || activePoster}
+            controls={false}
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-label={activeGame.title + ' — игровой трейлер'}
+            onError={event => { setFailedSteamVideoFor(activeGame.id); event.currentTarget.style.display = 'none'; }}
+          >
+            <source src={activeMedia.video} type={activeMedia.video_type || 'video/mp4'} />
+          </video>
+        ) : activeGame.trailerId ? (
+          <iframe
+            key={activeGame.id}
+            className="nexus-trailer-frame"
+            src={'https://www.youtube-nocookie.com/embed/' + activeGame.trailerId + '?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=' + activeGame.trailerId + '&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&autohide=1&fs=0&cc_load_policy=0'}
+            title={activeGame.title + ' — игровой трейлер'}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : null}
+      </div>
+      <div className="nexus-trailer-copy">
+        <div className="nexus-trailer-kicker"><span /> В ЦЕНТРЕ ВНИМАНИЯ · ТРЕЙЛЕР</div>
+        <h1>{activeGame.title}</h1>
+        <p>{activeGame.subtitle}. Смотри игровой трейлер и переходи к предложениям сообщества NEXUSPLAY.</p>
+        <div className="market-hero-actions nexus-trailer-actions">
+          <button className="market-primary-action" onClick={() => onChooseGame('games', activeGame.query)}>
+            Смотреть товары <ArrowRight size={16} />
+          </button>
+          <button className="market-secondary-action" onClick={onOpenSteam}>
+            <ShoppingBag size={15} /> Пополнить Steam
+          </button>
+        </div>
+      </div>
+      <div className="nexus-trailer-status">ТРЕЙЛЕР · БЕЗ ЗВУКА</div>
+      <div className="nexus-trailer-counter">{String(activeIndex + 1).padStart(2, '0')} <span>/ {String(landingGames.length).padStart(2, '0')}</span></div>
+    </div>
+  </section>;
+}
 const money = (minor: number, currency: string) =>
   new Intl.NumberFormat('ru-RU', { style: 'currency', currency }).format(minor / 100);
 const statusText = (status: SellerProfile['status']) => ({
@@ -410,6 +592,18 @@ export default function App() {
   const [promoQuote, setPromoQuote] = useState<PromoQuoteView | null>(null);
   const [promoQuoteBusy, setPromoQuoteBusy] = useState(false);
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
+  const [selectedDealId, setSelectedDealId] = useState<number | null>(null);
+  const [dealCreatingProductId, setDealCreatingProductId] = useState<number | null>(null);
+  const [revealedDeliveryMessageIds, setRevealedDeliveryMessageIds] = useState<number[]>([]);
+  useEffect(() => {
+    if (!myDeals.length) {
+      if (selectedDealId !== null) setSelectedDealId(null);
+      return;
+    }
+    if (selectedDealId === null || !myDeals.some(deal => deal.id === selectedDealId)) {
+      setSelectedDealId(myDeals[0].id);
+    }
+  }, [myDeals, selectedDealId]);
   const [favorites, setFavorites] = useState<Product[]>([]);
   const [favoriteKeys, setFavoriteKeys] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationView[]>([]);
@@ -1038,16 +1232,12 @@ export default function App() {
       try {
         const data:any = await apiRequest('/api/sellers/ranking', '');
         const items = Array.isArray(data?.items) ? data.items : [];
-        const ratedTop = await Promise.all(items.slice(0, 3).map(async (shop:any) => {
-          try {
-            const reviews:any = await apiRequest(`/api/sellers/${encodeURIComponent(shop.telegram_id)}/reviews`, '');
-            return { ...shop, rating: typeof reviews?.average_rating === 'number' ? reviews.average_rating : null, review_count: Number(reviews?.count) || 0 };
-          } catch {
-            return { ...shop, rating: null, review_count: 0 };
-          }
+        const normalized = items.map((shop:any) => ({
+          ...shop,
+          rating: typeof shop.rating === 'number' ? shop.rating : null,
+          review_count: Number(shop.review_count) || 0,
         }));
-        const rest = items.slice(3).map((shop:any) => ({ ...shop, rating: null, review_count: 0 }));
-        if (!cancelled) setSellerRanking([...ratedTop, ...rest]);
+        if (!cancelled) setSellerRanking(normalized);
       } catch {
         if (!cancelled) setSellerRanking([]);
       }
@@ -1423,11 +1613,31 @@ export default function App() {
     } catch (error) { setPageMessage((error as Error).message); }
   };
 
+  const createSafeDealFromListing = async (product: Product) => {
+    if (product.source !== 'marketplace' || product.listing_mode === 'currency_exchange') return;
+    if (!initRequired()) return;
+    setDealCreatingProductId(product.id);
+    setPageMessage('');
+    try {
+      const deal = await apiRequest(`/api/deals?product_id=${product.id}`, initData, {method:'POST'});
+      setMyDeals(current => [deal, ...current.filter(item => item.id !== deal.id)]);
+      setSelectedDealId(deal.id);
+      setSelectedProduct(null);
+      setTab('orders');
+      setPageMessage('Safe Deal создана и ожидает оплаты. Платёжный провайдер пока не подключён — деньги не списаны.');
+      window.scrollTo({top:0,behavior:'smooth'});
+    } catch (error) {
+      setPageMessage(error instanceof Error ? error.message : 'Не удалось создать Safe Deal.');
+    } finally {
+      setDealCreatingProductId(null);
+    }
+  };
+
   const openProductDetail = async (product: Product) => {
     setDetailImageFailed(false);
     setSelectedProduct(product);
     setPageMessage('');
-    setTab('product');
+    if (tab !== 'shop') setTab('product');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (product.source === 'marketplace') {
       try {
@@ -1477,7 +1687,6 @@ export default function App() {
     try {
       const conversation = await apiRequest(`/api/marketplace/products/${selectedProduct.id}/conversation`, initData, { method: 'POST' });
       setActiveConversationId(conversation.id);
-      setTab('messages');
       setPageMessage('');
       const [messages, conversations] = await Promise.all([
         apiRequest(`/api/conversations/${conversation.id}/messages`, initData),
@@ -1489,6 +1698,42 @@ export default function App() {
       setPageMessage(error instanceof Error ? error.message : 'Не удалось открыть чат с продавцом.');
     } finally {
       setProductChatLoading(false);
+    }
+  };
+
+  const openDealChat = async (deal: SafeDealView) => {
+    if (!initRequired()) return;
+    setRevealedDeliveryMessageIds([]);
+    setProductChatLoading(true);
+    try {
+      const conversations = await apiRequest('/api/me/conversations', initData);
+      setProductConversations(conversations || []);
+      let conversation = (conversations || []).find((item: ProductConversationView) =>
+        item.product_id === deal.product_id &&
+        item.buyer_telegram_id === deal.buyer_telegram_id &&
+        item.seller_telegram_id === deal.seller_telegram_id
+      );
+      if (!conversation) {
+        conversation = await apiRequest(`/api/marketplace/products/${deal.product_id}/conversation`, initData, {method:'POST'});
+      }
+      setActiveConversationId(conversation.id);
+      const messages = await apiRequest(`/api/conversations/${conversation.id}/messages`, initData);
+      setProductChatMessages(messages || []);
+    } catch (error) {
+      setPageMessage(error instanceof Error ? error.message : 'Не удалось открыть защищённый чат сделки.');
+    } finally {
+      setProductChatLoading(false);
+    }
+  };
+
+  const copyDealDeliveryPayload = async (message: ProductChatMessageView) => {
+    const payload = message.body.split('\n').slice(1).join('\n').trim();
+    if (!payload) return;
+    try {
+      await navigator.clipboard.writeText(payload);
+      setPageMessage('Данные автоматической выдачи скопированы.');
+    } catch {
+      setPageMessage('Не удалось скопировать данные. Выдели их и скопируй вручную.');
     }
   };
 
@@ -2602,6 +2847,23 @@ export default function App() {
     finally { setAuthBusy(false); }
   };
 
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProduct(null);
+        if (tab === 'product') setTab('shop');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProduct?.id, tab]);
+
   return <main className={`app app-redesign page-${tab}`} data-shop-section={tab === 'shop' ? shopSection : undefined}>
     <header className="market-header">
       <div className="market-header-main">
@@ -2754,21 +3016,11 @@ export default function App() {
     </div>}
 
     {tab === 'shop' && <>
-      <section className="market-hero-grid nexus-landing-hero">
-        <div className="market-hero-main">
-          <div className="market-hero-glow" />
-          <div className="market-hero-content">
-            <div className="nexus-hero-pill">Игровая платформа</div>
-            <h1>NEXUSPLAY</h1>
-            <p>Покупай игровые товары, пополняй Steam<br className="nexus-hero-desktop-break"/> и находи проверенных продавцов</p>
-            <div className="market-hero-actions">
-              <button className="market-primary-action" onClick={() => { setShopSection('market'); scrollToLandingSection('market-catalog'); }}>Перейти в маркет <ArrowRight size={16} /></button>
-              <button className="market-secondary-action" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}><ShoppingBag size={15}/> Пополнить Steam</button>
-            </div>
-          </div>
-          <div className="market-hero-art" aria-hidden="true" />
-        </div>
-      </section>
+      {(shopSection === 'home' || shopSection === 'sellers' || shopSection === 'market' || shopSection === 'steam') && <>
+      <NexusTrailerHero
+        onChooseGame={chooseLandingCategory}
+        onOpenSteam={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}
+      />
 
       <section className="nexus-benefits-strip" aria-label="Преимущества NEXUSPLAY">
         <div><ShieldCheck size={28}/><span><b>Проверенные продавцы</b><small>Безопасные сделки</small></span></div>
@@ -2786,18 +3038,6 @@ export default function App() {
         </div>
       </section>
 
-      <section className="nexus-landing-section nexus-games-section">
-        <div className="nexus-landing-section-heading"><h2>Популярные игры</h2><button type="button" onClick={() => chooseLandingCategory('games')}>Смотреть все игры <ArrowRight size={14}/></button></div>
-        <div className="nexus-games-track" id="nexus-popular-games-track">
-          {landingGames.map(game => <button type="button" className={`nexus-game-tile game-${game.id}`} key={game.id} onClick={() => chooseLandingCategory('games', game.query)} aria-label={`Найти предложения для ${game.title}`}>
-            <img src={game.image} alt="" loading="lazy" decoding="async" />
-            <span className="nexus-game-card-shade" aria-hidden="true" />
-            <span className="nexus-game-card-copy"><b>{game.title}</b><small>{game.subtitle}</small></span>
-            <span className="nexus-game-card-action" aria-hidden="true"><ArrowRight size={14}/></span>
-          </button>)}
-        </div>
-      </section>
-
       <section className="nexus-showcase-grid">
         <article className="nexus-steam-promo" id="steam-topup-promo">
           <div className="nexus-steam-promo-copy"><h2>Пополнение Steam</h2><p>Быстро, безопасно<br/>и по выгодному курсу</p><button type="button" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}>Пополнить баланс <ArrowRight size={15}/></button></div>
@@ -2808,13 +3048,14 @@ export default function App() {
           {sellerRanking.length > 0 ? <div className="nexus-ranking-list">{sellerRanking.slice(0,3).map(shop=><button type="button" className={`nexus-ranking-item rank-${shop.rank}`} key={shop.id} onClick={()=>void openSellerProfile(shop.id,shop.telegram_id)}><span className={`nexus-ranking-place rank-award-${shop.rank}`} title={shop.rank===1?'Золотая корона':shop.rank===2?'Серебряный кубок':'Бронзовый кубок'}>{shop.rank===1?'👑':<Trophy size={21}/>}</span><span className="nexus-ranking-avatar">{shop.shop_image_url?<img src={imageSrc(shop.shop_image_url)} alt=""/>:<Store size={16}/>}</span><span className="nexus-ranking-name"><b>{shop.shop_name}</b><small>{shop.completed_sales.toLocaleString('ru-RU')} сделок</small></span><strong className="nexus-ranking-score">{shop.rating != null ? <><Star size={12} fill="currentColor"/> {shop.rating.toFixed(2)}{shop.review_count > 0 ? <small> · {shop.review_count}</small> : null}</> : <small>Новый магазин</small>}</strong></button>)}</div> : <p className="nexus-ranking-empty">Рейтинг появится здесь после первых подтверждённых продаж.</p>}
         </section>
       </section>
+      </>}
 
-      {steamPanelOpen && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-logo-reference.png" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
+      {steamPanelOpen && shopSection === 'steam' && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-logo-reference.png" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
 
       <section className="market-catalog" id="market-catalog">
         <div className="market-catalog-heading">
-          <div><div className="market-section-kicker">ВЫБИРАЙ СВОЁ</div><h2>Витрина Market</h2><p>Цифровые товары, игровые предложения и услуги</p></div>
-          <div className="market-catalog-count"><b>{visible.length}</b><span>товаров найдено</span></div>
+          <div className="market-catalog-title-group"><div className="market-section-kicker"><span/> NEXUS MARKETPLACE</div><h2>Маркет цифровых товаров</h2><p>Игры, ключи, пополнения и услуги от магазинов сообщества</p></div>
+          <div className="market-catalog-count"><b>{visible.length}</b><span>объявлений найдено</span></div>
         </div>
         <div className="market-filter-panel">
           <div className="market-cats" role="group" aria-label="Категории товаров">
@@ -2851,6 +3092,7 @@ export default function App() {
             </div>
             <div className="market-product-info">
               <div className="market-product-seller">{(p.source === 'store' ? officialStoreProfile.shop_image_url : p.seller_shop_image_url) ? <img className="market-seller-avatar" src={imageSrc(p.source === 'store' ? officialStoreProfile.shop_image_url : (p.seller_shop_image_url || ''))} alt=""/> : <span className="seller-dot" />}<span className="nexus-store-name">{p.source === 'store' ? (officialStoreProfile.shop_name || 'NEXUS Store') : (p.seller_shop_name || 'Продавец NEXUS')}</span>{p.source === 'store' && <span className="nexus-official-badge" title="Официальный магазин платформы"><ShieldCheck size={15}/> <span>Официальный магазин NEXUS PLAYER</span></span>}{(p.seller_review_count || 0) > 0 && <span className="nexus-seller-rating"><Star size={12} fill="currentColor" /> {p.seller_rating} · {p.seller_review_count}</span>}</div>
+              {parseProductDetails(p.product_details).filter(([label,value]) => ['Платформа','Регион'].includes(label) && value.trim()).slice(0,2).length > 0 && <div className="nexus-product-meta-chips">{parseProductDetails(p.product_details).filter(([label,value]) => ['Платформа','Регион'].includes(label) && value.trim()).slice(0,2).map(([label,value]) => <span key={label}>{value}</span>)}</div>}
               <h3>{p.title}</h3>
               <p>{p.description || 'Описание предложения пока не добавлено.'}</p>
               <small className={`market-stock-label ${productAvailableStock(p) <= 0 ? 'out' : ''}`}>{productAvailableStock(p) > 0 ? `В наличии: ${productAvailableStock(p)} шт.` : 'Нет в наличии'}</small>
@@ -2982,16 +3224,18 @@ export default function App() {
           {marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).length ? <div className="market-products-grid">{marketplaceProducts.filter(item => item.seller_id === selectedSellerProfile.id || item.seller_telegram_id === selectedSellerProfile.telegram_id).map(item => {const product={...item,source:'marketplace' as const};return <article className="market-product-card nexus-clickable-product" key={item.id} role="link" tabIndex={0} onClick={() => openProductDetail(product)}><div className="market-product-art">{item.image_url ? <img src={imageSrc(item.image_url)} alt={item.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">{item.category==='gaming'?'ИГРОВОЕ':item.category==='services'?'УСЛУГИ':'ЦИФРОВОЕ'}</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{selectedSellerProfile.shop_name}</span></div><h3>{item.title}</h3><p>{item.description || 'Описание пока не добавлено.'}</p><small className={`market-stock-label ${(item.stock_quantity ?? 0) <= 0 ? 'out' : ''}`}>{(item.stock_quantity ?? 0) > 0 ? `В наличии: ${item.stock_quantity} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(item.price_minor,item.currency)}</b></div>{!isAccountTopup(product) && <button type="button" disabled={(item.stock_quantity ?? 0)<=0 && !(cart[`marketplace-${item.id}`] || 0)} className={(cart[`marketplace-${item.id}`] || 0)>0?'in-cart':''} onClick={e=>{e.stopPropagation();toggleCartProduct(product);}}>{(cart[`marketplace-${item.id}`] || 0)>0?'✓ В корзине':(item.stock_quantity ?? 0)<=0?'Нет в наличии':'В корзину'}</button>}</div><button type="button" className="product-card-open-hint" onClick={e=>{e.stopPropagation();openProductDetail(product);}}>Подробнее <ChevronRight size={14}/></button></div></article>})}</div> : <p className="muted">У этого магазина пока нет опубликованных товаров.</p>}
         </section>
         <section className="admin-card public-store-reviews"><div className="public-store-section-heading"><div><small>ОТЗЫВЫ ПОКУПАТЕЛЕЙ</small><h2>Рейтинг и отзывы</h2></div><span>{selectedSellerProfile.review_count} всего</span></div>
-          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>Покупка подтверждена · сделка #{review.deal_id}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
+          {selectedSellerProfile.reviews.length ? <div className="public-store-review-list">{selectedSellerProfile.reviews.map(review => <article className="public-store-review" key={review.id}><div className="public-store-review-top"><div className="public-store-review-person"><span className="public-store-review-avatar">{review.buyer_avatar_url ? <img src={imageSrc(review.buyer_avatar_url)} alt=""/> : <UserRound size={14}/>}</span><b>{review.buyer_label}</b></div><time>{new Date(review.created_at).toLocaleDateString('ru-RU')}</time></div><div className="public-store-review-stars" aria-label={`${review.rating} из 5 звёзд`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div><p>{review.comment.trim() || 'Покупатель оставил оценку без комментария.'}</p><small>{review.verified_purchase ? 'Покупка подтверждена · сделка #' + review.deal_id : 'Отзыв покупателя'}</small></article>)}</div> : <p className="muted">Отзыв можно оставить после завершения покупки через NEXUS Safe Deal. Пока отзывов нет.</p>}
         </section>
       </> : <div className="admin-card"><p className="muted">Не удалось загрузить магазин.</p></div>}
       {pageMessage && <p className="notice">{pageMessage}</p>}
     </section>}
 
-    {tab === 'product' && selectedProduct && <section className="product-detail-page">
-      <button className="product-back-button" onClick={goBackToPreviousPage}><ArrowLeft size={16}/> Назад</button>
+    {selectedProduct && (tab === 'shop' || tab === 'product') && <div className="nexus-listing-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) { setSelectedProduct(null); if (tab === 'product') setTab('shop'); } }}>
+      <section className="product-detail-page nexus-listing-modal" role="dialog" aria-modal="true" aria-labelledby="nexus-listing-title">
+      <button type="button" className="nexus-listing-modal-close" aria-label="Закрыть объявление" onClick={() => { setSelectedProduct(null); if (tab === 'product') setTab('shop'); }}><X size={18}/></button>
       <div className={`product-detail-layout ${selectedProduct.image_url && !detailImageFailed ? 'has-cover' : 'no-cover'} ${selectedProduct.category === 'gaming' ? 'is-game-product' : ''}`}>
-        {selectedProduct.image_url && !detailImageFailed && <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
+        <div className="nexus-listing-left-column">
+        {selectedProduct.image_url && !detailImageFailed ? <div className="product-detail-media" style={{'--product-cover': `url("${imageSrc(selectedProduct.image_url)}")`} as any}>
           <img
             src={imageSrc(selectedProduct.image_url)}
             alt={selectedProduct.title}
@@ -2999,15 +3243,46 @@ export default function App() {
             onLoad={e => { if (imageLooksLikeEmptyCover(e.currentTarget)) setDetailImageFailed(true); }}
             onError={() => setDetailImageFailed(true)}
           />
+        </div> : <div className="nexus-listing-cover-fallback" aria-label="Обложка товара не загружена">
+          <span className="nexus-listing-cover-icon">{selectedProduct.category === 'gaming' ? <Gamepad2 size={42}/> : selectedProduct.category === 'services' ? <Zap size={42}/> : <Gift size={42}/>}</span>
+          <b>{selectedProduct.title}</b>
+          <small>NEXUS MARKETPLACE</small>
         </div>}
-        <div className="product-detail-main">
+      {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
+      {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
+      {[
+        ['Условия покупки', selectedProduct.purchase_conditions],
+        ['Способ получения товара', selectedProduct.delivery_method_details],
+        ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
+        ['Гарантии продавца', selectedProduct.seller_guarantees],
+        ['Правила возврата', selectedProduct.return_policy],
+        ['Дополнительные инструкции', selectedProduct.additional_instructions],
+      ].some(([, value]) => typeof value === 'string' && value.trim()) && <section className="product-detail-description product-detail-seller-info">
+        <div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ВАЖНЫЕ УСЛОВИЯ</small><h2>Информация от продавца</h2></div></div>
+        <div className="product-detail-info-grid">
+          {[
+            ['Условия покупки', selectedProduct.purchase_conditions],
+            ['Способ получения товара', selectedProduct.delivery_method_details],
+            ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
+            ['Гарантии продавца', selectedProduct.seller_guarantees],
+            ['Правила возврата', selectedProduct.return_policy],
+            ['Дополнительные инструкции', selectedProduct.additional_instructions],
+          ].filter(([, value]) => typeof value === 'string' && value.trim()).map(([label, value]) => <section className="product-detail-info-item" key={String(label)}><h3>{label}</h3><p>{String(value).trim()}</p></section>)}
+        </div>
+      </section>}
+      <div className="product-detail-meta product-detail-meta-bottom"><span>Категория: {selectedProduct.category === 'gaming' ? 'Игровые' : selectedProduct.category === 'services' ? 'Услуги' : 'Цифровые товары'}</span><span>Валюта: {selectedProduct.currency}</span></div>
+
+        </div>
+        <div className="nexus-listing-right-column">
+          <div className="nexus-listing-purchase-heading"><small>NEXUS MARKETPLACE</small><span>ОБЪЯВЛЕНИЕ ПРОДАВЦА</span></div>
+          <div className="product-detail-main">
           <div className="product-detail-kicker-row">
             <div className="product-detail-kicker">{selectedProduct.category === 'gaming' ? 'ИГРОВОЙ ТОВАР' : selectedProduct.category === 'services' ? 'УСЛУГА' : 'ЦИФРОВОЙ ТОВАР'}</div>
             <span className={`product-detail-delivery-chip ${selectedProduct.delivery_type === 'automatic' ? 'auto' : ''}`}>
               {selectedProduct.delivery_type === 'automatic' ? <><Zap size={12}/> Автоматическая выдача</> : <><Clock3 size={12}/> Способ получения: вручную</>}
             </span>
           </div>
-          <h1>{selectedProduct.title}</h1>
+          <h1 id="nexus-listing-title">{selectedProduct.title}</h1>
           {selectedProduct.category === 'gaming' && parseProductDetails(selectedProduct.product_details).length > 0 && <div className="nexus-game-meta-strip">{parseProductDetails(selectedProduct.product_details).filter(([label]) => ['Платформа','Регион','Номинал / сумма'].includes(label)).map(([label,value]) => <span key={label}><small>{label}</small><b>{value}</b></span>)}</div>}
           <div className="product-detail-price">{money(selectedProduct.price_minor, selectedProduct.currency)}</div>
           <div className={`product-detail-stock ${productAvailableStock(selectedProduct) <= 0 ? 'out' : ''}`}>{productAvailableStock(selectedProduct) > 0 ? `В наличии: ${productAvailableStock(selectedProduct)} шт.` : 'Нет в наличии'}</div>
@@ -3050,34 +3325,40 @@ export default function App() {
             {!isAccountTopup(selectedProduct) && <button className={`product-detail-buy ${(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0) > 0 ? 'in-cart' : ''}`} disabled={productAvailableStock(selectedProduct) <= 0 && !(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0)} onClick={() => toggleCartProduct(selectedProduct)}><ShoppingCart size={17}/> {(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0) > 0 ? '✓ В корзине' : productAvailableStock(selectedProduct) <= 0 ? 'Нет в наличии' : 'В корзину'}</button>}
             {selectedProduct.source === 'marketplace' ? <button className="product-detail-chat" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={17}/> {productChatLoading ? 'Открываем чат…' : 'Написать продавцу'}</button> : <button className="product-detail-chat" type="button" onClick={() => setPageMessage('Обращение в NEXUS Store пока настраивается. Написать в этот чат можно будет после подключения официального канала поддержки.') }><MessageCircle size={17}/> Написать в NEXUS Store</button>}
           </div>}
+          {selectedProduct.source === 'marketplace' && selectedProduct.listing_mode !== 'currency_exchange' && <button
+            type="button"
+            className="nexus-safe-deal-buy"
+            disabled={dealCreatingProductId === selectedProduct.id || productAvailableStock(selectedProduct) <= 0}
+            onClick={() => void createSafeDealFromListing(selectedProduct)}
+          ><ShieldCheck size={16}/>{dealCreatingProductId === selectedProduct.id ? 'Создаём Safe Deal…' : 'Купить через гаранта NEXUS'}</button>}
           <div className="product-detail-safe-note"><ShieldCheck size={17}/><span>Перед покупкой уточни детали у продавца. Переписка сохраняется в твоём аккаунте NEXUS.</span></div>
+          {selectedProduct.source === 'marketplace' && <section className="nexus-listing-chat-panel">
+            <div className="nexus-listing-chat-heading"><div><small>ПЕРЕПИСКА ПО ОБЪЯВЛЕНИЮ</small><b>Чат с продавцом</b></div><span><i/> NEXUS CHAT</span></div>
+            {activeConversationId && productConversations.some(conversation => conversation.id === activeConversationId && conversation.product_id === selectedProduct.id) ? <>
+              <div className="nexus-listing-chat-messages">
+                {productChatLoading ? <p className="muted">Загружаем переписку…</p> : productChatMessages.length === 0 ? <div className="nexus-listing-chat-empty"><MessageCircle size={22}/><b>Начни диалог</b><span>Уточни наличие, условия и сроки у продавца.</span></div> : productChatMessages.map(message => <div className={"nexus-listing-chat-message " + (message.is_mine ? "mine" : "theirs")} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
+              </div>
+              <div className="nexus-listing-chat-quick">
+                {['Актуально?','Работает в моём регионе?','Какие условия получения?'].map(question => <button type="button" key={question} onClick={() => setProductChatDraft(question)}>{question}</button>)}
+              </div>
+              <form className="nexus-listing-chat-compose" onSubmit={sendProductChatMessage}>
+                <input aria-label="Сообщение продавцу" value={productChatDraft} onChange={event => setProductChatDraft(event.target.value)} maxLength={4000} placeholder="Написать продавцу…"/>
+                <button type="submit" disabled={productChatSending || !productChatDraft.trim()} aria-label="Отправить сообщение"><Send size={16}/></button>
+              </form>
+            </> : <div className="nexus-listing-chat-empty">
+              <MessageCircle size={22}/><b>Есть вопросы по объявлению?</b><span>Напиши продавцу прямо здесь. Переписка останется в твоём аккаунте NEXUS.</span>
+              <div className="nexus-listing-chat-quick">
+                {['Актуально?','Работает в моём регионе?','Какие условия получения?'].map(question => <button type="button" key={question} onClick={() => { setProductChatDraft(question); void startProductChat(); }}>{question}</button>)}
+              </div>
+              <button type="button" className="nexus-listing-chat-open" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={15}/>{productChatLoading ? 'Открываем чат…' : 'Открыть чат с продавцом'}</button>
+            </div>}
+          </section>}
+          </div>
         </div>
       </div>
-      {selectedProduct.description?.trim() && <section className="product-detail-description product-detail-description-main"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><FileText size={17}/></span><div><small>О ТОВАРЕ</small><h2>Подробное описание</h2></div></div><p>{selectedProduct.description.trim()}</p></section>}
-      {parseProductDetails(selectedProduct.product_details).some(([label,value]) => label.trim() && value.trim()) && <section className="product-detail-description"><div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ХАРАКТЕРИСТИКИ</small><h2>{productTypeName(selectedProduct.product_type)}</h2></div></div><div className="nexus-product-detail-facts">{parseProductDetails(selectedProduct.product_details).filter(([label,value]) => label.trim() && value.trim()).map(([label,value])=><div key={label}><span>{label}</span><b>{value}</b></div>)}</div></section>}
-      {[
-        ['Условия покупки', selectedProduct.purchase_conditions],
-        ['Способ получения товара', selectedProduct.delivery_method_details],
-        ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
-        ['Гарантии продавца', selectedProduct.seller_guarantees],
-        ['Правила возврата', selectedProduct.return_policy],
-        ['Дополнительные инструкции', selectedProduct.additional_instructions],
-      ].some(([, value]) => typeof value === 'string' && value.trim()) && <section className="product-detail-description product-detail-seller-info">
-        <div className="product-detail-section-heading"><span className="product-detail-section-icon"><ClipboardList size={17}/></span><div><small>ВАЖНЫЕ УСЛОВИЯ</small><h2>Информация от продавца</h2></div></div>
-        <div className="product-detail-info-grid">
-          {[
-            ['Условия покупки', selectedProduct.purchase_conditions],
-            ['Способ получения товара', selectedProduct.delivery_method_details],
-            ['Сроки выполнения заказа', selectedProduct.fulfillment_time],
-            ['Гарантии продавца', selectedProduct.seller_guarantees],
-            ['Правила возврата', selectedProduct.return_policy],
-            ['Дополнительные инструкции', selectedProduct.additional_instructions],
-          ].filter(([, value]) => typeof value === 'string' && value.trim()).map(([label, value]) => <section className="product-detail-info-item" key={String(label)}><h3>{label}</h3><p>{String(value).trim()}</p></section>)}
-        </div>
-      </section>}
-      <div className="product-detail-meta product-detail-meta-bottom"><span>Категория: {selectedProduct.category === 'gaming' ? 'Игровые' : selectedProduct.category === 'services' ? 'Услуги' : 'Цифровые товары'}</span><span>Валюта: {selectedProduct.currency}</span></div>
       {pageMessage && <p className="notice">{pageMessage}</p>}
-    </section>}
+      </section>
+    </div>}
 
     {tab === 'messages' && <section className="cartpage nexus-messages-page">
       <div className="messages-page-heading"><div><small>ЛИЧНЫЕ ПЕРЕПИСКИ</small><h2>Сообщения</h2><p className="muted">Задавай вопросы о товаре до оформления покупки.</p></div><button className="admin-toggle" onClick={() => void refreshProductConversations()}><RefreshCw size={14}/> Обновить</button></div>
@@ -3142,9 +3423,52 @@ export default function App() {
     {tab === 'checkout' && <section className="cartpage nexus-checkout-page"><button type="button" className="product-back-button" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться в корзину</button><small>ПОСЛЕДНИЙ ШАГ ПЕРЕД ПОКУПКОЙ</small><h2>Оформление заказа</h2><div className="nexus-checkout-card"><div className="nexus-checkout-heading"><div><b>Состав заказа</b><small>{count} {count === 1 ? 'товар' : count < 5 ? 'товара' : 'товаров'}</small></div><ShieldCheck size={22}/></div>{cartItems.map(p=><div className="nexus-checkout-row" key={`${p.source}-${p.id}`}><span>{p.title} × {cart[`${p.source}-${p.id}`]}</span><b>{money(p.price_minor * (cart[`${p.source}-${p.id}`] || 0),p.currency)}</b></div>)}<div className="nexus-checkout-total"><span>К оплате</span><b>{Object.entries(totalsByCurrency).map(([currency,amount])=>money(amount,currency)).join(' + ')}</b></div></div><div className="nexus-checkout-unavailable"><ShieldCheck size={20}/><div><b>Безопасная оплата пока не подключена</b><p>Мы готовим интеграцию с ЮKassa. Заказ не будет создан, деньги не списываются, а цифровые товары не выдаются до подтверждения платежа сервером.</p></div></div><button type="button" className="primary" onClick={() => setTab('cart')}><ArrowLeft size={16}/> Вернуться и изменить корзину</button>{pageMessage && <p className="notice">{pageMessage}</p>}</section>}
 
     {tab === 'orders' && <section className="cartpage"><small>ИСТОРИЯ SAFE DEAL</small><div className="status-line"><h2>Мои сделки</h2><button className="admin-toggle" onClick={() => void refreshDeals()}><RefreshCw size={14}/> Обновить</button></div>
-      {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="admin-products">{myDeals.map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
+      {!accountReady ? <p className="muted">Войди в NEXUS ID, чтобы увидеть свои сделки.</p> : myDeals.length === 0 ? <p className="muted">Пока нет сделок. История появится здесь после создания Safe Deal.</p> : <div className="nexus-deals-workspace">
+        <aside className="nexus-deal-list" aria-label="Список сделок">
+          <div className="nexus-deal-list-heading"><b>Мои сделки и ключи</b><span>{myDeals.length}</span></div>
+          {myDeals.map(deal => <button type="button" key={deal.id} className={"nexus-deal-list-item" + ((selectedDealId ?? myDeals[0]?.id) === deal.id ? " is-active" : "")} onClick={() => { setSelectedDealId(deal.id); setActiveConversationId(null); setProductChatMessages([]); setRevealedDeliveryMessageIds([]); }}>
+            <span className="nexus-deal-list-art">{marketplaceProducts.find(product => product.id === deal.product_id)?.image_url ? <img src={imageSrc(marketplaceProducts.find(product => product.id === deal.product_id)?.image_url)} alt=""/> : (deal.product_title?.trim().slice(0,1).toUpperCase() || <ShoppingBag size={17}/>)}</span>
+            <span className="nexus-deal-list-copy"><b>{deal.product_title || ("Сделка #" + deal.id)}</b><small>#{deal.id} · {new Date(deal.created_at).toLocaleDateString('ru-RU')}</small><em className={"status-pill status-" + deal.status}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</em></span>
+            <strong>{money(deal.amount_minor, deal.currency)}</strong>
+          </button>)}
+        </aside>
+        <div className="nexus-deal-detail-panel">{myDeals.filter(deal => deal.id === (selectedDealId ?? myDeals[0]?.id)).map(deal => <article className="admin-card nexus-deal-card" key={deal.id}>
         <div className="status-line"><div><small>СДЕЛКА #{deal.id}</small><h3>{money(deal.amount_minor, deal.currency)}</h3></div><span className={`status-pill status-${deal.status}`}>{({awaiting_payment:'Ожидает оплаты',paid:'Оплачена',delivered:'Передана',completed:'Завершена',disputed:'Спор',refunded:'Возвращена'} as Record<string,string>)[deal.status] || deal.status}</span></div>
         <p className="muted">{deal.buyer_telegram_id === currentUser?.telegram_id ? 'Ты покупатель' : 'Ты продавец'} · {deal.product_title ? `Товар: ${deal.product_title} · ` : ''}{new Date(deal.created_at).toLocaleString('ru-RU')}</p>
+        <div className="nexus-deal-dates">{deal.paid_at && <span>Оплата: {new Date(deal.paid_at).toLocaleString('ru-RU')}</span>}{deal.delivered_at && <span>Передача: {new Date(deal.delivered_at).toLocaleString('ru-RU')}</span>}{deal.completed_at && <span>Завершена: {new Date(deal.completed_at).toLocaleString('ru-RU')}</span>}</div>
+        <section className="nexus-deal-chat-panel">
+          <div className="nexus-deal-chat-heading">
+            <div><small>SAFE DEAL · NEXUS CHAT</small><b>Защищённый чат сделки</b></div>
+            <button type="button" className="admin-toggle" disabled={productChatLoading} onClick={() => void openDealChat(deal)}><MessageCircle size={14}/>{productChatLoading ? 'Загружаем…' : activeConversationId && productConversations.some(item => item.id === activeConversationId && item.product_id === deal.product_id && item.buyer_telegram_id === deal.buyer_telegram_id) ? 'Обновить чат' : 'Открыть чат'}</button>
+          </div>
+          {activeConversationId && productConversations.some(item => item.id === activeConversationId && item.product_id === deal.product_id && item.buyer_telegram_id === deal.buyer_telegram_id && item.seller_telegram_id === deal.seller_telegram_id) ? <>
+            {productChatMessages.filter(message => message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).map(message => <div className="nexus-deal-delivery-data" key={message.id}>
+              <div><b><ShieldCheck size={14}/> Данные автоматической выдачи</b><span className="nexus-deal-delivery-actions">
+                <button type="button" className="admin-toggle" onClick={() => setRevealedDeliveryMessageIds(ids => ids.includes(message.id) ? ids.filter(id => id !== message.id) : [...ids, message.id])}>{revealedDeliveryMessageIds.includes(message.id) ? 'Скрыть' : 'Показать'}</button>
+                {revealedDeliveryMessageIds.includes(message.id) && <button type="button" className="admin-toggle" onClick={() => void copyDealDeliveryPayload(message)}>Скопировать</button>}
+              </span></div>
+              <pre>{revealedDeliveryMessageIds.includes(message.id) ? message.body.split('\n').slice(1).join('\n').trim() : '••••••••••••••••••••••••••••••••'}</pre>
+            </div>)}
+            <div className="nexus-deal-chat-messages">
+              {productChatLoading ? <p className="muted">Загружаем сообщения…</p> : productChatMessages.filter(message => !message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).length === 0 ? <p className="muted">Обычных сообщений пока нет.</p> : productChatMessages.filter(message => !message.body.startsWith('🤖 NEXUS AUTO DELIVERY')).map(message => <div className={"nexus-deal-chat-message " + (String(message.author_telegram_id) === String(currentUser?.telegram_id) ? 'mine' : 'theirs')} key={message.id}><small>{message.author_label} · {new Date(message.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small><p>{message.body}</p></div>)}
+            </div>
+            <form className="nexus-deal-chat-compose" onSubmit={sendProductChatMessage}>
+              <input value={productChatDraft} onChange={event => setProductChatDraft(event.target.value)} maxLength={4000} placeholder="Сообщение по сделке…"/>
+              <button type="submit" disabled={productChatSending || !productChatDraft.trim()} aria-label="Отправить сообщение"><Send size={15}/></button>
+            </form>
+          </> : <div className="nexus-deal-chat-empty"><MessageCircle size={22}/><b>Все детали сделки — в одном защищённом чате</b><span>Открой переписку, чтобы увидеть сообщения продавца и данные автовыдачи, если они были отправлены.</span></div>}
+        </section>
+
+        <div className="nexus-deal-progress" aria-label="Этапы безопасной сделки">
+          {[
+            {label:'Оплата принята',done:['paid','delivered','completed'].includes(deal.status)},
+            {label:'Передача товара',done:['delivered','completed'].includes(deal.status)},
+            {label:'Проверка покупателем',done:deal.status === 'completed'},
+            {label:'Сделка завершена',done:deal.status === 'completed'},
+          ].map((step,index) => <div key={step.label} className={"nexus-deal-progress-step " + (step.done ? "is-done" : "") + (!step.done && index === (deal.status === 'awaiting_payment' ? 0 : deal.status === 'paid' ? 1 : deal.status === 'delivered' ? 2 : -1) ? " is-current" : "")}>
+            <span>{step.done ? <CheckCircle2 size={14}/> : index + 1}</span><b>{step.label}</b>
+          </div>)}
+        </div>
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'held_24h' && deal.payout_available_at && <div className="nexus-payout-status held"><ShieldCheck size={17}/><span><b>Автоматическая задержка вывода — 24 часа</b><small>Для всех продавцов. Средства станут доступны к выплате {new Date(deal.payout_available_at).toLocaleString('ru-RU')}.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && deal.payout_state === 'available_for_payout' && <div className="nexus-payout-status ready"><BadgeCheck size={17}/><span><b>24-часовой период удержания завершён</b><small>Сумма допущена к выплате. Фактическое перечисление станет доступно после подключения платёжного провайдера.</small></span></div>}
         {deal.seller_telegram_id === currentUser?.telegram_id && deal.payout_state === 'frozen_account' && <div className="nexus-payout-status frozen"><XCircle size={17}/><span><b>Вывод временно ограничен</b><small>На аккаунте действует дополнительное финансовое ограничение администрации.</small></span></div>}
@@ -3152,11 +3476,12 @@ export default function App() {
         <div className="profile-actions">
           {deal.seller_telegram_id === currentUser?.telegram_id && deal.status === 'paid' && <button className="admin-submit" onClick={() => void dealAction(deal.id,'deliver')}>Отметить передачу</button>}
           {deal.buyer_telegram_id === currentUser?.telegram_id && deal.status === 'delivered' && <button className="admin-submit" onClick={() => void dealAction(deal.id,'confirm')}>Подтвердить получение</button>}
-          {(deal.status === 'paid' || deal.status === 'delivered') && <button className="review-reject" onClick={() => setDisputeDrafts(d => ({...d,[deal.id]:d[deal.id] || ''}))}>Открыть спор</button>}
+          {(deal.status === 'paid' || deal.status === 'delivered' || deal.status === 'completed') && <button className="review-reject" onClick={() => setDisputeDrafts(d => ({...d,[deal.id]:d[deal.id] || ''}))}>Вызвать арбитра NEXUS</button>}
         </div>
-        {disputeDrafts[deal.id] !== undefined && (deal.status === 'paid' || deal.status === 'delivered') && <div className="admin-field"><label>Причина спора</label><textarea value={disputeDrafts[deal.id]} onChange={e=>setDisputeDrafts(d=>({...d,[deal.id]:e.target.value}))} maxLength={3000} placeholder="Опиши проблему..."/><button className="review-reject" onClick={() => void dealAction(deal.id,'dispute')}>Отправить спор</button></div>}
+        {disputeDrafts[deal.id] !== undefined && (deal.status === 'paid' || deal.status === 'delivered' || deal.status === 'completed') && <div className="admin-field"><label>Причина обращения к арбитру</label><textarea value={disputeDrafts[deal.id]} onChange={e=>setDisputeDrafts(d=>({...d,[deal.id]:e.target.value}))} maxLength={3000} placeholder="Опиши проблему..."/><button className="review-reject" onClick={() => void dealAction(deal.id,'dispute')}>Отправить спор</button></div>}
         {deal.buyer_telegram_id === currentUser?.telegram_id && deal.status === 'completed' && (deal.reviewed ? <p className="notice">Отзыв по этому товару уже опубликован. Спасибо!</p> : <div className="admin-field deal-review-editor"><label>Оценка магазина за покупку «{deal.product_title || `#${deal.product_id}`}»</label><div className="deal-review-stars" role="group" aria-label="Оценка от 1 до 5 звёзд">{[1,2,3,4,5].map(star => <button type="button" key={star} className={star <= (reviewDrafts[deal.id]?.rating ?? 5) ? 'active' : ''} onClick={() => setReviewDrafts(d=>({...d,[deal.id]:{rating:star,comment:d[deal.id]?.comment || ''}}))} aria-label={`${star} из 5`}><Star size={24} fill="currentColor"/></button>)}</div><textarea value={reviewDrafts[deal.id]?.comment || ''} onChange={e=>setReviewDrafts(d=>({...d,[deal.id]:{rating:d[deal.id]?.rating || 5,comment:e.target.value}}))} maxLength={1200} placeholder="Комментарий необязателен — можно отправить только оценку."/><button className="admin-submit" onClick={() => void submitDealReview(deal.id)}>Опубликовать отзыв</button></div>)}
-      </article>)}</div>}
+      </article>)}</div>
+      </div>}
       {pageMessage && <p className="notice">{pageMessage}</p>}
     </section>}
     {tab === 'favorites' && <section className="cartpage"><small>ТВОИ СОХРАНЁННЫЕ ТОВАРЫ</small><h2>Избранное</h2>{favorites.length === 0 ? <p className="muted">Пока ничего не сохранено. Нажми на сердечко в карточке товара.</p> : <div className="market-products-grid">{favorites.map(p=><article className="market-product-card nexus-clickable-product" role="link" tabIndex={0} key={`${p.source}-${p.id}`} onClick={()=>openProductDetail(p)}><div className="market-product-art">{p.image_url ? <img src={imageSrc(p.image_url)} alt={p.title}/> : <div className="market-art-fallback"><Gift size={38}/></div>}<span className="market-product-category">ИЗБРАННОЕ</span></div><div className="market-product-info"><div className="market-product-seller"><span className="seller-dot"/><span className="nexus-store-name">{p.source === 'store' ? (officialStoreProfile.shop_name || 'NEXUS Store') : (p.seller_shop_name || 'Продавец NEXUS')}</span></div><h3>{p.title}</h3><p>{p.description || 'Описание предложения пока не добавлено.'}</p><small className={`market-stock-label ${productAvailableStock(p) <= 0 ? 'out' : ''}`}>{productAvailableStock(p) > 0 ? `В наличии: ${productAvailableStock(p)} шт.` : 'Нет в наличии'}</small><div className="market-product-footer"><div><small>ЦЕНА</small><b>{money(p.price_minor,p.currency)}</b></div>{!isAccountTopup(p) && <button type="button" disabled={productAvailableStock(p) <= 0 && !(cart[`${p.source}-${p.id}`] || 0)} className={(cart[`${p.source}-${p.id}`] || 0) > 0 ? 'in-cart' : ''} onClick={e=>{e.stopPropagation();toggleCartProduct(p);}}>{(cart[`${p.source}-${p.id}`] || 0) > 0 ? '✓ В корзине' : productAvailableStock(p) <= 0 ? 'Нет в наличии' : 'В корзину'}</button>}</div><div className="market-favorite-actions"><button type="button" onClick={e=>{e.stopPropagation();void toggleFavorite(p);}}>Убрать из избранного</button><button type="button" onClick={e=>{e.stopPropagation();openProductDetail(p);}}>Подробнее <ChevronRight size={14}/></button></div></div></article>)}</div>}</section>}
