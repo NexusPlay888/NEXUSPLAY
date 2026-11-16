@@ -26,6 +26,7 @@ import './nexus-final-product-polish.css';
 
 import './nexus-catalog-reference-match.css';
 import './nexus-layout-alignment.css';
+import './nexus-catalog-dark-theme.css';
 import './nexus-video-hero.css';
 
 createRoot(document.getElementById('root')!).render(
