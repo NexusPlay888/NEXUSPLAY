@@ -591,6 +591,7 @@ export default function App() {
   const [promoQuoteBusy, setPromoQuoteBusy] = useState(false);
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
   const [selectedDealId, setSelectedDealId] = useState<number | null>(null);
+  const [dealCreatingProductId, setDealCreatingProductId] = useState<number | null>(null);
   useEffect(() => {
     if (!myDeals.length) {
       if (selectedDealId !== null) setSelectedDealId(null);
@@ -1607,6 +1608,26 @@ export default function App() {
       setNotifications(items => items.map(item => item.read_at ? item : {...item, read_at:stamp}));
       setPageMessage('Все уведомления отмечены прочитанными.');
     } catch (error) { setPageMessage((error as Error).message); }
+  };
+
+  const createSafeDealFromListing = async (product: Product) => {
+    if (product.source !== 'marketplace' || product.listing_mode === 'currency_exchange') return;
+    if (!initRequired()) return;
+    setDealCreatingProductId(product.id);
+    setPageMessage('');
+    try {
+      const deal = await apiRequest(`/api/deals?product_id=${product.id}`, initData, {method:'POST'});
+      setMyDeals(current => [deal, ...current.filter(item => item.id !== deal.id)]);
+      setSelectedDealId(deal.id);
+      setSelectedProduct(null);
+      setTab('orders');
+      setPageMessage('Safe Deal создана и ожидает оплаты. Платёжный провайдер пока не подключён — деньги не списаны.');
+      window.scrollTo({top:0,behavior:'smooth'});
+    } catch (error) {
+      setPageMessage(error instanceof Error ? error.message : 'Не удалось создать Safe Deal.');
+    } finally {
+      setDealCreatingProductId(null);
+    }
   };
 
   const openProductDetail = async (product: Product) => {
@@ -3067,6 +3088,7 @@ export default function App() {
             </div>
             <div className="market-product-info">
               <div className="market-product-seller">{(p.source === 'store' ? officialStoreProfile.shop_image_url : p.seller_shop_image_url) ? <img className="market-seller-avatar" src={imageSrc(p.source === 'store' ? officialStoreProfile.shop_image_url : (p.seller_shop_image_url || ''))} alt=""/> : <span className="seller-dot" />}<span className="nexus-store-name">{p.source === 'store' ? (officialStoreProfile.shop_name || 'NEXUS Store') : (p.seller_shop_name || 'Продавец NEXUS')}</span>{p.source === 'store' && <span className="nexus-official-badge" title="Официальный магазин платформы"><ShieldCheck size={15}/> <span>Официальный магазин NEXUS PLAYER</span></span>}{(p.seller_review_count || 0) > 0 && <span className="nexus-seller-rating"><Star size={12} fill="currentColor" /> {p.seller_rating} · {p.seller_review_count}</span>}</div>
+              {parseProductDetails(p.product_details).filter(([label,value]) => ['Платформа','Регион'].includes(label) && value.trim()).slice(0,2).length > 0 && <div className="nexus-product-meta-chips">{parseProductDetails(p.product_details).filter(([label,value]) => ['Платформа','Регион'].includes(label) && value.trim()).slice(0,2).map(([label,value]) => <span key={label}>{value}</span>)}</div>}
               <h3>{p.title}</h3>
               <p>{p.description || 'Описание предложения пока не добавлено.'}</p>
               <small className={`market-stock-label ${productAvailableStock(p) <= 0 ? 'out' : ''}`}>{productAvailableStock(p) > 0 ? `В наличии: ${productAvailableStock(p)} шт.` : 'Нет в наличии'}</small>
@@ -3267,6 +3289,12 @@ export default function App() {
             {!isAccountTopup(selectedProduct) && <button className={`product-detail-buy ${(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0) > 0 ? 'in-cart' : ''}`} disabled={productAvailableStock(selectedProduct) <= 0 && !(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0)} onClick={() => toggleCartProduct(selectedProduct)}><ShoppingCart size={17}/> {(cart[`${selectedProduct.source}-${selectedProduct.id}`] || 0) > 0 ? '✓ В корзине' : productAvailableStock(selectedProduct) <= 0 ? 'Нет в наличии' : 'В корзину'}</button>}
             {selectedProduct.source === 'marketplace' ? <button className="product-detail-chat" disabled={productChatLoading} onClick={() => void startProductChat()}><MessageCircle size={17}/> {productChatLoading ? 'Открываем чат…' : 'Написать продавцу'}</button> : <button className="product-detail-chat" type="button" onClick={() => setPageMessage('Обращение в NEXUS Store пока настраивается. Написать в этот чат можно будет после подключения официального канала поддержки.') }><MessageCircle size={17}/> Написать в NEXUS Store</button>}
           </div>}
+          {selectedProduct.source === 'marketplace' && selectedProduct.listing_mode !== 'currency_exchange' && <button
+            type="button"
+            className="nexus-safe-deal-buy"
+            disabled={dealCreatingProductId === selectedProduct.id || productAvailableStock(selectedProduct) <= 0}
+            onClick={() => void createSafeDealFromListing(selectedProduct)}
+          ><ShieldCheck size={16}/>{dealCreatingProductId === selectedProduct.id ? 'Создаём Safe Deal…' : 'Купить через гаранта NEXUS'}</button>}
           <div className="product-detail-safe-note"><ShieldCheck size={17}/><span>Перед покупкой уточни детали у продавца. Переписка сохраняется в твоём аккаунте NEXUS.</span></div>
           {selectedProduct.source === 'marketplace' && <section className="nexus-listing-chat-panel">
             <div className="nexus-listing-chat-heading"><div><small>ПЕРЕПИСКА ПО ОБЪЯВЛЕНИЮ</small><b>Чат с продавцом</b></div><span><i/> NEXUS CHAT</span></div>
