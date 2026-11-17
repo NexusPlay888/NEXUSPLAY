@@ -34,6 +34,7 @@ import './nexus-catalog-dark-theme.css';
 import './nexus-video-hero.css';
 import './nexus-marketplace-reference-overrides.css';
 import './nexus-ui-polish-overrides.css';
+import './nexus-seller-steam-polish.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>
