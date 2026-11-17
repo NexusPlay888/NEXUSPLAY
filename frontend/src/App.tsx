@@ -2916,11 +2916,11 @@ export default function App() {
       <div className="market-header-main">
         <button className="market-brand" onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="NEXUSPLAY — на главную">
           <span className="market-brand-mark" aria-hidden="true">
-            <svg className="nexus-brand-symbol" viewBox="0 0 48 48" role="img" aria-hidden="true">
-              <rect className="nexus-brand-tile" x="2" y="2" width="44" height="44" rx="13"/>
-              <ellipse className="nexus-brand-orbit" cx="24" cy="24" rx="17" ry="8.5" transform="rotate(-28 24 24)"/>
-              <path className="nexus-brand-letter" d="M13 35V13.5L35 34.5V13"/>
-              <path className="nexus-brand-spark" d="M36.5 6.5L38 10L41.5 11.5L38 13L36.5 16.5L35 13L31.5 11.5L35 10Z"/>
+            <svg className="nexus-brand-symbol" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="nexus-mark-gradient" x1="7" y1="5" x2="40" y2="43" gradientUnits="userSpaceOnUse"><stop stopColor="#66E7FF"/><stop offset="1" stopColor="#079BD2"/></linearGradient></defs>
+              <rect className="nexus-brand-tile" x="2" y="2" width="44" height="44" rx="12"/>
+              <path className="nexus-brand-letter" d="M12.5 35V13L35.5 35V13" stroke="url(#nexus-mark-gradient)"/>
+              <path className="nexus-brand-spark" d="M36 5.5L37.8 9.7L42 11.5L37.8 13.3L36 17.5L34.2 13.3L30 11.5L34.2 9.7Z"/>
             </svg>
           </span>
           <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
