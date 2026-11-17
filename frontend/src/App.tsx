@@ -2918,14 +2918,20 @@ export default function App() {
           <span className="market-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 48 48" role="img">
               <defs>
-                <linearGradient id="nexus-brand-gradient" x1="7" y1="40" x2="42" y2="6" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#168fe0"/>
-                  <stop offset=".55" stopColor="#28c9e9"/>
-                  <stop offset="1" stopColor="#8b7cff"/>
+                <linearGradient id="nexus-brand-tile" x1="6" y1="5" x2="42" y2="43" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#173650"/>
+                  <stop offset="1" stopColor="#0b1b2b"/>
+                </linearGradient>
+                <linearGradient id="nexus-brand-stroke" x1="12" y1="35" x2="37" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#168fce"/>
+                  <stop offset=".58" stopColor="#35c9e8"/>
+                  <stop offset="1" stopColor="#7b9fff"/>
                 </linearGradient>
               </defs>
-              <path d="M11 36V12l26 24V12" fill="none" stroke="url(#nexus-brand-gradient)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M34 7v7M30.5 10.5h7" fill="none" stroke="#65dcff" strokeWidth="2" strokeLinecap="round"/>
+              <rect x="2.5" y="2.5" width="43" height="43" rx="13" fill="url(#nexus-brand-tile)" stroke="#426987" strokeWidth="1.2"/>
+              <path d="M13.5 34V14.5c0-1.15 1.42-1.69 2.18-.83L32.3 32.25c.77.86 2.2.31 2.2-.84V14"
+                fill="none" stroke="url(#nexus-brand-stroke)" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round"/>
+              <circle cx="36.5" cy="10.5" r="2.1" fill="#75e3f4"/>
             </svg>
           </span>
           <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
