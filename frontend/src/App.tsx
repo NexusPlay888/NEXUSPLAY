@@ -593,6 +593,23 @@ export default function App() {
   const [promoQuoteBusy, setPromoQuoteBusy] = useState(false);
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Node && !accountMenuRef.current?.contains(target)) setAccountMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAccountMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutsidePointer, true);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer, true);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [accountMenuOpen]);
   const [supportTopic, setSupportTopic] = useState<'buyers' | 'sellers' | 'deals' | 'account' | null>(null);
   const [selectedDealId, setSelectedDealId] = useState<number | null>(null);
   const [dealCreatingProductId, setDealCreatingProductId] = useState<number | null>(null);
@@ -2870,21 +2887,7 @@ export default function App() {
     <header className="market-header">
       <div className="market-header-main">
         <button className="market-brand" onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="NEXUSPLAY — на главную">
-          <span className="market-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" role="img" focusable="false">
-              <defs>
-                <linearGradient id="nexusBrandStroke" x1="10" y1="8" x2="39" y2="39" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="var(--nexus-accent,#a855f7)" />
-                  <stop offset="0.55" stopColor="var(--nexus-accent-2,#ec4899)" />
-                  <stop offset="1" stopColor="#36c9f4" />
-                </linearGradient>
-              </defs>
-              <path d="M13.5 34V14L34.5 34V14" fill="none" stroke="url(#nexusBrandStroke)" strokeWidth="4.1" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M7.5 31.5C14.5 40 29.5 38.5 39.5 18.5" fill="none" stroke="url(#nexusBrandStroke)" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M34 5.5L36.1 10.6L41.2 12.7L36.1 14.8L34 19.9L31.9 14.8L26.8 12.7L31.9 10.6Z" fill="#63d9ff" />
-            </svg>
-          </span>
-          <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
+          <img className="market-brand-logo" src="/nexusplay-logo.png" alt="NEXUSPLAY" />
         </button>
         <nav className="market-top-nav" aria-label="Основная навигация">
           <button className={tab === 'shop' && shopSection === 'home' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span>Главная</span></button>
@@ -2905,9 +2908,9 @@ export default function App() {
           <button className="market-cart-button" onClick={() => setTab('cart')} aria-label="Корзина">
             <ShoppingCart size={18} /><span>Корзина</span>{count > 0 && <i>{count}</i>}
           </button>
-          <div className={`market-account-menu ${accountMenuOpen ? 'is-open' : ''}`} onBlur={event => { const next = event.relatedTarget as Node | null; if (!next || !event.currentTarget.contains(next)) setAccountMenuOpen(false); }}>
+          <div ref={accountMenuRef} className={`market-account-menu ${accountMenuOpen ? 'is-open' : ''}`}>
             <button className={`market-profile-button ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setAccountMenuOpen(false); setTab('profile'); }} aria-label="Профиль">{currentUser?.avatar_url ? <img src={imageSrc(currentUser.avatar_url)} alt=""/> : <UserRound size={18} />}</button>
-            <button type="button" className="market-account-menu-toggle" onClick={() => setAccountMenuOpen(open => !open)} aria-label="Открыть разделы аккаунта" aria-expanded={accountMenuOpen}><ChevronDown size={15}/></button>
+            <button type="button" className="market-account-menu-toggle" onPointerDown={event => event.stopPropagation()} onClick={event => { event.stopPropagation(); setAccountMenuOpen(open => !open); }} aria-label="Открыть разделы аккаунта" aria-haspopup="menu" aria-expanded={accountMenuOpen}><ChevronDown size={15}/></button>
             {accountMenuOpen && <div className="market-account-dropdown" role="menu" aria-label="Разделы аккаунта">
               <div className="market-account-dropdown-heading"><small>ЛИЧНЫЙ КАБИНЕТ</small><b>{currentUser?.public_nickname || currentUser?.first_name || 'Аккаунт NEXUS'}</b></div>
               <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('profile'); }}><UserRound size={16}/>Профиль</button>
@@ -3057,7 +3060,7 @@ export default function App() {
       <section className="nexus-showcase-grid">
         <article className="nexus-steam-promo" id="steam-topup-promo">
           <div className="nexus-steam-promo-copy"><h2>Пополнение Steam</h2><p>Быстро, безопасно<br/>и по выгодному курсу</p><button type="button" onClick={() => { setSteamPanelOpen(!steamPanelOpen); setShopSection(steamPanelOpen ? 'home' : 'steam'); }}>Пополнить баланс <ArrowRight size={15}/></button></div>
-          <img src="/steam-mark.svg" alt="Steam" loading="lazy"/>
+          <img src="/steam-logo-reference.png" alt="Steam" loading="lazy"/>
         </article>
         <section className="nexus-seller-ranking" id="seller-ranking" aria-label="Топ продавцов">
           <div className="nexus-ranking-heading"><div><small>NEXUS MARKETPLACE</small><h2>Топ продавцов</h2></div><Trophy size={22}/></div>
@@ -3066,7 +3069,7 @@ export default function App() {
       </section>
       </>}
 
-      {steamPanelOpen && shopSection === 'steam' && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-mark.svg" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
+      {steamPanelOpen && shopSection === 'steam' && <section id="steam-topup-form" className="nexus-steam-topup" aria-label="Форма пополнения Steam"><div className="nexus-steam-form-close"><span>ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ NEXUS</span><button type="button" onClick={() => { setSteamPanelOpen(false); setShopSection('home'); }}>Свернуть <X size={14}/></button></div><div className="nexus-steam-topup-main"><div className="nexus-steam-brand"><span className="nexus-steam-logo" aria-hidden="true"><img src="/steam-logo-reference.png" alt="" /></span><div><small className="nexus-steam-official"><span>OFFICIAL DIGITAL SERVICE</span><ShieldCheck size={18} strokeWidth={2.5} /></small><h2>Пополни <span>Steam</span></h2><p>Пополнение через NEXUS Official</p></div></div><div className="nexus-steam-fields"><div className="admin-field"><label><UserRound size={16} strokeWidth={2.4} /> <span>Steam login</span></label><input value={steamLogin} onChange={e=>{setSteamLogin(e.target.value);setSteamQuote(null);}} placeholder="Твой Steam login" autoComplete="off"/></div><div className="admin-field"><label><Globe2 size={16} strokeWidth={2.4} /> <span>Регион аккаунта</span></label><select aria-label="Регион Steam" title={steamCatalog?.supported_regions?.length ? 'Регионы, разрешённые поставщиком' : 'Список регионов настраивается администратором'} value={steamRegion} onChange={e=>{setSteamRegion(e.target.value);setSteamQuote(null);}} disabled={!steamCatalog?.supported_regions?.length}><option value="">{steamCatalog?.supported_regions?.length ? 'Выберите регион' : 'Список регионов не настроен'}</option>{steamCatalog?.supported_regions?.map(region=><option key={region} value={region}>{region}</option>)}</select></div><div className="admin-field"><label><Coins size={16} strokeWidth={2.4} /> <span>Сумма пополнения ({steamCatalog?.currency || 'RUB'})</span></label><input type="number" min="1" step="1" value={steamAmount} onChange={e=>{setSteamAmount(e.target.value);setSteamQuote(null);}} placeholder="1000"/></div><div className="admin-field"><label><Ticket size={16} strokeWidth={2.4}/> <span>Промокод NEXUSPLAY</span></label><input value={steamPromoCode} onChange={e=>{setSteamPromoCode(e.target.value.toUpperCase());setSteamQuote(null);}} placeholder="Например, NEXUS10" autoComplete="off"/></div></div><div className="nexus-steam-actions"><button type="button" className="admin-submit" disabled={steamBusy || !steamCatalog?.supplier_ready || !steamLogin.trim() || !steamRegion || Number(steamAmount)<=0} onClick={()=>void quoteSteamTopup()}>{steamBusy ? 'Проверяем…' : <><Zap size={17} fill="currentColor" /> Рассчитать пополнение</>}</button>{steamCatalog?.supported_regions?.length ? <small>{steamCatalog.supplier_ready ? `Поддерживаемые регионы: ${steamCatalog.supported_regions.join(', ')}. Пароль Steam не запрашивается.` : `Список регионов загружен: ${steamCatalog.supported_regions.join(', ')}. Для расчёта необходимо подключить поставщика.`}</small> : <small className="muted">{steamCatalog?.message || 'Список регионов не настроен. Укажи коды, разрешённые твоим поставщиком, в backend/.env (STEAM_SUPPORTED_REGIONS). Не выбирай неподтверждённые регионы.'}</small>}</div>{steamQuote && <div className="nexus-steam-quote"><span>Поставщик: <b>{money(steamQuote.supplier_cost_minor,steamQuote.currency)}</b></span><span>Комиссия NEXUSPLAY ({steamQuote.rate_percent}%): <b>{money(steamQuote.commission_before_discount_minor,steamQuote.currency)}</b></span>{steamQuote.promo_discount_minor > 0 && <span>Скидка {steamQuote.promo_code}: <b>−{money(steamQuote.promo_discount_minor,steamQuote.currency)}</b></span>}<span>Комиссия после скидки: <b>{money(steamQuote.commission_minor,steamQuote.currency)}</b></span><span className="nexus-steam-total">Итого: <b>{money(steamQuote.total_minor,steamQuote.currency)}</b></span><button type="button" className="admin-toggle" disabled={steamBusy} onClick={()=>void createSteamTopupOrder()}>Создать заказ</button><small>Промокод уменьшает комиссию платформы, но не закупочную стоимость поставщика. Код проверяется при расчёте; окончательное списание лимита будет зафиксировано в подключённом checkout. Сейчас заказ создаётся как ожидающий оплаты: для автоматического запуска требуется платёжный провайдер и его подписанный webhook.</small></div>}{steamOrderMessage && <p className="notice">{steamOrderMessage}</p>}</div><div className="nexus-steam-side"><span>PLATFORM COMMISSION</span><b>Прозрачная цена</b><p>Стоимость поставщика и комиссия отображаются отдельно до оформления.</p><small>NEXUS OFFICIAL</small></div></section>}
 
       <section className="market-catalog" id="market-catalog">
         <div className="market-catalog-heading">
