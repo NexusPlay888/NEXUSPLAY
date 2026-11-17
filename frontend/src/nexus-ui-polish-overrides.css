@@ -108,3 +108,26 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img,
 html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo>img{
   filter:none!important;
 }
+
+/* Account dropdown is rendered in document.body so it cannot be clipped by the sticky header. */
+html[data-nexus-theme] body .app-redesign .market-account-dropdown.market-account-dropdown-portal{
+  position:fixed!important;
+  top:var(--account-menu-top)!important;
+  left:var(--account-menu-left)!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:var(--account-menu-width)!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:min(70vh,560px)!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:2147483000!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  pointer-events:auto!important;
+  isolation:isolate!important;
+}
+html[data-nexus-theme] body .app-redesign .market-account-dropdown.market-account-dropdown-portal>button{
+  min-height:44px!important;
+  white-space:normal!important;
+}
