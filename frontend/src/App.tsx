@@ -2915,7 +2915,20 @@ export default function App() {
     <header className="market-header">
       <div className="market-header-main">
         <button className="market-brand" onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="NEXUSPLAY — на главную">
-          <img className="market-brand-logo" src="/nexusplay-logo.png" alt="NEXUSPLAY" />
+          <span className="market-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <defs>
+                <linearGradient id="nexus-brand-gradient" x1="7" y1="40" x2="42" y2="6" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#168fe0"/>
+                  <stop offset=".55" stopColor="#28c9e9"/>
+                  <stop offset="1" stopColor="#8b7cff"/>
+                </linearGradient>
+              </defs>
+              <path d="M11 36V12l26 24V12" fill="none" stroke="url(#nexus-brand-gradient)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M34 7v7M30.5 10.5h7" fill="none" stroke="#65dcff" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </span>
+          <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
         </button>
         <nav className="market-top-nav" aria-label="Основная навигация">
           <button className={tab === 'shop' && shopSection === 'home' ? 'active' : ''} onClick={() => { setTab('shop'); setShopSection('home'); setSteamPanelOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span>Главная</span></button>
