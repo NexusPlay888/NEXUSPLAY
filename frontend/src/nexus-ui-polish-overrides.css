@@ -1,5 +1,5 @@
 /* NEXUSPLAY shared navigation, support and visual alignment overrides. */
-html body .app-redesign.page-shop .nexus-trailer-hero.nexus-landing-hero,html body .app-redesign.page-shop>.market-catalog{box-sizing:border-box!important;width:min(100%,1440px)!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}
+html body .app-redesign.page-shop .nexus-trailer-hero.nexus-landing-hero,html body .app-redesign.page-shop>.market-catalog{box-sizing:border-box!important;width:min(calc(100% - 32px),1440px)!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}
 html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;gap:4px!important;width:min(100%,560px)!important;max-width:560px!important;min-width:0!important}
 html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button{display:inline-flex!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:38px!important;height:38px!important;padding:0 7px!important;white-space:nowrap!important;line-height:1!important;text-align:center!important}
 @media(max-width:1050px){html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{width:100%!important;max-width:none!important}}
@@ -50,3 +50,10 @@ html[data-nexus-theme="dark"] body .app-redesign.page-shop .market-auto-filter.a
 .app-redesign .nexus-support-status-list span{color:var(--nx-muted,inherit);font-size:11px}
 @media(max-width:620px){.app-redesign .nexus-support-grid{grid-template-columns:minmax(0,1fr)!important}.app-redesign .nexus-support-card{min-height:82px!important;padding:13px!important}}
 @media(prefers-reduced-motion:reduce){.app-redesign .nexus-support-card,.app-redesign .market-account-menu-toggle svg{transition:none!important}}
+
+/* Keep Steam artwork visible with the tracked vector asset in both themes. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img{display:block!important;max-width:32%!important;object-fit:contain!important;object-position:center!important}
+html[data-nexus-theme="dark"] body .app-redesign.page-shop .nexus-steam-promo>img,
+html[data-nexus-theme="dark"] body .app-redesign.page-shop .nexus-steam-logo>img{filter:none!important}
+html[data-nexus-theme="light"] body .app-redesign.page-shop .nexus-steam-promo>img,
+html[data-nexus-theme="light"] body .app-redesign.page-shop .nexus-steam-logo>img{filter:invert(1) contrast(1.12)!important}
