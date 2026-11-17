@@ -1413,3 +1413,281 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking{
     right:14px!important;width:60px!important;height:60px!important;max-width:60px!important;max-height:60px!important;flex-basis:60px!important;
   }
 }
+
+
+/* NEXUS identity: crisp theme-specific logo rather than a grey/inverted tile. */
+html[data-nexus-theme] body .app-redesign .market-brand{
+  display:inline-flex!important;align-items:center!important;gap:10px!important;
+  flex:0 0 auto!important;width:max-content!important;max-width:100%!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-mark{
+  display:block!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  padding:0!important;background:transparent!important;box-shadow:none!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-mark>.nexus-brand-symbol{
+  display:block!important;width:44px!important;height:44px!important;overflow:visible!important;
+  filter:drop-shadow(0 3px 7px rgba(18,120,180,.15))!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-brand-tile{
+  fill:#102b43!important;stroke:#477a98!important;stroke-width:1.2!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-brand-orbit{
+  fill:none!important;stroke:#3dc8ec!important;stroke-width:1.25!important;opacity:.62!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-brand-letter{
+  fill:none!important;stroke:#4bd2f2!important;stroke-width:5!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-brand-spark{fill:#a5f1ff!important;stroke:none!important}
+html[data-nexus-theme] body .app-redesign .market-brand-copy b{
+  color:#1b3c57!important;font-size:18px!important;font-weight:950!important;
+  line-height:1!important;letter-spacing:-.052em!important;white-space:nowrap!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-copy b span{
+  margin-left:2px!important;color:#159dc8!important;background:none!important;
+  -webkit-background-clip:initial!important;background-clip:initial!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html[data-nexus-theme="dark"] body .app-redesign .nexus-brand-tile{
+  fill:#102b43!important;stroke:#477a98!important;
+}
+html[data-nexus-theme="dark"] body .app-redesign .nexus-brand-orbit{stroke:#3dc8ec!important}
+html[data-nexus-theme="dark"] body .app-redesign .nexus-brand-letter{stroke:#4bd2f2!important}
+html[data-nexus-theme="dark"] body .app-redesign .market-brand-copy b{color:#edf7ff!important}
+html[data-nexus-theme="dark"] body .app-redesign .market-brand-copy b span{color:#49c9ed!important}
+html[data-nexus-theme="light"] body .app-redesign .nexus-brand-tile{
+  fill:#f4fbff!important;stroke:#c6dfef!important;
+}
+html[data-nexus-theme="light"] body .app-redesign .nexus-brand-orbit{
+  stroke:#7bc7e5!important;opacity:.72!important;
+}
+html[data-nexus-theme="light"] body .app-redesign .nexus-brand-letter{
+  stroke:#147eae!important;stroke-width:5.1!important;
+}
+html[data-nexus-theme="light"] body .app-redesign .nexus-brand-spark{fill:#0cadd5!important}
+html[data-nexus-theme="light"] body .app-redesign .market-brand-copy b{color:#1c3c56!important}
+html[data-nexus-theme="light"] body .app-redesign .market-brand-copy b span{color:#078fbd!important}
+
+/* Steam emblem — consistent circle diameter and optical centering in both placements. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo{
+  position:relative!important;display:flex!important;align-items:center!important;
+  min-height:108px!important;height:108px!important;overflow:hidden!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img{
+  position:absolute!important;top:50%!important;right:22px!important;left:auto!important;
+  display:block!important;box-sizing:border-box!important;
+  width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;
+  max-width:64px!important;max-height:64px!important;margin:0!important;padding:0!important;
+  border:2px solid #d5e9f7!important;border-radius:50%!important;
+  object-fit:cover!important;object-position:center!important;
+  clip-path:circle(50%)!important;transform:translateY(-50%)!important;
+  background:#eaf6ff!important;box-shadow:0 5px 16px rgba(13,91,150,.18)!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo{
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  flex:0 0 76px!important;width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:2px solid #d4e8f7!important;border-radius:50%!important;background:#edf7ff!important;
+  box-shadow:0 7px 22px rgba(20,122,185,.14)!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo>img{
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  object-fit:cover!important;object-position:center!important;clip-path:circle(50%)!important;
+  transform:none!important;filter:none!important;background:transparent!important;
+}
+@media(max-width:700px){
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img{
+    width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+    max-width:56px!important;max-height:56px!important;right:14px!important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo{
+    width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;flex-basis:66px!important;
+  }
+}
+
+/* Messages: balanced inbox + conversation workspace; no bare oversized blank pane. */
+html[data-nexus-theme] body .app-redesign .cartpage.nexus-messages-page{
+  box-sizing:border-box!important;width:min(1240px,calc(100% - 48px))!important;
+  max-width:1240px!important;margin:20px auto 34px!important;
+  padding:clamp(22px,2.4vw,32px)!important;border:1px solid var(--nexus-border)!important;
+  border-radius:22px!important;
+  background:linear-gradient(150deg,var(--nexus-surface),var(--nexus-surface-2))!important;
+  color:var(--nexus-text)!important;box-shadow:var(--nexus-shadow)!important;
+}
+html[data-nexus-theme] body .app-redesign .messages-page-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;margin:0 0 22px!important;padding:0 0 18px!important;
+  border-bottom:1px solid var(--nexus-border)!important;
+}
+html[data-nexus-theme] body .app-redesign .messages-page-heading>div{display:grid!important;gap:5px!important}
+html[data-nexus-theme] body .app-redesign .messages-page-heading small{
+  color:var(--nexus-accent)!important;font-size:10px!important;font-weight:900!important;letter-spacing:.14em!important;
+}
+html[data-nexus-theme] body .app-redesign .messages-page-heading h2{
+  margin:0!important;color:var(--nexus-text)!important;font-size:clamp(27px,2.6vw,34px)!important;
+  font-weight:900!important;line-height:1.12!important;letter-spacing:-.045em!important;
+}
+html[data-nexus-theme] body .app-redesign .messages-page-heading p{
+  margin:0!important;color:var(--nexus-muted)!important;font-size:13px!important;line-height:1.55!important;
+}
+html[data-nexus-theme] body .app-redesign .messages-page-heading>.admin-toggle{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:40px!important;padding:0 14px!important;border:1px solid var(--nexus-border-strong)!important;
+  border-radius:10px!important;background:var(--nexus-surface-2)!important;color:var(--nexus-text)!important;
+  font-size:11px!important;font-weight:800!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-layout{
+  display:grid!important;grid-template-columns:minmax(280px,350px) minmax(0,1fr)!important;
+  align-items:stretch!important;gap:12px!important;width:100%!important;min-width:0!important;
+  min-height:0!important;height:clamp(430px,62vh,620px)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-inbox{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:11px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:16px!important;border:1px solid var(--nexus-border)!important;border-radius:16px!important;
+  background:var(--nexus-surface-2)!important;box-shadow:none!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-inbox>h3{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin:0!important;padding:0 2px 11px!important;border-bottom:1px solid var(--nexus-border)!important;
+  color:var(--nexus-text)!important;font-size:14px!important;font-weight:850!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-content:start!important;align-items:start!important;gap:7px 9px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:88px!important;
+  margin:0!important;padding:13px!important;border:1px solid var(--nexus-border)!important;
+  border-radius:13px!important;background:var(--nexus-surface)!important;color:var(--nexus-text)!important;
+  text-align:left!important;box-shadow:0 3px 12px rgba(10,45,75,.035)!important;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview:hover{
+  border-color:var(--nexus-border-strong)!important;transform:translateY(-1px)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview.active{
+  border-color:var(--nexus-accent)!important;background:var(--nexus-surface-3)!important;
+  box-shadow:inset 3px 0 var(--nexus-accent)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview-top{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  grid-column:1/-1!important;gap:8px!important;min-width:0!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview-top>b{
+  overflow:hidden!important;color:var(--nexus-text)!important;font-size:12px!important;
+  font-weight:850!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview-top>small{
+  flex:0 0 auto!important;color:var(--nexus-muted)!important;font-size:10px!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview>strong{
+  grid-column:1/-1!important;color:var(--nexus-accent)!important;font-size:11px!important;font-weight:850!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-preview>span{
+  grid-column:1/-1!important;display:-webkit-box!important;overflow:hidden!important;
+  color:var(--nexus-muted)!important;font-size:11px!important;line-height:1.45!important;
+  -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-unread-badge{
+  position:absolute!important;top:12px!important;right:12px!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;min-width:18px!important;height:18px!important;
+  padding:0 5px!important;border-radius:999px!important;background:var(--nexus-accent)!important;
+  color:#fff!important;font-size:9px!important;font-style:normal!important;font-weight:900!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-thread{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;
+  padding:14px!important;overflow:hidden!important;border:1px solid var(--nexus-border)!important;
+  border-radius:16px!important;background:var(--nexus-surface)!important;box-shadow:none!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-thread-empty{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:12px!important;
+  box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;
+  padding:28px!important;border:1px dashed var(--nexus-border-strong)!important;border-radius:13px!important;
+  background:
+    radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--nexus-accent) 9%,transparent),transparent 34%),
+    linear-gradient(145deg,var(--nexus-surface-2),var(--nexus-surface))!important;
+  text-align:center!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-thread-empty>svg{
+  display:block!important;width:58px!important;height:58px!important;padding:15px!important;
+  border:1px solid var(--nexus-border-strong)!important;border-radius:18px!important;
+  background:var(--nexus-surface-3)!important;color:var(--nexus-accent)!important;
+  box-shadow:0 8px 22px rgba(10,95,150,.10)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-thread-empty>h3{
+  margin:2px 0 0!important;color:var(--nexus-text)!important;font-size:17px!important;font-weight:900!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-thread-empty>p{
+  max-width:340px!important;margin:0!important;color:var(--nexus-muted)!important;
+  font-size:12px!important;line-height:1.65!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-messages{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:12px!important;
+  min-height:0!important;padding:10px 4px!important;overflow-y:auto!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-message-row{
+  display:flex!important;align-items:flex-end!important;gap:9px!important;max-width:82%!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-message-row.mine{align-self:flex-end!important;flex-direction:row-reverse!important}
+html[data-nexus-theme] body .app-redesign .nexus-chat-message-avatar{
+  display:grid!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+  overflow:hidden!important;place-items:center!important;border:1px solid var(--nexus-border)!important;
+  border-radius:50%!important;background:var(--nexus-surface-2)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-message-avatar img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-bubble{
+  max-width:100%!important;padding:11px 13px!important;border:1px solid var(--nexus-border)!important;
+  border-radius:14px 14px 14px 4px!important;background:var(--nexus-surface-2)!important;color:var(--nexus-text)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-bubble.mine{
+  border-color:var(--nexus-accent)!important;background:color-mix(in srgb,var(--nexus-accent) 13%,var(--nexus-surface))!important;
+  border-radius:14px 14px 4px 14px!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-bubble>small{color:var(--nexus-muted)!important;font-size:10px!important}
+html[data-nexus-theme] body .app-redesign .nexus-chat-bubble p{margin:5px 0 0!important;color:var(--nexus-text)!important;font-size:13px!important;line-height:1.6!important}
+html[data-nexus-theme] body .app-redesign .nexus-chat-compose{
+  display:flex!important;align-items:flex-end!important;gap:10px!important;padding-top:12px!important;
+  border-top:1px solid var(--nexus-border)!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-compose textarea{
+  flex:1 1 auto!important;min-width:0!important;min-height:46px!important;max-height:130px!important;
+  padding:12px!important;border:1px solid var(--nexus-border)!important;border-radius:12px!important;
+  background:var(--nexus-surface-2)!important;color:var(--nexus-text)!important;font-size:13px!important;resize:vertical!important;
+}
+html[data-nexus-theme] body .app-redesign .nexus-chat-compose button{
+  flex:0 0 auto!important;min-height:44px!important;padding:0 15px!important;
+  border-radius:11px!important;background:linear-gradient(115deg,#176bd1,#119fd0)!important;color:#fff!important;
+}
+html[data-nexus-theme="light"] body .app-redesign .nexus-chat-thread-empty{
+  border-color:#c5dceb!important;
+  background:radial-gradient(circle at 50% 42%,rgba(12,143,203,.08),transparent 35%),linear-gradient(145deg,#f8fbfe,#eff6fb)!important;
+}
+html[data-nexus-theme="light"] body .app-redesign .nexus-chat-bubble.mine{
+  background:#e5f3fc!important;border-color:#c5dfef!important;color:#1d405b!important;
+}
+@media(max-width:900px){
+  html[data-nexus-theme] body .app-redesign .nexus-chat-layout{
+    grid-template-columns:minmax(250px,320px) minmax(0,1fr)!important;
+    height:clamp(420px,64vh,600px)!important;
+  }
+}
+@media(max-width:700px){
+  html[data-nexus-theme] body .app-redesign .cartpage.nexus-messages-page{
+    width:calc(100% - 18px)!important;margin:10px auto 24px!important;padding:16px!important;border-radius:17px!important;
+  }
+  html[data-nexus-theme] body .app-redesign .nexus-chat-layout{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    height:auto!important;min-height:0!important;gap:10px!important;
+  }
+  html[data-nexus-theme] body .app-redesign .nexus-chat-inbox{height:auto!important;max-height:430px!important}
+  html[data-nexus-theme] body .app-redesign .nexus-chat-thread{height:520px!important;min-height:420px!important}
+  html[data-nexus-theme] body .app-redesign .nexus-chat-layout:not(.has-active-chat) .nexus-chat-thread{display:none!important}
+  html[data-nexus-theme] body .app-redesign .nexus-chat-layout.has-active-chat .nexus-chat-inbox{display:none!important}
+  html[data-nexus-theme] body .app-redesign .messages-page-heading{align-items:flex-start!important}
+}
