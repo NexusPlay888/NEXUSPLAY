@@ -57,3 +57,10 @@ html[data-nexus-theme="dark"] body .app-redesign.page-shop .nexus-steam-promo>im
 html[data-nexus-theme="dark"] body .app-redesign.page-shop .nexus-steam-logo>img{filter:none!important}
 html[data-nexus-theme="light"] body .app-redesign.page-shop .nexus-steam-promo>img,
 html[data-nexus-theme="light"] body .app-redesign.page-shop .nexus-steam-logo>img{filter:invert(1) contrast(1.12)!important}
+
+/* Preserve the sticky storefront header; the reference stylesheet sets it relative. */
+html body .app-redesign.page-shop>.market-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:60!important;
+}
