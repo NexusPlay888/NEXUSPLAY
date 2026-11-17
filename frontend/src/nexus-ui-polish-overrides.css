@@ -64,3 +64,47 @@ html body .app-redesign.page-shop>.market-header{
   top:0!important;
   z-index:60!important;
 }
+
+/* Restore the original brand assets and make the account menu fully visible/clickable. */
+html[data-nexus-theme] body .app-redesign.page-shop .market-brand-logo{
+  display:block!important;width:176px!important;height:58px!important;max-width:100%!important;
+  object-fit:contain!important;object-position:left center!important;
+}
+html[data-nexus-theme="dark"] body .app-redesign.page-shop .market-brand-logo{
+  filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(35,190,255,.18))!important;
+}
+html[data-nexus-theme="light"] body .app-redesign.page-shop .market-brand-logo{
+  filter:drop-shadow(0 2px 7px rgba(45,116,175,.12))!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-header,
+html[data-nexus-theme] body .app-redesign.page-shop .market-header-main,
+html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions{
+  overflow:visible!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu{
+  position:relative!important;z-index:10020!important;overflow:visible!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-profile-button{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 40px!important;
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;border-radius:50%!important;overflow:hidden!important;clip-path:circle(50%)!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-profile-button>img{
+  display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;
+  object-fit:cover!important;clip-path:circle(50%)!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu-toggle{
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  height:40px!important;min-height:40px!important;cursor:pointer!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .market-account-dropdown{
+  z-index:10030!important;max-height:min(70vh,560px)!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;pointer-events:auto!important;
+}
+html[data-nexus-theme="dark"] body .app-redesign.page-shop>.nexus-trailer-hero.nexus-landing-hero{
+  margin-top:16px!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img,
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo>img{
+  filter:none!important;
+}
