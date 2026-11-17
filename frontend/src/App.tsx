@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import './product-chat.css';
 import './nexus-marketplace-enhancements.css';
 import {
@@ -594,18 +595,45 @@ export default function App() {
   const [myDeals, setMyDeals] = useState<SafeDealView[]>([]);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
+  const accountMenuToggleRef = useRef<HTMLButtonElement>(null);
+  const accountMenuDropdownRef = useRef<HTMLDivElement>(null);
+  const [accountMenuPosition, setAccountMenuPosition] = useState<{ top: number; left: number; width: number } | null>(null);
   useEffect(() => {
-    if (!accountMenuOpen) return;
+    if (!accountMenuOpen) {
+      setAccountMenuPosition(null);
+      return;
+    }
+    const updatePosition = () => {
+      const anchor = accountMenuToggleRef.current;
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const width = Math.min(300, Math.max(240, window.innerWidth - 24));
+      const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+      const maxTop = Math.max(12, window.innerHeight - Math.min(420, window.innerHeight * 0.7) - 12);
+      const top = Math.min(rect.bottom + 8, maxTop);
+      setAccountMenuPosition({ top, left, width });
+    };
     const closeOnOutsidePointer = (event: PointerEvent) => {
       const target = event.target;
-      if (target instanceof Node && !accountMenuRef.current?.contains(target)) setAccountMenuOpen(false);
+      if (!(target instanceof Node)) return;
+      if (accountMenuRef.current?.contains(target) || accountMenuDropdownRef.current?.contains(target)) return;
+      setAccountMenuOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setAccountMenuOpen(false);
     };
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    window.visualViewport?.addEventListener('resize', updatePosition);
+    window.visualViewport?.addEventListener('scroll', updatePosition);
     document.addEventListener('pointerdown', closeOnOutsidePointer, true);
     document.addEventListener('keydown', closeOnEscape);
     return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+      window.visualViewport?.removeEventListener('resize', updatePosition);
+      window.visualViewport?.removeEventListener('scroll', updatePosition);
       document.removeEventListener('pointerdown', closeOnOutsidePointer, true);
       document.removeEventListener('keydown', closeOnEscape);
     };
@@ -2910,18 +2938,8 @@ export default function App() {
           </button>
           <div ref={accountMenuRef} className={`market-account-menu ${accountMenuOpen ? 'is-open' : ''}`}>
             <button className={`market-profile-button ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setAccountMenuOpen(false); setTab('profile'); }} aria-label="Профиль">{currentUser?.avatar_url ? <img src={imageSrc(currentUser.avatar_url)} alt=""/> : <UserRound size={18} />}</button>
-            <button type="button" className="market-account-menu-toggle" onPointerDown={event => event.stopPropagation()} onClick={event => { event.stopPropagation(); setAccountMenuOpen(open => !open); }} aria-label="Открыть разделы аккаунта" aria-haspopup="menu" aria-expanded={accountMenuOpen}><ChevronDown size={15}/></button>
-            {accountMenuOpen && <div className="market-account-dropdown" role="menu" aria-label="Разделы аккаунта">
-              <div className="market-account-dropdown-heading"><small>ЛИЧНЫЙ КАБИНЕТ</small><b>{currentUser?.public_nickname || currentUser?.first_name || 'Аккаунт NEXUS'}</b></div>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('profile'); }}><UserRound size={16}/>Профиль</button>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('orders'); }}><PackageCheck size={16}/>Мои сделки{myDeals.length > 0 && <i>{myDeals.length > 99 ? '99+' : myDeals.length}</i>}</button>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('messages'); }}><MessageCircle size={16}/>Сообщения{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0) > 0 && <i>{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0)}</i>}</button>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('favorites'); }}><Heart size={16}/>Избранное{favorites.length > 0 && <i>{favorites.length > 99 ? '99+' : favorites.length}</i>}</button>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('notifications'); }}><Bell size={16}/>Уведомления{notifications.filter(item => !item.read_at).length > 0 && <i>{notifications.filter(item => !item.read_at).length}</i>}</button>
-              {currentUser?.seller?.status === 'approved' && <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('seller'); }}><Store size={16}/>Кабинет продавца</button>}
-              <div className="market-account-dropdown-divider"/>
-              <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setSupportTopic(null); setTab('support'); }}><Headset size={16}/>Центр поддержки</button>
-            </div>}
+            <button ref={accountMenuToggleRef} type="button" className="market-account-menu-toggle" onClick={() => setAccountMenuOpen(open => !open)} aria-label="Открыть разделы аккаунта" aria-haspopup="menu" aria-expanded={accountMenuOpen} aria-controls="nexus-account-dropdown"><ChevronDown size={15}/></button>
+
           </div>
         </div>
       </div>
@@ -2931,6 +2949,32 @@ export default function App() {
         {isAdmin && <button onClick={() => { setTab('admin'); setPageMessage(''); }}><ShieldCheck size={13} /> Панель модератора</button>}
       </div>
     </header>
+
+    {accountMenuOpen && accountMenuPosition && createPortal(
+      <div
+        ref={accountMenuDropdownRef}
+        id="nexus-account-dropdown"
+        className="market-account-dropdown market-account-dropdown-portal"
+        role="menu"
+        aria-label="Разделы аккаунта"
+        style={{
+          '--account-menu-top': accountMenuPosition.top + 'px',
+          '--account-menu-left': accountMenuPosition.left + 'px',
+          '--account-menu-width': accountMenuPosition.width + 'px',
+        } as CSSProperties}
+      >
+        <div className="market-account-dropdown-heading"><small>ЛИЧНЫЙ КАБИНЕТ</small><b>{currentUser?.public_nickname || currentUser?.first_name || 'Аккаунт NEXUS'}</b></div>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('profile'); }}><UserRound size={16}/>Профиль</button>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('orders'); }}><PackageCheck size={16}/>Мои сделки{myDeals.length > 0 && <i>{myDeals.length > 99 ? '99+' : myDeals.length}</i>}</button>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('messages'); }}><MessageCircle size={16}/>Сообщения{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0) > 0 && <i>{productConversations.reduce((sum,item) => sum + (item.unread_count || 0),0)}</i>}</button>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('favorites'); }}><Heart size={16}/>Избранное{favorites.length > 0 && <i>{favorites.length > 99 ? '99+' : favorites.length}</i>}</button>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('notifications'); }}><Bell size={16}/>Уведомления{notifications.filter(item => !item.read_at).length > 0 && <i>{notifications.filter(item => !item.read_at).length}</i>}</button>
+        {currentUser?.seller?.status === 'approved' && <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setTab('seller'); }}><Store size={16}/>Кабинет продавца</button>}
+        <div className="market-account-dropdown-divider"/>
+        <button type="button" role="menuitem" onClick={() => { setAccountMenuOpen(false); setSupportTopic(null); setTab('support'); }}><Headset size={16}/>Центр поддержки</button>
+      </div>,
+      document.body
+    )}
 
     {needsPublicNickname && hasSession && !needsRegistration && <div className="nexus-public-nickname-gate" role="dialog" aria-modal="true" aria-labelledby="public-nickname-gate-title">
       <section className="nexus-public-nickname-gate-card">
