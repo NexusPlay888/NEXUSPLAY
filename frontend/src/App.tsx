@@ -2918,20 +2918,22 @@ export default function App() {
           <span className="market-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 48 48" role="img">
               <defs>
-                <linearGradient id="nexus-brand-tile" x1="6" y1="5" x2="42" y2="43" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#173650"/>
-                  <stop offset="1" stopColor="#0b1b2b"/>
+                <linearGradient id="nexus-brand-tile" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#173c59"/>
+                  <stop offset="1" stopColor="#0a1c2e"/>
                 </linearGradient>
-                <linearGradient id="nexus-brand-stroke" x1="12" y1="35" x2="37" y2="12" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#168fce"/>
-                  <stop offset=".58" stopColor="#35c9e8"/>
-                  <stop offset="1" stopColor="#7b9fff"/>
+                <linearGradient id="nexus-brand-metal" x1="8" y1="12" x2="40" y2="37" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#5edcff"/>
+                  <stop offset=".55" stopColor="#23b6e5"/>
+                  <stop offset="1" stopColor="#588fff"/>
                 </linearGradient>
               </defs>
-              <rect x="2.5" y="2.5" width="43" height="43" rx="13" fill="url(#nexus-brand-tile)" stroke="#426987" strokeWidth="1.2"/>
-              <path d="M13.5 34V14.5c0-1.15 1.42-1.69 2.18-.83L32.3 32.25c.77.86 2.2.31 2.2-.84V14"
-                fill="none" stroke="url(#nexus-brand-stroke)" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round"/>
-              <circle cx="36.5" cy="10.5" r="2.1" fill="#75e3f4"/>
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#nexus-brand-tile)" stroke="#3d7292" strokeWidth="1.2"/>
+              <ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-28 24 24)" fill="none" stroke="#2bb9e4" strokeWidth="1.15" opacity=".52"/>
+              <polygon points="9,13 14.5,13 14.5,34.5 9,34.5" fill="url(#nexus-brand-metal)"/>
+              <polygon points="13,11 18.5,11 38.5,33.5 33,33.5" fill="url(#nexus-brand-metal)"/>
+              <polygon points="33.5,13 39,13 39,35 33.5,35" fill="url(#nexus-brand-metal)"/>
+              <polygon points="37,7 38.3,10.2 41.5,11.5 38.3,12.8 37,16 35.7,12.8 32.5,11.5 35.7,10.2" fill="#8deaff"/>
             </svg>
           </span>
           <span className="market-brand-copy"><b>NEXUS<span>PLAY</span></b></span>
