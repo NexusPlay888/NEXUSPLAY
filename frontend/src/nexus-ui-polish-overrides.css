@@ -684,7 +684,7 @@ html[data-nexus-theme="light"] .nexus-listing-modal .nexus-listing-chat-open{col
 
 
 /* Unified header geometry: theme changes affect colors only, never dimensions or alignment. */
-html[data-nexus-theme] body .app-redesign.page-shop>.market-header{
+html[data-nexus-theme] body .app-redesign>.market-header{
   box-sizing:border-box!important;
   position:sticky!important;
   top:8px!important;
@@ -699,7 +699,7 @@ html[data-nexus-theme] body .app-redesign.page-shop>.market-header{
   border-radius:19px!important;
   overflow:visible!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop>.market-header>.market-header-main{
+html[data-nexus-theme] body .app-redesign>.market-header>.market-header-main{
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:minmax(160px,1fr) minmax(390px,500px) minmax(310px,1fr)!important;
@@ -716,7 +716,7 @@ html[data-nexus-theme] body .app-redesign.page-shop>.market-header>.market-heade
   padding:0!important;
   flex-wrap:nowrap!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand{
+html[data-nexus-theme] body .app-redesign .market-brand{
   grid-column:1!important;
   grid-row:1!important;
   justify-self:start!important;
@@ -735,7 +735,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-brand{
   background:transparent!important;
   box-shadow:none!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand-mark{
+html[data-nexus-theme] body .app-redesign .market-brand-mark{
   display:block!important;
   flex:0 0 44px!important;
   width:44px!important;
@@ -748,18 +748,18 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-brand-mark{
   background:transparent!important;
   box-shadow:none!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand-mark svg{
+html[data-nexus-theme] body .app-redesign .market-brand-mark svg{
   display:block!important;
   width:44px!important;
   height:44px!important;
   filter:drop-shadow(0 3px 7px rgba(21,137,190,.13))!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy{
+html[data-nexus-theme] body .app-redesign .market-brand-copy{
   display:block!important;
   min-width:0!important;
   margin:0!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy b{
+html[data-nexus-theme] body .app-redesign .market-brand-copy b{
   display:block!important;
   margin:0!important;
   color:#e9f3fb!important;
@@ -769,7 +769,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy b{
   letter-spacing:-.045em!important;
   white-space:nowrap!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy b span{
+html[data-nexus-theme] body .app-redesign .market-brand-copy b span{
   margin-left:2px!important;
   color:#58c8e8!important;
   background:none!important;
@@ -777,7 +777,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy b span{
   background-clip:initial!important;
   -webkit-text-fill-color:currentColor!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{
+html[data-nexus-theme] body .app-redesign .market-top-nav{
   grid-column:2!important;
   grid-row:1!important;
   justify-self:center!important;
@@ -798,7 +798,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{
   border-radius:14px!important;
   background:var(--header-nav-bg)!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button{
+html[data-nexus-theme] body .app-redesign .market-top-nav>button{
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -822,18 +822,18 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button{
   text-overflow:ellipsis!important;
   box-shadow:none!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button>span{
+html[data-nexus-theme] body .app-redesign .market-top-nav>button>span{
   overflow:hidden!important;
   text-overflow:ellipsis!important;
   white-space:nowrap!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button.active{
+html[data-nexus-theme] body .app-redesign .market-top-nav>button.active{
   border-color:var(--header-active-border)!important;
   background:var(--header-active-bg)!important;
   color:var(--header-active-text)!important;
   box-shadow:inset 0 -2px var(--header-active-line)!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions{
+html[data-nexus-theme] body .app-redesign .market-header-actions{
   grid-column:3!important;
   grid-row:1!important;
   justify-self:end!important;
@@ -849,9 +849,9 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions{
   margin:0!important;
   padding:0!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-theme-toggle,
-html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-header-search,
-html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-header-icon-button{
+html[data-nexus-theme] body .app-redesign .market-header-actions>.market-theme-toggle,
+html[data-nexus-theme] body .app-redesign .market-header-actions>.market-header-search,
+html[data-nexus-theme] body .app-redesign .market-header-actions>.market-header-icon-button{
   box-sizing:border-box!important;
   display:inline-flex!important;
   flex:0 0 38px!important;
@@ -865,7 +865,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.mark
   padding:0!important;
   border-radius:50%!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-cart-button{
+html[data-nexus-theme] body .app-redesign .market-header-actions>.market-cart-button{
   box-sizing:border-box!important;
   display:inline-flex!important;
   flex:0 0 auto!important;
@@ -881,7 +881,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.mark
   border-radius:999px!important;
   white-space:nowrap!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu{
+html[data-nexus-theme] body .app-redesign .market-account-menu{
   display:inline-flex!important;
   flex:0 0 auto!important;
   align-items:center!important;
@@ -893,7 +893,7 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu{
   margin:0!important;
   padding:0!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-profile-button{
+html[data-nexus-theme] body .app-redesign .market-account-menu>.market-profile-button{
   box-sizing:border-box!important;
   display:inline-flex!important;
   flex:0 0 38px!important;
@@ -908,14 +908,14 @@ html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market
   border-radius:50%!important;
   overflow:hidden!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-profile-button>img{
+html[data-nexus-theme] body .app-redesign .market-account-menu>.market-profile-button>img{
   display:block!important;
   width:100%!important;
   height:100%!important;
   border-radius:50%!important;
   object-fit:cover!important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-account-menu-toggle{
+html[data-nexus-theme] body .app-redesign .market-account-menu>.market-account-menu-toggle{
   box-sizing:border-box!important;
   display:inline-flex!important;
   flex:0 0 28px!important;
@@ -960,54 +960,209 @@ html[data-nexus-theme="light"] body .app-redesign.page-shop .market-brand-copy b
 
 /* Tablet: logo and controls on row one, identical-width navigation on row two. */
 @media(max-width:1120px){
-  html[data-nexus-theme] body .app-redesign.page-shop>.market-header{padding:10px 14px!important}
-  html[data-nexus-theme] body .app-redesign.page-shop>.market-header>.market-header-main{
+  html[data-nexus-theme] body .app-redesign>.market-header{padding:10px 14px!important}
+  html[data-nexus-theme] body .app-redesign>.market-header>.market-header-main{
     grid-template-columns:minmax(160px,1fr) auto!important;
     grid-template-rows:44px 44px!important;
     gap:8px 12px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-brand{grid-column:1!important;grid-row:1!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions{
+  html[data-nexus-theme] body .app-redesign .market-brand{grid-column:1!important;grid-row:1!important}
+  html[data-nexus-theme] body .app-redesign .market-header-actions{
     grid-column:2!important;grid-row:1!important;width:auto!important;gap:5px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{
+  html[data-nexus-theme] body .app-redesign .market-top-nav{
     grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;
     width:min(100%,560px)!important;
   }
 }
 @media(max-width:700px){
-  html[data-nexus-theme] body .app-redesign.page-shop>.market-header{
+  html[data-nexus-theme] body .app-redesign>.market-header{
     width:calc(100% - 16px)!important;margin:8px auto 12px!important;padding:8px 10px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop>.market-header>.market-header-main{
+  html[data-nexus-theme] body .app-redesign>.market-header>.market-header-main{
     grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:40px 42px!important;gap:7px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-brand-mark,
-  html[data-nexus-theme] body .app-redesign.page-shop .market-brand-mark svg{width:38px!important;height:38px!important;flex-basis:38px!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-brand-copy b{font-size:16px!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions{gap:4px!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-theme-toggle,
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-header-search,
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-header-icon-button{
+  html[data-nexus-theme] body .app-redesign .market-brand-mark,
+  html[data-nexus-theme] body .app-redesign .market-brand-mark svg{width:38px!important;height:38px!important;flex-basis:38px!important}
+  html[data-nexus-theme] body .app-redesign .market-brand-copy b{font-size:16px!important}
+  html[data-nexus-theme] body .app-redesign .market-header-actions{gap:4px!important}
+  html[data-nexus-theme] body .app-redesign .market-header-actions>.market-theme-toggle,
+  html[data-nexus-theme] body .app-redesign .market-header-actions>.market-header-search,
+  html[data-nexus-theme] body .app-redesign .market-header-actions>.market-header-icon-button{
     flex-basis:32px!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-cart-button{
+  html[data-nexus-theme] body .app-redesign .market-header-actions>.market-cart-button{
     min-width:32px!important;width:32px!important;padding:0!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header-actions>.market-cart-button>span{display:none!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu{height:34px!important;gap:3px!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-profile-button{
+  html[data-nexus-theme] body .app-redesign .market-header-actions>.market-cart-button>span{display:none!important}
+  html[data-nexus-theme] body .app-redesign .market-account-menu{height:34px!important;gap:3px!important}
+  html[data-nexus-theme] body .app-redesign .market-account-menu>.market-profile-button{
     flex-basis:32px!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-account-menu>.market-account-menu-toggle{
+  html[data-nexus-theme] body .app-redesign .market-account-menu>.market-account-menu-toggle{
     flex-basis:24px!important;width:24px!important;min-width:24px!important;height:32px!important;min-height:32px!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav{
+  html[data-nexus-theme] body .app-redesign .market-top-nav{
     width:100%!important;max-width:none!important;display:flex!important;justify-content:flex-start!important;
     overflow-x:auto!important;scrollbar-width:none!important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav::-webkit-scrollbar{display:none!important}
-  html[data-nexus-theme] body .app-redesign.page-shop .market-top-nav>button{
+  html[data-nexus-theme] body .app-redesign .market-top-nav::-webkit-scrollbar{display:none!important}
+  html[data-nexus-theme] body .app-redesign .market-top-nav>button{
     flex:0 0 112px!important;width:112px!important;min-width:112px!important;
+  }
+}
+ 
+
+/* NEXUSPLAY shared navigation and secondary pages — one design system for every tab. */
+html[data-nexus-theme] body .app-redesign .market-header{
+  width:min(calc(100% - 32px),1440px)!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:10px!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-mark,
+html[data-nexus-theme] body .app-redesign .market-brand-mark svg{
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-mark svg{
+  display:block!important;overflow:visible!important;filter:drop-shadow(0 3px 8px rgba(17,143,196,.16))!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-copy b{
+  font-size:18px!important;font-weight:900!important;letter-spacing:-.045em!important;line-height:1!important;
+}
+html[data-nexus-theme] body .app-redesign .market-brand-copy b span{
+  margin-left:2px!important;color:#58c8e8!important;background:none!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+
+/* Secondary pages use the same deep navy / icy blue surfaces as the homepage. */
+html[data-nexus-theme="dark"] body .app-redesign:not(.page-shop){
+  --bg:#06101d;--panel:#0b1a2b;--panel2:#10243a;--line:#29445f;--muted:#91a9bf;
+  --violet:#24b8ef;--blue:#1688df;--text-strong:#edf6ff;--text-main:#edf6ff;--text-muted:#91a9bf;
+  --nexus-accent:#13b8ed;--nexus-accent-2:#1688df;--nexus-accent-rgb:19,184,237;
+  --nexus-page:#06101d;--nexus-surface:#0b1a2b;--nexus-surface-2:#10243a;--nexus-surface-3:#142c45;
+  --nexus-border:rgba(91,160,211,.23);--nexus-ink:#edf6ff;--nexus-muted:#91a9bf;
+  color:#edf6ff!important;background:#06101d!important;
+}
+html[data-nexus-theme="light"] body .app-redesign:not(.page-shop){
+  --bg:#edf4fa;--panel:#fff;--panel2:#f5f9fd;--line:#d5e2eb;--muted:#637d93;
+  --violet:#079fcf;--blue:#1678c7;--text-strong:#142b40;--text-main:#142b40;--text-muted:#637d93;
+  --nexus-accent:#079fcf;--nexus-accent-2:#1678c7;--nexus-accent-rgb:7,159,207;
+  --nexus-page:#edf4fa;--nexus-surface:#fff;--nexus-surface-2:#f5f9fd;--nexus-surface-3:#eaf3fa;
+  --nexus-border:rgba(49,91,126,.16);--nexus-ink:#142b40;--nexus-muted:#637d93;
+  color:#142b40!important;background:#edf4fa!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-page,.cartpage,.public-store-page,.nexus-public-profile-page){
+  box-sizing:border-box!important;
+  width:min(1240px,calc(100% - 32px))!important;
+  max-width:1240px!important;
+  margin:18px auto 30px!important;
+  padding:clamp(20px,2.4vw,32px)!important;
+  border:1px solid var(--nexus-border)!important;
+  border-radius:22px!important;
+  background:linear-gradient(150deg,var(--nexus-surface),var(--nexus-surface-2))!important;
+  color:var(--nexus-text)!important;
+  box-shadow:var(--nexus-shadow)!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-heading,.status-line){
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:10px!important;margin:0 0 20px!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-heading h1,.panel-heading h2,.cartpage h1,.cartpage h2,.status-line h2){
+  margin:4px 0!important;color:var(--nexus-text)!important;
+  font-size:clamp(23px,2.2vw,31px)!important;font-weight:900!important;
+  letter-spacing:-.045em!important;line-height:1.14!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-heading p,.cartpage>p,.cartpage .muted,.panel-page .muted){
+  color:var(--nexus-muted)!important;font-size:13px!important;line-height:1.65!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-page>small,.cartpage>small,.sectionhead small,.admin-badge){
+  color:var(--nexus-accent)!important;font-size:9px!important;font-weight:900!important;
+  letter-spacing:.13em!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(
+  .admin-card,.nexus-seller-analytics,.nexus-seller-onboarding,.nexus-seller-steps article,
+  .nexus-deals-workspace,.nexus-deal-list,.nexus-deal-detail-panel,.nexus-deal-card,
+  .nexus-deal-chat-panel,.nexus-profile-editor-card,.nexus-profile-preview,
+  .nexus-appearance-card,.nexus-level-card,.nexus-following-card,.auth-methods-card,
+  .nexus-chat-inbox,.nexus-chat-thread,.nexus-chat-preview,.nexus-chat-bubble,
+  .nexus-cart-line,.nexus-cart-total,.nexus-cart-promo,.nexus-support-card,
+  .nexus-support-article,.nexus-notification,.nexus-setting-group,
+  .nexus-public-profile-card,.nexus-public-profile-preview,.seller-status-card,
+  .seller-shop-settings-card,.public-store-description,.public-store-reviews
+){
+  color:var(--nexus-text)!important;
+  background:linear-gradient(150deg,var(--nexus-surface-2),var(--nexus-surface))!important;
+  border:1px solid var(--nexus-border)!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 26px rgba(4,30,53,.08)!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(
+  .admin-card h2,.admin-card h3,.nexus-seller-analytics h2,.nexus-deal-list-heading,
+  .nexus-deal-detail-panel h2,.nexus-deal-card h3,.nexus-profile-editor-card h3,
+  .nexus-support-card h3,.nexus-support-article h2,.nexus-chat-thread h3,
+  .nexus-cart-product-copy b,.nexus-notification b
+){color:var(--nexus-text)!important}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(
+  .admin-card p,.nexus-seller-analytics p,.nexus-deal-card p,.nexus-profile-editor-card p,
+  .nexus-support-card p,.nexus-support-article p,.nexus-chat-thread p,
+  .nexus-cart-product-copy small,.nexus-notification small
+){color:var(--nexus-muted)!important}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(input,select,textarea){
+  box-sizing:border-box!important;min-height:40px!important;
+  border:1px solid var(--nexus-border)!important;border-radius:10px!important;
+  background:var(--nexus-surface)!important;color:var(--nexus-text)!important;
+  box-shadow:none!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(input,select,textarea)::placeholder{
+  color:var(--nexus-muted)!important;opacity:.85!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.admin-submit,.primary,.nexus-support-card button,.nexus-deal-action,.nexus-cart-checkout,.nexus-chat-compose button){
+  border:1px solid #1688df!important;border-radius:10px!important;
+  background:linear-gradient(115deg,#176bd1,#119fd0)!important;color:#fff!important;
+  box-shadow:0 7px 18px rgba(17,125,205,.16)!important;
+}
+html[data-nexus-theme="light"] body .app-redesign:not(.page-shop) :where(.admin-card,.nexus-profile-editor-card,.nexus-support-card,.nexus-deal-list,.nexus-deal-detail-panel,.nexus-chat-inbox,.nexus-chat-thread,.nexus-chat-preview,.nexus-cart-line,.nexus-notification){
+  box-shadow:0 8px 22px rgba(32,76,112,.055)!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) .bottom{
+  border-color:var(--nexus-border)!important;background:color-mix(in srgb,var(--nexus-surface) 96%,transparent)!important;
+  box-shadow:0 -10px 34px rgba(5,25,44,.12)!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) .bottom button{
+  color:var(--nexus-muted)!important;border-radius:11px!important;
+}
+html[data-nexus-theme] body .app-redesign:not(.page-shop) .bottom button.selected{
+  background:var(--nexus-surface-3)!important;color:var(--nexus-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--nexus-border)!important;
+}
+
+/* Steam emblem fits completely inside the promo tile instead of being clipped by its edge. */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo{
+  display:flex!important;align-items:center!important;overflow:hidden!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img{
+  flex:0 0 76px!important;width:76px!important;height:76px!important;
+  max-width:76px!important;max-height:76px!important;align-self:center!important;
+  margin:0 18px 0 auto!important;padding:0!important;transform:none!important;
+  border:2px solid rgba(164,211,239,.72)!important;border-radius:50%!important;
+  object-fit:cover!important;object-position:center!important;clip-path:circle(50%)!important;
+  background:#eaf6ff!important;box-shadow:0 6px 20px rgba(20,126,193,.22)!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo{
+  width:66px!important;height:66px!important;flex:0 0 66px!important;
+  border-radius:50%!important;overflow:hidden!important;background:#eaf6ff!important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-logo>img{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  padding:0!important;border-radius:50%!important;object-fit:cover!important;
+  clip-path:circle(50%)!important;transform:none!important;filter:none!important;
+}
+@media(max-width:700px){
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-steam-promo>img{
+    flex-basis:62px!important;width:62px!important;height:62px!important;max-width:62px!important;max-height:62px!important;margin-right:12px!important;
+  }
+  html[data-nexus-theme] body .app-redesign:not(.page-shop) :where(.panel-page,.cartpage,.public-store-page,.nexus-public-profile-page){
+    width:calc(100% - 18px)!important;margin:10px auto 20px!important;padding:16px!important;border-radius:17px!important;
   }
 }
