@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import './product-chat.css';
-import './nexus-marketplace-enhancements.css';
 import {
   Search, ShoppingCart, Gamepad2, Gift, Zap, UserRound, Sparkles, MessageCircle, Send, ArrowLeft,
   Plus, Minus, ArrowRight, Store, ShieldCheck, CheckCircle2, XCircle,
