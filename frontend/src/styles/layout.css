@@ -1,0 +1,118 @@
+/*
+ * NEXUSPLAY layout tokens (design-system seed).
+ * Single source of truth for the page container: every top-level home section
+ * (header, hero, benefits strip, showcase, catalog) shares one width + gutter.
+ * Loaded after app.css, which is the flattened legacy cascade.
+ */
+:root {
+  --ds-page-gutter: 32px;            /* total horizontal breathing room */
+  --ds-page-max: 1440px;
+  --ds-page-width: min(100% - var(--ds-page-gutter), var(--ds-page-max));
+}
+
+html[data-nexus-theme] body .app-redesign.page-shop :is(.nexus-landing-hero, .nexus-benefits-strip, .nexus-showcase-grid) {
+  width: var(--ds-page-width) !important;
+  max-width: var(--ds-page-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ── Home showcase row: «Пополнение Steam» + «Топ продавцов» ─────────────── */
+:root { --ds-showcase-row: 132px; }
+
+@media (min-width: 701px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-showcase-grid {
+    grid-auto-rows: minmax(var(--ds-showcase-row), auto) !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-showcase-grid > .nexus-steam-promo {
+    height: auto !important;
+    min-height: var(--ds-showcase-row) !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    align-items: center !important;
+  }
+}
+
+/* Seller ranking: trophy + title sit together on the left, not at opposite edges */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-heading {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-heading h2 {
+  text-align: left !important;
+}
+
+/* Seller ranking: stack the podium vertically where three columns would truncate names */
+@media (max-width: 1200px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-item {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    padding-block: 8px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-item + .nexus-ranking-item {
+    border-top: 1px solid rgba(110, 160, 205, .18) !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-name {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+}
+
+/* Mobile header: seven action icons cannot share a row with the wordmark — keep the logo mark only */
+@media (max-width: 520px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .market-header .market-brand-copy {
+    display: none !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .market-header .market-header-actions {
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Seller ranking card grows with its content (it used to be a fixed 108px and clipped the podium) */
+html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking {
+  height: auto !important;
+  min-height: var(--ds-showcase-row) !important;
+}
+
+/* Mobile bottom tab bar: six equal-width tabs that always fit the screen (tab labels: 10px is the platform norm) */
+@media (max-width: 520px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom {
+    gap: 2px !important;
+    padding-inline: 4px !important;
+    overflow-x: hidden !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 5px 1px !important;
+    font-size: 10px !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom button span {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Short tab labels on phones (data-short is set in App.tsx; the full label stays in the DOM for screen readers) */
+@media (max-width: 520px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom button > span[data-short]:not([data-short=""]) {
+    font-size: 0 !important;
+  }
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom button > span[data-short]:not([data-short=""])::after {
+    content: attr(data-short);
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 340px) {
+  html[data-nexus-theme] body .app-redesign.page-shop .bottom button span { font-size: 9.5px !important; }
+}

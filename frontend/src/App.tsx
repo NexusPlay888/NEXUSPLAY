@@ -3899,9 +3899,9 @@ export default function App() {
 
     <footer className="bottom">
       {[
-        ['shop', Sparkles, 'Магазин'], ['orders', Gamepad2, 'Мои сделки'], ['messages', MessageCircle, 'Сообщения'],
+        ['shop', Sparkles, 'Магазин'], ['orders', Gamepad2, 'Мои сделки', 'Сделки'], ['messages', MessageCircle, 'Сообщения', 'Чаты'],
         ['seller', Store, 'Продавцу'], ['profile', UserRound, 'Профиль'], ['cart', ShoppingCart, 'Корзина'],
-      ].map(([id, Icon, label]: any) => <button className={tab === id || (tab === 'public-profile' && id === 'messages') ? 'selected' : ''} onClick={() => { setTab(id); if (id === 'shop') { setShopSection('home'); setSteamPanelOpen(false); } setPageMessage(''); }} key={id}><span className="nexus-nav-icon-wrap"><Icon size={19} />{id === 'messages' && productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>0 && <i className="nexus-nav-unread">{productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>99?'99+':productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)}</i>}</span><span>{label}</span></button>)}
+      ].map(([id, Icon, label, short]: any) => <button aria-label={label} className={tab === id || (tab === 'public-profile' && id === 'messages') ? 'selected' : ''} onClick={() => { setTab(id); if (id === 'shop') { setShopSection('home'); setSteamPanelOpen(false); } setPageMessage(''); }} key={id}><span className="nexus-nav-icon-wrap"><Icon size={19} />{id === 'messages' && productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>0 && <i className="nexus-nav-unread">{productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)>99?'99+':productConversations.reduce((sum,c)=>sum+(c.unread_count || 0),0)}</i>}</span><span data-short={short}>{label}</span></button>)}
       {isAdmin && <button className={tab === 'admin' ? 'selected' : ''} onClick={() => { setTab('admin'); setPageMessage(''); }}><ShieldCheck size={19} /><span>Модерация</span></button>}
     </footer>
   </main>;
