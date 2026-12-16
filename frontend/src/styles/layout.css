@@ -5,12 +5,13 @@
  * Loaded after app.css, which is the flattened legacy cascade.
  */
 :root {
+  --ds-font: 'Manrope Variable', Manrope, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --ds-page-gutter: 32px;            /* total horizontal breathing room */
   --ds-page-max: 1440px;
   --ds-page-width: min(100% - var(--ds-page-gutter), var(--ds-page-max));
 }
 
-html[data-nexus-theme] body .app-redesign.page-shop :is(.nexus-landing-hero, .nexus-benefits-strip, .nexus-showcase-grid) {
+html[data-nexus-theme] body .app-redesign.nx-shell :is(.nexus-landing-hero, .nexus-benefits-strip, .nexus-showcase-grid) {
   width: var(--ds-page-width) !important;
   max-width: var(--ds-page-max) !important;
   margin-left: auto !important;
@@ -21,10 +22,10 @@ html[data-nexus-theme] body .app-redesign.page-shop :is(.nexus-landing-hero, .ne
 :root { --ds-showcase-row: 132px; }
 
 @media (min-width: 701px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-showcase-grid {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-showcase-grid {
     grid-auto-rows: minmax(var(--ds-showcase-row), auto) !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-showcase-grid > .nexus-steam-promo {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-showcase-grid > .nexus-steam-promo {
     height: auto !important;
     min-height: var(--ds-showcase-row) !important;
     padding-top: 14px !important;
@@ -34,32 +35,32 @@ html[data-nexus-theme] body .app-redesign.page-shop :is(.nexus-landing-hero, .ne
 }
 
 /* Seller ranking: trophy + title sit together on the left, not at opposite edges */
-html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-heading {
+html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-heading {
   justify-content: flex-start !important;
   gap: 10px !important;
 }
-html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-heading h2 {
+html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-heading h2 {
   text-align: left !important;
 }
 
 /* Seller ranking: stack the podium vertically where three columns would truncate names */
 @media (max-width: 1200px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-list {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-list {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 0 !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-item {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-item {
     width: 100% !important;
     justify-content: flex-start !important;
     border-left: 0 !important;
     border-right: 0 !important;
     padding-block: 8px !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-item + .nexus-ranking-item {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-item + .nexus-ranking-item {
     border-top: 1px solid rgba(110, 160, 205, .18) !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus-ranking-name {
+  html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking .nexus-ranking-name {
     min-width: 0 !important;
     flex: 1 1 auto !important;
   }
@@ -67,35 +68,35 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking .nexus
 
 /* Mobile header: seven action icons cannot share a row with the wordmark — keep the logo mark only */
 @media (max-width: 520px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header .market-brand-copy {
+  html[data-nexus-theme] body .app-redesign.nx-shell .market-header .market-brand-copy {
     display: none !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .market-header .market-header-actions {
+  html[data-nexus-theme] body .app-redesign.nx-shell .market-header .market-header-actions {
     gap: 6px !important;
     min-width: 0 !important;
   }
 }
 
 /* Seller ranking card grows with its content (it used to be a fixed 108px and clipped the podium) */
-html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking {
+html[data-nexus-theme] body .app-redesign.nx-shell .nexus-seller-ranking {
   height: auto !important;
   min-height: var(--ds-showcase-row) !important;
 }
 
 /* Mobile bottom tab bar: six equal-width tabs that always fit the screen (tab labels: 10px is the platform norm) */
 @media (max-width: 520px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom {
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom {
     gap: 2px !important;
     padding-inline: 4px !important;
     overflow-x: hidden !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom button {
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom button {
     flex: 1 1 0 !important;
     min-width: 0 !important;
     padding: 5px 1px !important;
     font-size: 10px !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom button span {
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom button span {
     font-size: 10px !important;
     white-space: nowrap !important;
   }
@@ -103,10 +104,10 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking {
 
 /* Short tab labels on phones (data-short is set in App.tsx; the full label stays in the DOM for screen readers) */
 @media (max-width: 520px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom button > span[data-short]:not([data-short=""]) {
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom button > span[data-short]:not([data-short=""]) {
     font-size: 0 !important;
   }
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom button > span[data-short]:not([data-short=""])::after {
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom button > span[data-short]:not([data-short=""])::after {
     content: attr(data-short);
     font-size: 10px;
     line-height: 1.2;
@@ -114,5 +115,174 @@ html[data-nexus-theme] body .app-redesign.page-shop .nexus-seller-ranking {
   }
 }
 @media (max-width: 340px) {
-  html[data-nexus-theme] body .app-redesign.page-shop .bottom button span { font-size: 9.5px !important; }
+  html[data-nexus-theme] body .app-redesign.nx-shell .bottom button span { font-size: 9.5px !important; }
 }
+
+/* One typeface everywhere, including form controls (they do not inherit by default) */
+html body, html body :is(button, input, textarea, select) { font-family: var(--ds-font); }
+
+/* ═════════ Surface & text tokens (shared by every page) ═════════ */
+html[data-nexus-theme="dark"] {
+  --ds-border: rgba(110, 160, 205, .26);
+  --ds-surface: rgba(13, 30, 50, .78);
+  --ds-surface-soft: rgba(13, 30, 50, .5);
+  --ds-text: #eef5ff;
+  --ds-text-muted: #a7b7cb;
+  --ds-accent-text: #7fd6f5;
+}
+html[data-nexus-theme="light"] {
+  --ds-border: rgba(43, 75, 103, .2);
+  --ds-surface: #ffffff;
+  --ds-surface-soft: #f3f8fc;
+  --ds-text: #142b40;
+  --ds-text-muted: #4a6378;
+  --ds-accent-text: #0a6a9e;
+}
+
+/* All inner pages (orders, messages, seller, profile, cart…) share the header's container width */
+html[data-nexus-theme] body main.nx-shell:not(.page-shop):not(#ds) > section {
+  width: var(--ds-page-width) !important;
+  max-width: var(--ds-page-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ═════════ Empty / guest states ═════════ */
+html[data-nexus-theme] body .app-redesign .nexus-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 36px 20px;
+  border: 1px dashed var(--ds-border);
+  border-radius: 18px;
+  background: var(--ds-surface-soft);
+  text-align: center;
+}
+html[data-nexus-theme] body .app-redesign .nexus-empty-state b { font-size: 17px; color: var(--ds-text); }
+html[data-nexus-theme] body .app-redesign .nexus-empty-state p { margin: 0; max-width: 46ch; font-size: 14px; color: var(--ds-text-muted) !important; }
+html[data-nexus-theme] body .app-redesign .nexus-empty-state button { margin-top: 10px; }
+
+/* ═════════ Dark theme: cards that were hard-coded light ═════════ */
+html[data-nexus-theme="dark"] body .app-redesign :is(.profile-guest-state, .nexus-seller-steps article, .nexus-seller-benefits > div) {
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-text) !important;
+}
+html[data-nexus-theme="dark"] body .app-redesign :is(.profile-guest-state b, .nexus-seller-steps article b, .nexus-seller-benefits > div b) { color: var(--ds-text) !important; }
+html[data-nexus-theme="dark"] body .app-redesign :is(.profile-guest-state p, .nexus-seller-steps article p, .nexus-seller-benefits > div span) { color: var(--ds-text-muted) !important; }
+html[data-nexus-theme="dark"] body .app-redesign .profile-guest-icon {
+  background: rgba(26, 110, 170, .25) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-accent-text) !important;
+}
+
+/* ═════════ Light theme: WCAG AA contrast for accent / muted text and primary buttons ═════════ */
+html[data-nexus-theme="light"] body .app-redesign :is(
+  .bottom button.selected span, .cartpage > small, .cartpage .status-line small, .cartpage > div > small,
+  .panel-heading .admin-badge, .nexus-seller-eyebrow, .nexus-seller-steps article > span,
+  .market-catalog-count b, .market-brand .market-brand-copy span
+) { color: var(--ds-accent-text) !important; }
+
+html[data-nexus-theme="light"] body .app-redesign :is(
+  .market-section-kicker, .market-catalog-title-group p, .nexus-seller-benefits > div span, .market-results-line span
+) { color: var(--ds-text-muted) !important; }
+
+html[data-nexus-theme="light"] body .app-redesign :is(.product-card-open-hint, .market-header .active, .market-header .active span) { color: #1565a8 !important; }
+html[data-nexus-theme="light"] body .app-redesign .nexus-steam-promo-copy p { color: #145d96 !important; }
+
+html[data-nexus-theme="light"] body .app-redesign :is(.market-primary-action, .admin-submit, .nexus-steam-promo-copy button, .market-cats .active) {
+  background-image: linear-gradient(135deg, #0b78bd, #1a5fc0) !important;
+}
+
+/* ═════════ Specificity boost for design-system overrides (:not(#ds) adds one id-level, beating legacy class chains) ═════════ */
+/* Primary buttons: white label needs ≥4.5:1 → slightly deeper brand gradient in both themes */
+html[data-nexus-theme] body .app-redesign:not(#ds) :is(.market-primary-action, .admin-submit, .nexus-steam-promo-copy button, .market-cats .active, .market-cats button.active) {
+  background-image: linear-gradient(135deg, #0b78bd, #1a5fc0) !important;
+  color: #fff !important;
+}
+html[data-nexus-theme="light"] body .app-redesign:not(#ds) :is(.market-section-kicker, .market-catalog-title-group p) { color: var(--ds-text-muted) !important; }
+html[data-nexus-theme="light"] body .app-redesign:not(#ds) .nexus-steam-promo-copy p { color: #145d96 !important; }
+html[data-nexus-theme="light"] body .app-redesign:not(#ds) .nexus-messages-page small:first-child { color: var(--ds-accent-text) !important; }
+html[data-nexus-theme="dark"] body .app-redesign:not(#ds) .nexus-seller-eyebrow { color: var(--ds-accent-text) !important; }
+html[data-nexus-theme="dark"] body .app-redesign:not(#ds) .nexus-seller-steps article > span {
+  background: rgba(26, 110, 170, .28) !important;
+  color: var(--ds-accent-text) !important;
+  border-color: var(--ds-border) !important;
+}
+
+/* Empty-state actions are compact, centered buttons (admin-submit is full-width by default) */
+html[data-nexus-theme] body .app-redesign:not(#ds) .nexus-empty-state button {
+  width: auto !important;
+  min-width: 200px;
+  padding-inline: 26px !important;
+}
+
+/* Page headings: same pattern everywhere — eyebrow, left-aligned title in text colour, muted lead */
+html[data-nexus-theme] body .app-redesign:not(#ds) .panel-page > .panel-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  text-align: left !important;
+}
+html[data-nexus-theme] body .app-redesign:not(#ds) .panel-page > .panel-heading h2 { color: var(--ds-text) !important; margin: 0 !important; }
+html[data-nexus-theme] body .app-redesign:not(#ds) .panel-page > .panel-heading p { color: var(--ds-text-muted) !important; margin: 0 !important; text-align: left !important; }
+
+/* Light theme: account-menu chevron was near-white on a white button */
+html[data-nexus-theme="light"] body .app-redesign:not(#ds) .market-account-menu-toggle {
+  color: #426682 !important;
+  -webkit-text-fill-color: #426682 !important;
+  border: 1px solid var(--ds-border) !important;
+}
+/* Inner-page titles use a gradient text-fill in the legacy CSS — pin them to the text colour */
+html[data-nexus-theme] body .app-redesign:not(#ds) .panel-page > .panel-heading h2 {
+  -webkit-text-fill-color: var(--ds-text) !important;
+  background: none !important;
+}
+
+/* Phone header: icon size scales with the screen so logo and actions never overlap */
+@media (max-width: 520px) {
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header {
+    --ds-hdr-icon: clamp(26px, 8.2vw, 34px);
+  }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-header-actions {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-header-actions :is(.market-theme-toggle, .market-header-search, .market-header-icon-button, .market-cart-button, .market-profile-button) {
+    flex: 0 0 var(--ds-hdr-icon) !important;
+    width: var(--ds-hdr-icon) !important;
+    min-width: var(--ds-hdr-icon) !important;
+    height: var(--ds-hdr-icon) !important;
+    padding: 0 !important;
+  }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-account-menu-toggle { flex: 0 0 22px !important; width: 22px !important; min-width: 22px !important; }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-brand-mark { width: 38px !important; height: 38px !important; }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header { padding-inline: 10px !important; }
+  html[data-nexus-theme] body .app-redesign:not(#ds) > .market-header > .market-header-main {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-header-actions { justify-self: end !important; }
+}
+@media (max-width: 340px) {
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header { --ds-hdr-icon: 26px; }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-header-actions { gap: 3px !important; }
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-header .market-brand-mark { width: 34px !important; height: 34px !important; }
+}
+/* Horizontal section tabs: fade the right edge so it is obvious the strip scrolls */
+@media (max-width: 700px) {
+  html[data-nexus-theme] body .app-redesign:not(#ds) .market-top-nav {
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+}
+
+/* Support cards: icon tiles use the accent tint instead of neutral grey */
+html[data-nexus-theme] body .app-redesign:not(#ds) .nexus-support-card-icon {
+  background: rgba(26, 110, 170, .22) !important;
+  border: 1px solid var(--ds-border) !important;
+  color: var(--ds-accent-text) !important;
+}
+html[data-nexus-theme="light"] body .app-redesign:not(#ds) .nexus-support-card-icon { background: #e4f1fb !important; }
